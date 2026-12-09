@@ -2,7 +2,7 @@ fig dwarf_engagement_model.png: 532 KB
 fig pirate_interaction_model.png: 355 KB
 fig fkt25_route_map.png: 224 KB
 fig records_over_runs.png: 73 KB
-fig home_terminal_1977.png: 118 KB
+fig home_terminal_1977n.png: 118 KB
 fig home_then_and_now.png: 122 KB
 fig record_game_ribbon.png: 125 KB
 fig run53_226.png: 226 KB
