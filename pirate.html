@@ -89,15 +89,15 @@ so that the robbery costs the theoretical minimum of one turn.</p>
 <p><em>Figure 2. The pirate's states (left) and how route FKT25 uses him in leg 3 (right). <code>game.py</code> 202-292.</em></p>
 <ul>
 <li><strong>Asleep until the first dwarf meeting.</strong> He shares the dwarves' movement loop, so he does nothing until the
-  first dwarf has appeared <strong>[source]</strong>.</li>
-<li><strong>He moves only on your motion turns in the deep cave.</strong> You control his clock, not his direction <strong>[source]</strong>.</li>
+  first dwarf has appeared.</li>
+<li><strong>He moves only on your motion turns in the deep cave.</strong> You control his clock, not his direction.</li>
 <li><strong>Roaming:</strong> a uniform random exit, never straight back; his first step out of the den is always to its doorstep.</li>
 <li><strong>Attached:</strong> once he has seen you, he is in your room on every motion turn, until you climb above the Hall of Mists.</li>
 <li><strong>The robbery is certain.</strong> Attached, if you carry any treasure (the pyramid is exempt in the Plover and Dark
   rooms), he takes them all to the den that same turn, places the chest there the first time, then goes home and
-  forgets you <strong>[source]</strong>.</li>
+  forgets you.</li>
 <li><strong>"Shiver me timbers."</strong> If the chest is the only treasure you have not seen, you carry and see no treasure, the
-  chest is not yet placed and your lamp is lit, he places the chest without stealing anything <strong>[source]</strong>.</li>
+  chest is not yet placed and your lamp is lit, he places the chest without stealing anything.</li>
 <li><strong>Off for good</strong> once you have seen the chest. Until then he can rob you again.</li>
 </ul>
 <h2 id="2-what-we-tried">2. What we tried</h2>
@@ -111,15 +111,15 @@ so that the robbery costs the theoretical minimum of one turn.</p>
 <tbody>
 <tr>
 <td>Bait with the gold, early in leg 1 (runs 16-17)</td>
-<td>works, but the wait for him was long and dark-room deaths followed <strong>[observed]</strong></td>
+<td>works, but the wait for him was long and dark-room deaths followed</td>
 </tr>
 <tr>
 <td>Pacing by the den's doorstep (the bait loop)</td>
-<td>the most reliable trigger, and the worst knife spot of the game: followers throw on every pace <strong>[engine]</strong></td>
+<td>the most reliable trigger, and the worst knife spot of the game: followers throw on every pace</td>
 </tr>
 <tr>
 <td>Bait with the diamonds on the walk into the maze (current)</td>
-<td>the diamonds are on the way and are not a tool; the best case is a robbery during the walk-in with no loop at all (run 48, turn 134) <strong>[observed]</strong></td>
+<td>the diamonds are on the way and are not a tool; the best case is a robbery during the walk-in with no loop at all (run 48, turn 134)</td>
 </tr>
 <tr>
 <td>"Shiver me timbers" instead of a robbery (+0 turns)</td>
@@ -129,9 +129,9 @@ so that the robbery costs the theoretical minimum of one turn.</p>
 </table></div>
 <h2 id="3-the-price-of-the-chest">3. The price of the chest</h2>
 <p>A robbery moves the bait into the den, so the route picks it up a second time: <strong>+1 turn</strong>. That is why the current
-route's best live finish is 224 = 223 dwarf-free + 1 <strong>[engine]</strong>. Leg 3, which contains the pirate, has the widest
+route's best live finish is 224 = 223 dwarf-free + 1. Leg 3, which contains the pirate, has the widest
 spread of any leg: over 2,400 simulated games its median is 2 turns over plan and its 90th percentile 9, because the
-bait loop has no fixed length <strong>[simulated]</strong>. Leg 3's restart limit (2 turns against the record 226) stops the loop
+bait loop has no fixed length. Leg 3's restart limit (2 turns against the record 226) stops the loop
 early.</p>
 <h2 id="limitations">Limitations</h2>
 <p>The pirate's random walk shares one random stream with the dwarves; we cannot predict or steer it (<a href="rng.html">chapter 13</a>).</p>
@@ -162,5 +162,5 @@ early.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="dwarves.html">11. Dwarves, death risk, and the axe</a></span><span><a href="rng.html">13. Can the dice be predicted?</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:40 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

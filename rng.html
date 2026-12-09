@@ -87,19 +87,19 @@ randomness that remains is irreducible for us, and the route has to be robust to
 <h2 id="1-what-the-source-says">1. What the source says</h2>
 <p>python-adventure draws every random event (dwarf meetings, dwarf and pirate walks, knife hits, axe kills) from one
 <code>random.Random</code> generator per game. A new game without a given seed is seeded by Python from the operating system
-<strong>[source]</strong>. The live bot's seeding is not visible to us (<a href="the-game-we-play.html">chapter 3</a>).</p>
+. The live bot's seeding is not visible to us (<a href="the-game-we-play.html">chapter 3</a>).</p>
 <h2 id="2-the-test">2. The test</h2>
 <p><code>tools_live/rng/seed_match.py</code> replays a live game's exact commands in the engine for every seed in a range and keeps
 the seeds that reproduce the game's dwarf blocks; <code>seed_refine.py</code> then checks further live events. For run 36:</p>
 <ul>
 <li>seeds 0 to 199,999 tried;</li>
 <li>244 seeds reproduce its four blocks (turns 130, 139, 171, 177), about the 1-in-800 rate expected by chance;</li>
-<li><strong>none</strong> also reproduces the robbery at turn 170 and the knife at turn 213 <strong>[engine]</strong>.</li>
+<li><strong>none</strong> also reproduces the robbery at turn 170 and the knife at turn 213.</li>
 </ul>
-<p>So the bot is not our engine with a small integer seed [inferred]; it most likely seeds from the clock or the
+<p>So the bot is not our engine with a small integer seed; it most likely seeds from the clock or the
 operating system. One game also showed no usable bias in the dice.</p>
 <h2 id="3-what-is-fixed-and-therefore-plannable">3. What is fixed, and therefore plannable</h2>
-<p>Some "random" events are not random at all, and the route exploits them <strong>[source]</strong>:</p>
+<p>Some "random" events are not random at all, and the route exploits them:</p>
 <ul>
 <li>the game's first knife volley cannot hit (stage 2);</li>
 <li>a following dwarf always blocks a straight-back move;</li>
@@ -140,5 +140,5 @@ runs' knife hit rate, 4 in 29 eligible knives, is consistent with 9.5%.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="pirate.html">12. The pirate: from thief to tool</a></span><span><a href="variance.html">14. Variance: a plan is a distribution</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:40 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

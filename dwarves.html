@@ -88,8 +88,8 @@ never throws the axe at all, accepts a higher chance of dying, and restarts earl
 we got there, with the numbers at each step.</p>
 <h2 id="1-why-a-model-was-needed">1. Why a model was needed</h2>
 <p>The first live runs (runs 3-7, 2026-12-05) followed the folk rule "kill the dwarves". Run 6 died to a knife at turn 49,
-and run 7 died too <strong>[observed]</strong>. Runs 19, 20 and 21 then died three times in a row, two of them on turns we had
-spent throwing the axe <strong>[observed]</strong> (<code>colossal_review_log.md</code>, 2026-12-06). We could not tell whether those deaths
+and run 7 died too. Runs 19, 20 and 21 then died three times in a row, two of them on turns we had
+spent throwing the axe (<code>colossal_review_log.md</code>, 2026-12-06). We could not tell whether those deaths
 were bad luck or bad policy, because we had no model of what the dwarves do. Folk rules disagreed with each other:
 "fight", "flee to the building", "never stand still". The only way to settle it was to read the code.</p>
 <h2 id="2-the-dwarf-model-from-the-source-figure-1">2. The dwarf model, from the source (figure 1)</h2>
@@ -98,37 +98,37 @@ were bad luck or bad policy, because we had no model of what the dwarves do. Fol
 from <code>game.py</code> <code>move_to</code> (157-190), <code>move_dwarves</code> (192-301) and the axe throw (1285).</em></p>
 <ol>
 <li><strong>No dwarves before the Hall of Mists.</strong> Rooms numbered below 15 (the surface, the building, the debris room, the
-   bird chamber) run no dwarf code <strong>[source]</strong>. Saying <code>plugh</code> or <code>xyzzy</code> there makes every follower forget you.</li>
+   bird chamber) run no dwarf code. Saying <code>plugh</code> or <code>xyzzy</code> there makes every follower forget you.</li>
 <li><strong>The first meeting.</strong> Once past the Hall of Mists, every <em>motion</em> turn has a 5% chance of the first meeting. Of
    the five dwarves, each of two coin flips removes one, leaving 3, 4 or 5. The first dwarf throws an axe that always
-   misses and leaves it on the floor <strong>[source]</strong>.</li>
+   misses and leaves it on the floor.</li>
 <li><strong>Only motion turns matter.</strong> Dwarves (and the pirate) act on moves, magic words, blocked moves, <code>look</code>,
-   <code>throw axe</code> and watering, not on <code>get</code>, <code>drop</code>, <code>inventory</code>, <code>fee</code> or <code>foo</code> <strong>[source]</strong>. A pickup is knife-free.</li>
+   <code>throw axe</code> and watering, not on <code>get</code>, <code>drop</code>, <code>inventory</code>, <code>fee</code> or <code>foo</code>. A pickup is knife-free.</li>
 <li><strong>Random walk, then pursuit.</strong> An unattached dwarf walks to a uniformly random exit, never straight back unless
    it is in a dead end. When your room is its new or previous room, it <em>attaches</em> and from then on is in your room
-   every motion turn <strong>[source]</strong>.</li>
+   every motion turn.</li>
 <li><strong>A dwarf throws only if it was already in your room last turn.</strong> Moving to a new room is safe: the follower
    trails you. A motion turn spent in place (a blocked move, <code>look</code>, watering, throwing the axe, the troll-blocked
-   <code>cross</code>) draws one knife from every attached dwarf <strong>[source]</strong>.</li>
+   <code>cross</code>) draws one knife from every attached dwarf.</li>
 <li><strong>Knives.</strong> Each knife hits with probability 0.095 × (dwarf_stage − 2): <strong>0% on the game's first volley</strong> (stage 2),
-   9.5% after it (stage 3). Feeding a dwarf raises the stage (never do it). One hit kills <strong>[source]</strong>.</li>
+   9.5% after it (stage 3). Feeding a dwarf raises the stage (never do it). One hit kills.</li>
 <li><strong>The certain block.</strong> A follower remembers the room it came from. A move straight back into that room is refused
    ("a little dwarf with a big knife blocks your way") and becomes a turn in place, so it also draws knives. For a
    dwarf met for the first time this turn, the remembered room is wherever its random walk came from, so a block is
-   possible but not certain <strong>[source]</strong>; this distinction became live Rule 53b on 2026-12-08.</li>
+   possible but not certain; this distinction became live Rule 53b on 2026-12-08.</li>
 </ol>
 <p><strong>Consequence.</strong> Knives come from a small, predictable set of turns: backtracks out of dead ends with a follower, the
 two waterings of the beanstalk, the troll-blocked return across the bridge, and the pirate bait loop. On route FKT07
-the eight worst spots by knife hits were all of this kind <strong>[engine]</strong> (<code>tools_live/rng/dwarf_heatmap.py</code>, 800 seeds,
+the eight worst spots by knife hits were all of this kind (<code>tools_live/rng/dwarf_heatmap.py</code>, 800 seeds,
 <code>CDT_aware_planner_update.md</code> §16). Most of them are forced: the Soft Room, the east pit, the den and the dark room
 each have one exit.</p>
 <h2 id="3-fight-flee-or-ignore-the-measurements">3. Fight, flee, or ignore: the measurements</h2>
-<p><strong>Fight (throw the axe).</strong> A throw kills one dwarf in three <strong>[source]</strong>, but it is itself a turn in place, so every
+<p><strong>Fight (throw the axe).</strong> A throw kills one dwarf in three, but it is itself a turn in place, so every
 <em>other</em> attached dwarf throws a knife, and picking the axe up again is one more turn. Live, our throws killed 2 dwarves
-in 9 attempts around runs 27-28 <strong>[observed]</strong>.</p>
+in 9 attempts around runs 27-28.</p>
 <p><strong>Flee (detour to a magic word).</strong> We built escape routes for every step (<code>colossal_escape.py</code>, every route played in
 the engine before use). On route FKT07, 23-24 of 800 simulated games beat the 239 record with escapes, against 212
-for simply carrying on <strong>[engine]</strong>. A detour costs about ten turns and meets new dwarves and the pirate on the way.</p>
+for simply carrying on. A detour costs about ten turns and meets new dwarves and the pirate on the way.</p>
 <p><strong>Ignore (never throw).</strong> Keep to the plan; a follower trails without throwing; accept the blocks.</p>
 <div class="tw"><table>
 <thead>
@@ -176,24 +176,24 @@ for simply carrying on <strong>[engine]</strong>. A detour costs about ten turns
 </tr>
 </tbody>
 </table></div>
-<p><em>Source: <code>colossal_strategy.md</code> §1f [engine].</em></p>
+<p><em>Source: <code>colossal_strategy.md</code> §1f.</em></p>
 <p><strong>The reversal.</strong> On 2026-12-06 the same comparison, scored by "games that reach 350", said never-throwing was worse
-(63 of 200 against 101 for fighting) <strong>[engine]</strong>. Scored by "hours until a new record", the answer flips. Dying
+(63 of 200 against 101 for fighting). Scored by "hours until a new record", the answer flips. Dying
 becomes cheap once you restart on purpose: a death is just an early restart, while a successful axe fight leaves you
 alive but several turns over plan and out of the running. <strong>The objective decides the policy.</strong> The same pattern
 appears in optimal-stopping problems, where maximising the chance of finishing differs from minimising the expected
-time to an exceptional result [inferred].</p>
+time to an exceptional result.</p>
 <h2 id="4-the-axe-four-reasons-it-stays-on-the-floor">4. The axe: four reasons it stays on the floor</h2>
 <ol>
-<li>Every throw is a turn in place: it costs a turn and draws a knife from every other follower <strong>[source]</strong>.</li>
-<li>It kills only one in three <strong>[source]</strong>; with 3-5 dwarves in the game, fighting to the end rarely ends.</li>
+<li>Every throw is a turn in place: it costs a turn and draws a knife from every other follower.</li>
+<li>It kills only one in three; with 3-5 dwarves in the game, fighting to the end rarely ends.</li>
 <li>Picking it up costs a turn, and carrying it costs one of the seven carry slots (<a href="route-design.html">chapter 10</a>).</li>
-<li>Measured, never throwing halves the expected hours per record (table above) <strong>[engine]</strong>.</li>
+<li>Measured, never throwing halves the expected hours per record (table above).</li>
 </ol>
 <p>The live rule since 2026-12-07 (<code>axe-nothrow</code>): never <code>throw axe</code>, never <code>get axe</code>; planned axe steps are skipped at
 no turn cost.</p>
 <h2 id="5-death-risk-on-the-current-route-fkt25">5. Death risk on the current route (FKT25)</h2>
-<p>2,400 simulated games, no restarts, policy as played <strong>[simulated]</strong> (<code>th_variance_report.py</code>):</p>
+<p>2,400 simulated games, no restarts, policy as played (<code>th_variance_report.py</code>):</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -243,7 +243,7 @@ no turn cost.</p>
 </tbody>
 </table></div>
 <p>Leg 2 carries the two waterings and the troll crossing; leg 3 the pirate bait loop and the den exit. Live, games end
-by restart far more often than by death (runs 54-66 mostly restarted on the turn limits) <strong>[observed]</strong>, because the
+by restart far more often than by death (runs 54-66 mostly restarted on the turn limits), because the
 restart limits cut most of the long, dangerous games first.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
@@ -284,5 +284,5 @@ restart limits cut most of the long, dangerous games first.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="route-design.html">10. Designing the route</a></span><span><a href="pirate.html">12. The pirate: from thief to tool</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:40 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

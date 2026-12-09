@@ -124,14 +124,14 @@ code-level quirk saves two turns on the golden eggs, and why the last leg needs 
 </tr>
 </tbody>
 </table></div>
-<p><em>Source: <code>FKT25fromFKT18t17DragonBeforeVase_chain.md</code> [engine].</em></p>
+<p><em>Source: <code>FKT25fromFKT18t17DragonBeforeVase_chain.md</code>.</em></p>
 <p><strong>Why legs exist at all.</strong> A treasure counts only when dropped inside the building, and you can carry only seven
-things (<code>game.py</code> 891: a pickup is refused when you already hold seven) <strong>[source]</strong>. The lamp is always one of them.
+things (<code>game.py</code> 891: a pickup is refused when you already hold seven). The lamp is always one of them.
 So the fifteen treasures, plus the tools needed to reach them (bottle, keys, food, rod, cage, bird, pillow), cannot
 travel together. Each leg starts and ends at the building.</p>
 <p><strong>Why four.</strong> Every three-leg merge we built was worse: either one leg became too long to carry, or it broke the
-ordering around the closing clock (section 4) <strong>[engine]</strong> (<code>colossal_strategy.md</code> §5). Leg 4 of FKT25 ends holding
-exactly seven things (eggs, emerald, lamp, pillow, rug, silver, vase) <strong>[engine]</strong>: the limit binds.</p>
+ordering around the closing clock (section 4) (<code>colossal_strategy.md</code> §5). Leg 4 of FKT25 ends holding
+exactly seven things (eggs, emerald, lamp, pillow, rug, silver, vase): the limit binds.</p>
 <p><strong>Why legs also make the analysis tractable.</strong> A leg is a closed sub-problem: the same start and end room, a fixed
 set of goals, a known carry budget. That gives:</p>
 <ul>
@@ -145,34 +145,33 @@ set of goals, a known carry budget. That gives:</p>
 <h2 id="2-the-bottle-and-its-contents-two-carries-not-one">2. The bottle and its contents: two carries, not one</h2>
 <p>Early in the project we assumed water in the bottle was part of the bottle. Live run 1 hit the carry limit in the
 middle of a dwarf fight because of it, and a later inventory proved it: holding lamp, pillow, food, bottle, water,
-axe and trident, the game refused the pearl <strong>[observed]</strong> (<code>colossal_moves.md</code>). In the engine the bottle and its
+axe and trident, the game refused the pearl (<code>colossal_moves.md</code>). In the engine the bottle and its
 liquid are separate objects in the inventory: in FKT25's leg 2 the inventory reads bottle, eggs, food, keys, lamp,
-<strong>oil</strong> at turn 67 <strong>[engine]</strong>. That is why leg 2 waters the plant, refills, oils the door and drops the empty bottle
+<strong>oil</strong> at turn 67. That is why leg 2 waters the plant, refills, oils the door and drops the empty bottle
 at the first chance: every turn the bottle is full, it costs a slot.</p>
 <h2 id="3-the-fee-shortcut-fee-fie-foe-foo">3. The fee shortcut ("fee fie foe foo")</h2>
 <p>The golden eggs, once given to the troll as the bridge toll, can be called back by saying <em>fee fie foe foo</em>. The game
 code (<code>i_fee</code>, 1462-1474) records the turn on which <code>fee</code> was said and accepts <code>foo</code> exactly three turns later. It
-never checks that <code>fie</code> and <code>foe</code> were said, and <code>foo</code> works in any room <strong>[source]</strong>. So the route says <code>fee</code>, makes
+never checks that <code>fie</code> and <code>foe</code> were said, and <code>foo</code> works in any room. So the route says <code>fee</code>, makes
 the two moves it needed anyway, then says <code>foo</code>: <strong>two turns saved</strong>.</p>
 <ul>
 <li>Found 2026-12-08 12:30 by an automated search of short command windows in the engine (the "peephole
   superoptimiser", theory item T1a; <code>tools_live/theory/th_peephole.py</code>).</li>
-<li>Confirmed live in run 53 (the 226-turn record): after <code>foo</code>, the reply showed the nest of golden eggs
-  <strong>[observed]</strong>.</li>
+<li>Confirmed live in run 53 (the 226-turn record): after <code>foo</code>, the reply showed the nest of golden eggs.</li>
 <li>Before the last first sighting the two turns shorten the game directly (route RAtweaked: 242 to 240); after it
-  they become closing-clock waits (section 4) <strong>[engine]</strong>.</li>
+  they become closing-clock waits (section 4).</li>
 <li>Live rule: <code>foo</code> is the third command sent after <code>fee</code>, whatever happens between, including a dwarf block.</li>
 </ul>
 <h2 id="4-the-closing-clock-and-why-the-last-leg-needs-spare-turns">4. The closing clock, and why the last leg needs spare turns</h2>
 <p>When the last of the fifteen treasures is first <em>seen</em>, a clock starts: the cave announces its closing after 30
-further turns spent in the deep cave (turns at Y2 and above ground do not count) <strong>[source]</strong> (<code>game.py</code> 466-470). All
+further turns spent in the deep cave (turns at Y2 and above ground do not count) (<code>game.py</code> 466-470). All
 treasures must be home before that, because the magic words stop working once the cave is closing. The useful
 consequence: work done in the deep cave after the last sighting is "free" up to 29 turns, because the game would have
 spent those turns waiting anyway. Turns of that window not used for work become waits in the endgame.</p>
 <p>A plan with spare waits has <strong>slack</strong>: a dwarf block after the last sighting replaces a wait instead of adding a
 turn. Run 48 shows it: two blocks after the rug sighting used up exactly the plan's two spare turns, and the game still
-finished on the predicted 227 <strong>[observed]</strong>. A plan with no slack pays for every late delay.</p>
-<p>The measurements were decisive. Plans that were shorter on paper but had no waits never beat the record <strong>[engine]</strong>:</p>
+finished on the predicted 227. A plan with no slack pays for every late delay.</p>
+<p>The measurements were decisive. Plans that were shorter on paper but had no waits never beat the record:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -238,5 +237,5 @@ FKT25 keeps one closing wait.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="simulator.html">9. The simulator and its calibration</a></span><span><a href="dwarves.html">11. Dwarves, death risk, and the axe</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:40 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
