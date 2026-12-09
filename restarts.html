@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>17. Choosing routes, and when to restart · Colossal Cave in the fewest turns</title>
+<meta name="description" content="A route&#x27;s dwarf-free length is a lower bound on its live result, not a prediction. What matters is how often a live game on it beats the record, and how lo"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/restarts.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html" class=cur>17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html">24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="17-choosing-routes-and-when-to-restart">17. Choosing routes, and when to restart</h1>
+<h2 id="1-the-right-score-for-a-route">1. The right score for a route</h2>
+<p>A route's dwarf-free length is a lower bound on its live result, not a prediction. What matters is how often a live
+game on it beats the record, and how long that takes. We score routes by:</p>
+<ul>
+<li><strong>record rate</strong>: the share of the 2,400 fixed simulated games that finish below the record;</li>
+<li><strong>expected hours per record</strong>: attempts needed (with restarts) times their average length, at the live pace.</li>
+</ul>
+<h2 id="2-restart-limits">2. Restart limits</h2>
+<p>At the end of each leg, the live game knows how many turns it is over plan. For every leg end and every over-plan
+value <em>v</em>, the simulator counts the games that were at <em>v</em> there and later beat the record. The restart limit is the
+largest <em>v</em> from which any game still beat it. A live game over the limit is abandoned, because nothing in 2,400
+simulated games recovered from there.</p>
+<p>For FKT25 against the record 226, the limits are <strong>1/1/2/3</strong> turns at the ends of legs
+1 to 4.</p>
+<p>The table behind those limits, from the 2,400 simulated games (over-plan is counted from the start of the game to
+the end of each leg; "beat" = later finished below 226) <strong>[simulated]</strong>:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Over plan at the leg end</th>
+<th>Leg 1: games / beat</th>
+<th>Leg 2</th>
+<th>Leg 3</th>
+<th>Leg 4</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1,741 / 306</td>
+<td>970 / 290</td>
+<td>1 / 0</td>
+<td>1 / 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>274 / 3</td>
+<td>466 / 19</td>
+<td>137 / 103</td>
+<td>26 / 26</td>
+</tr>
+<tr>
+<td>2</td>
+<td>155 / 0</td>
+<td>222 / 0</td>
+<td>365 / 206</td>
+<td>147 / 146</td>
+</tr>
+<tr>
+<td>3</td>
+<td>73 / 0</td>
+<td>89 / 0</td>
+<td>298 / 0</td>
+<td>248 / 137</td>
+</tr>
+<tr>
+<td>4</td>
+<td>26 / 0</td>
+<td>39 / 0</td>
+<td>143 / 0</td>
+<td>195 / 0</td>
+</tr>
+</tbody>
+</table></div>
+<p>Leg 3 is almost never on plan because the pirate's robbery always costs its extra pickup; that is why its limit
+is 2 while legs 1 and 2 allow only 1. With these limits a record attempt averages 138 commands, and a record takes
+about <strong>7.8 attempts, roughly 1,070 commands or 2.1 hours</strong> at the live pace (<code>colossal_fkt.py cost</code>).</p>
+<p>This is an optimal-stopping rule with the over-plan as its state. Two refinements were added from live play: restart
+mid-leg once a leg's limit is already exceeded, and Rule 53b, restart when a dwarf that has been following you makes a
+needed straight-back move certain to be blocked with the budget already spent (chapter 11).</p>
+<h2 id="3-why-a-better-rate-beats-a-shorter-plan">3. Why a better rate beats a shorter plan</h2>
+<p>FKT25 and its parent FKT18 differ by one dwarf-free turn, but FKT25 beats the record in 309 of
+2400 games against 52 for FKT18: its order puts the dragon before the vase and
+leaves slack where the delays fall. Likewise, every 230-turn plan with no closing waits beat the 239 record in 0 of
+800 games (chapter 10).</p>
+<h2 id="4-a-tested-alternative">4. A tested alternative</h2>
+<p>A decision-process restart rule, continue only while the value of continuing exceeds a fresh start (theory item T2),
+was built and tested on held-out seeds; the result was inconclusive, so the simple limits stay.</p>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The objective decides the policy</strong>: the same data answer different questions differently</td>
+<td>← <a href="variance.html">14. Variance: a plan is a distribution</a></td>
+<td><a href="every-road.html">25. Every road we took</a> →</td>
+</tr>
+<tr>
+<td><strong>Slack and the closing clock</strong>: why the shortest plan on paper is not the fastest in play</td>
+<td>← <a href="variance.html">14. Variance: a plan is a distribution</a></td>
+<td><a href="fkt25.html">23. The current route, FKT25</a> →</td>
+</tr>
+<tr>
+<td><strong>Luck, and how to live with it</strong>: a random game played for a deterministic record</td>
+<td>← <a href="variance.html">14. Variance: a plan is a distribution</a></td>
+<td><a href="runs.html">24. The record runs</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="exact-search.html">16. The exact search and the proof</a></span><span><a href="learning-from-runs.html">18. Learning from earlier runs</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

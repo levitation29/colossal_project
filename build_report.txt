@@ -1,0 +1,15 @@
+fig dwarf_engagement_model.png: 532 KB
+fig pirate_interaction_model.png: 355 KB
+fig fkt25_route_map.png: 224 KB
+fig records_over_runs.png: 73 KB
+fig run53_226.png: 226 KB
+fig run48_227.png: 262 KB
+fig run42_232_summary.png: 57 KB
+fig run34_243_summary.png: 92 KB
+fig heldkarp_not_enough.png: 282 KB
+fig maze_alike.png: 119 KB
+fig maze_different.png: 144 KB
+fig maze_map.png: 289 KB
+fig scoring_model.png: 533 KB
+pages 38, facts 17, total 7.3 MB, base https://levitation29.github.io/colossal_project/
+ERRORS:

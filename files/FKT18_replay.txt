@@ -1,0 +1,219 @@
+# FKT18fromFKT16cdtRun10c45d7d1DropRodBeforeBank: FKT tweak (fkt_tweak_workflow.md), parent FKT16feeSkip, cycle 18
+# idea: Fee-aware CDT search variant 45d7d1 of FKT16feeSkip: FKT16 with the den trip's bank and drop rod in the other order (search run 10). Dwarf-free 224. Saved 2026-12-08 for future comparison (Kevin 14:06).
+# saved 2026-12-08 14:07 MST by colossal_fkt.py save; dwarf-free 224 turns
+axe-nothrow
+e
+get lamp
+xyzzy
+on lamp
+crawl
+get cage
+pit
+e
+get bird
+pit
+d
+left
+get gold
+n
+d
+free bird
+drop cage
+s
+get jewel
+n
+w
+get coins
+e
+left
+n
+plover
+ne
+get pyramid
+out
+plover
+plugh
+drop gold
+drop jewel
+drop coins
+drop pyramid
+get bottle
+get food
+get keys
+plugh
+s
+d
+bedquilt
+slab
+s
+d
+pour water
+out
+slab
+climb
+reservoir
+get water
+out
+s
+d
+s
+d
+pour water
+out
+e
+d
+get oil
+out
+w
+d
+climb
+giant
+get eggs
+n
+oil door
+n
+get trident
+w
+climb
+drop bottle
+sw
+u
+toss eggs
+cross
+barren
+barren
+feed bear
+open chain
+get chain
+get bear
+fork
+left
+crawl
+get spice
+fork
+w
+w
+cross
+free bear
+cross
+sw
+d
+drop keys
+bedquilt
+e
+n
+open clam
+d
+d
+get pearl
+shell
+s
+climb
+e
+u
+n
+plugh
+drop trident
+drop pearl
+drop spice
+drop chain
+xyzzy
+get rod
+pit
+d
+w
+wave rod
+cross
+get diamo
+n
+climb
+e
+s
+s
+s
+n
+e
+bait-loop
+nw
+loot
+se
+n
+climb
+debris
+xyzzy
+drop rod
+bank
+plugh
+s
+d
+bedquilt
+w
+oriental
+n
+w
+drop lamp
+e
+get emerald
+out
+get lamp
+nw
+oriental
+get vase
+se
+ne
+slab
+climb
+s
+kill dragon
+get rug
+n
+d
+s
+d
+fee
+climb
+giant
+foo
+get eggs
+s
+climb
+out
+e
+e
+e
+get pillow
+out
+ne
+e
+climb
+e
+u
+get silver
+n
+plugh
+drop pillow
+drop silver
+drop eggs
+drop emerald
+drop rug
+drop vase
+plugh
+s
+wait-closing
+n
+plugh
+s
+d
+w
+d
+e
+get magazine
+e
+drop magazine
+wait
+sw
+get rod
+ne
+drop rod
+sw
+blast

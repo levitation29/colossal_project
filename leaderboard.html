@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>21. Leaderboard and head-to-head · Colossal Cave in the fewest turns</title>
+<meta name="description" content="Generated at build time from fastestrunresults.md and toolslive/site/publishedroutes.json. Three tables, never mixed: live games, results others published,"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/leaderboard.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html">17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html" class=cur>21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html">24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="21-leaderboard-and-head-to-head">21. Leaderboard and head-to-head</h1>
+<p><em>Generated at build time from <code>fastest_run_results.md</code> and <code>tools_live/site/published_routes.json</code>. Three tables, never mixed: live games, results others published, and published routes replayed in our engine.</em></p>
+<h2 id="a-our-records-live-games-full-game-the-games-own-turn-count">(a) Our records: live games, full game, the game's own turn count</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Turns</th>
+<th>Date</th>
+<th>Route</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>53</td>
+<td><strong>226</strong></td>
+<td>2026-12-08</td>
+<td>FKT18fromFKT16cdtRun10c45d7d1DropRodBeforeBank</td>
+</tr>
+<tr>
+<td>48</td>
+<td><strong>227</strong></td>
+<td>2026-12-08</td>
+<td>FKT15vaseBranch</td>
+</tr>
+<tr>
+<td>45</td>
+<td><strong>228</strong></td>
+<td>2026-12-07</td>
+<td>FKT14silverLastM2</td>
+</tr>
+<tr>
+<td>42</td>
+<td><strong>232</strong></td>
+<td>2026-12-07</td>
+<td>FKT10keepRod</td>
+</tr>
+<tr>
+<td>38</td>
+<td><strong>235</strong></td>
+<td>2026-12-07</td>
+<td>FKT07 + den branch</td>
+</tr>
+<tr>
+<td>36</td>
+<td><strong>239</strong></td>
+<td>2026-12-07</td>
+<td>FKT07</td>
+</tr>
+<tr>
+<td>34</td>
+<td><strong>243</strong></td>
+<td>2026-12-07</td>
+<td>RAtweaked no-throw</td>
+</tr>
+<tr>
+<td>31</td>
+<td><strong>244</strong></td>
+<td>2026-12-07</td>
+<td>RAtweaked no-throw</td>
+</tr>
+<tr>
+<td>26</td>
+<td><strong>247</strong></td>
+<td>2026-12-06</td>
+<td>RAtweaked, smart dwarf policy</td>
+</tr>
+</tbody>
+</table></div>
+<p>Target: the current route's best possible live finish is <strong>224</strong> (its dwarf-free length plus the pirate robbery's extra pickup). It has not been played yet.</p>
+<p><img alt="The record over the live games" src="figs/records_over_runs.png" /></p>
+<h2 id="b-results-others-have-published">(b) Results others have published</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Source</th>
+<th>What is counted</th>
+<th>Turns</th>
+<th>Comparable?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B. Schwartz's annotated game on the Harvard page, <a href="https://people.math.harvard.edu/~ctm/links/culture/adventure.html">https://people.math.harvard.edu/~ctm/links/culture/adventure.html</a></td>
+<td>a full 350-point game played on UNIX <code>adventure</code>, dwarves and all</td>
+<td><strong>342</strong></td>
+<td><strong>Yes</strong>, different port (the UNIX C version)</td>
+</tr>
+<tr>
+<td>python-adventure test walkthrough (<code>tests/walkthrough2.txt</code>), <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a></td>
+<td>the full game, seed 2</td>
+<td><strong>266</strong></td>
+<td><strong>Yes</strong>, same port</td>
+</tr>
+<tr>
+<td>StrategyWiki walkthrough, <a href="https://strategywiki.org/wiki/Colossal_Cave_Adventure/Walkthrough">https://strategywiki.org/wiki/Colossal_Cave_Adventure/Walkthrough</a></td>
+<td>moves, not counting dwarves, the pirate wait or Witt's End</td>
+<td>"about 215"</td>
+<td>No as stated; replayed in table (c)</td>
+</tr>
+<tr>
+<td>Rick Adams's site (Sean L. Palmer walkthrough), <a href="https://rickadams.org/adventure/walkthroughs/walkthru.html">https://rickadams.org/adventure/walkthroughs/walkthru.html</a></td>
+<td>commands, no count</td>
+<td>—</td>
+<td>replayed in table (c); played live by us: 269 (run 25, with our endgame)</td>
+</tr>
+<tr>
+<td>TASVideos 7072, Flash port HOLL0350, <a href="https://tasvideos.org/7072S">https://tasvideos.org/7072S</a></td>
+<td>real time (39.92 s)</td>
+<td>—</td>
+<td>No</td>
+</tr>
+<tr>
+<td>speedrun.com, Colossal Cave (2023 remake), <a href="https://www.speedrun.com/colossal_cave">https://www.speedrun.com/colossal_cave</a></td>
+<td>real time</td>
+<td>—</td>
+<td>No</td>
+</tr>
+</tbody>
+</table></div>
+<p>Searched again on 2026-12-09: no published 350-point game in fewer turns than ours was found. If you know of one, please tell us (<a href="how-we-count.html">How we count</a>).</p>
+<h2 id="c-published-routes-replayed-in-the-same-engine-as-ours">(c) Published routes, replayed in the same engine as ours</h2>
+<p><em>Each route is played in python-adventure exactly as published except for changes the port forces (listed below the table). "No dwarves" is the route's exact length with the pirate at his best. The other columns are over the same fixed simulated games we use for our own routes, playing straight through with no restarts [engine, simulated].</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>No dwarves</th>
+<th>Games</th>
+<th>Reach 350</th>
+<th>Died</th>
+<th>Median at 350</th>
+<th>Best at 350</th>
+<th>Below 226</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="https://strategywiki.org/wiki/Colossal_Cave_Adventure/Walkthrough">StrategyWiki walkthrough</a></td>
+<td>281</td>
+<td>2,400</td>
+<td>30%</td>
+<td>46%</td>
+<td>293</td>
+<td>282</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="https://rickadams.org/adventure/walkthroughs/walkthru.html">Sean L. Palmer walkthrough (Rick Adams's site), as written</a></td>
+<td>281-513 (median 281)†</td>
+<td>2,400</td>
+<td>39%</td>
+<td>54%</td>
+<td>296</td>
+<td>282</td>
+<td>0</td>
+</tr>
+<tr>
+<td><a href="https://dwheeler.com/adventure/">David A. Wheeler walkthrough</a></td>
+<td>355-426 (median 367)†</td>
+<td>2,400</td>
+<td>26%</td>
+<td>61%</td>
+<td>385</td>
+<td>359</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Palmer's legs with our endgame (played live as run 25: 269)</td>
+<td>248</td>
+<td>2,400</td>
+<td>40%</td>
+<td>53%</td>
+<td>262</td>
+<td>249</td>
+<td>0</td>
+</tr>
+<tr>
+<td>RAtweaked (our first record route: 247, 244, 243)</td>
+<td>242</td>
+<td>2,400</td>
+<td>28%</td>
+<td>69%</td>
+<td>245</td>
+<td>242</td>
+<td>0</td>
+</tr>
+<tr>
+<td>FKT25 (our current route)</td>
+<td>223</td>
+<td>2,400</td>
+<td>38%</td>
+<td>59%</td>
+<td>226</td>
+<td>224</td>
+<td>309</td>
+</tr>
+</tbody>
+</table></div>
+<p>† This route leaves Witt's End by trying exits, and each try succeeds only 5% of the time, so even with no dwarves its length depends on the dice (range over 30 seeds). That is also why its best game with dwarves can be shorter than its length on any one seed. Our own routes take no random moves.</p>
+<p><strong>What was changed to make each route run in this port:</strong></p>
+<ul>
+<li><strong>StrategyWiki walkthrough</strong>: PORT-ADAPTED copy of strategywiki_350_walkthrough.txt for python-adventure (2026-12-09). Changes, each forced by the port or by a prose step of the page: 1. "yes" after "kill dragon" removed: the bot (and our harness) answers the question itself; typed, it is an unknown word that costs a turn. 2. "diamond" -&gt; "diamonds" (3 places): this port does not know "diamond". 3. "wait until the cave closes" (prose) played as <code>wait</code> (inventory until the cave is closed) at Witt's End, after "drop magazine"; the page's "n" there (part of its prose "go north until you get out") is dropped, because the closed cave moves you to the repository anyway. 4. Nothing else changed: no panic at Y2, its own leg order and maze path.</li>
+<li><strong>Sean L. Palmer walkthrough (Rick Adams's site), as written</strong>: PORT-ADAPTED copy of rickadams_walkthrough.txt (2026-12-06) for the python-adventure port the bot runs. Every word he types is accepted by the free bear, get spice/jewel/diamond, on lamp). Changes, each forced by the port or by our pirate rule (user: adapt dwarves/pirate on the fly): 1. <code>yes</code> after <code>kill dragon</code> is dropped: the live bot answers "with your bare hands?" itself (runs 22-24). 2. The pirate: his route walks to the den and then repeats an 18-move maze tour "until the pirate steals something". We stop at the R92 brink on the way and use our bait protocol (<code>bait</code>: pace w/e until robbed, look while a dwarf follows; pirate_bait_leg_workflow.md §5-§7), then his own n, e, nw into the den. If he robbed earlier, the chest is already there and <code>bait</code> ends at once. 3. "REPEAT n until you get out" at Witt's End: <code>n</code> (a 5% exit draw in the 6. Robbery anywhere (the pirate is active from the first dwarf): at the den <code>loot</code> takes every treasure there (his <code>get chest</code>, <code>get diamond</code> plus anything robbed earlier); at home <code>bank</code> drops every treasure carried (his <code>drop chest</code>, <code>drop diamond</code>). Live: the same, by hand. 5. <code>diamond</code> -&gt; <code>diamonds</code>: the port's parser knows only the plural ("I don't know that word"). 4. "REPEAT wait until the Cave closes": <code>wait</code> = <code>inventory</code> until closed (no panic: as written). Played live with <code>inventory</code> (knife-free).</li>
+<li><strong>David A. Wheeler walkthrough</strong>: PORT-ADAPTED copy of wheeler_350_walkthrough.txt (cycle 7) for the python-adventure port the bot runs. Changes, each forced by the port: 1. "get all" in the building leaves the FOOD: water in the bottle is an inventory line in this port, so the gold would not fit (#20 as written). The food is fetched later anyway (his "get food" after "fill bottle"). 2. Translated by the replay harness (cc_tools/replay_engine.py): get/drop all, 3-word "with" commands, pour water -&gt; water plant, give -&gt; throw/feed, nugget -&gt; gold, HMK "sw" -&gt; "secret" (sw is a 35% draw), Swiss Cheese "nw" -&gt; "oriental" (50% draw), and "wait" is played OFF Y2 (the closing clock does not tick at Y2 in this port). 3. The bottle is NOT taken on trip 1 (with the axe a dwarf throws, the water line leaves no room for the gold); it is taken before trip 2. 4. His maze path to the pirate's den (s e s n) is the Inform layout; the port's is s e s s s n e e nw, out by se n d (source BFS; the adventuregamers MazeAlike route agrees).</li>
+</ul>
+<p>Read the table as a lineage: Palmer's published route needs about 280 turns even with no dwarves; our endgame alone brings it under 250; tidying it gave 242 (our first records); the closing-window routes and the fee shortcut brought it to 223.</p>
+<h2 id="head-to-head-our-record-against-the-best-comparable-published-games">Head to head: our record against the best comparable published games</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th>Harvard page game (UNIX)</th>
+<th>python-adventure walkthrough</th>
+<th>Our record (run 53)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Turns</td>
+<td>342</td>
+<td>266</td>
+<td>226</td>
+</tr>
+<tr>
+<td>Difference</td>
+<td>116 more</td>
+<td>40 more</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>Figure: the record game, turn by turn.</p>
+<p><img alt="Run 53, 226 turns: route and events" src="figs/run53_226.png" /></p>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The record, game by game</strong>: from 336 turns to 226, and the target of 224</td>
+<td>← <a href="runs.html">24. The record runs</a></td>
+<td><a href="routes.html">22. Routes FKT01 to FKT25</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="hands-off-play.html">20. Playing hands-off through a browser</a></span><span><a href="routes.html">22. Routes FKT01 to FKT25</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>12. The pirate: from thief to tool · Colossal Cave in the fewest turns</title>
+<meta name="description" content="The pirate steals every treasure you carry. In a normal game he is a nuisance. In a fewest-turn game he is essential, because in this version the pirate&#x27;s "><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/pirate.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html" class=cur>12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html">17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html">24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="the-pirate-from-thief-to-tool">The pirate: from thief to tool</h1>
+<h2 id="abstract">Abstract</h2>
+<p>The pirate steals every treasure you carry. In a normal game he is a nuisance. In a fewest-turn game he is
+essential, because in this version the pirate's chest, one of the fifteen treasures, only appears in his den after he
+has robbed you. We modelled his behaviour from the source, measured how long baiting takes, and designed the route
+so that the robbery costs the theoretical minimum of one turn.</p>
+<h2 id="1-the-model-from-the-source-figure-2">1. The model, from the source (figure 2)</h2>
+<p><img alt="Figure 2. Pirate interaction model" src="figs/pirate_interaction_model.png" /></p>
+<p><em>Figure 2. The pirate's states (left) and how route FKT25 uses him in leg 3 (right). <code>game.py</code> 202-292.</em></p>
+<ul>
+<li><strong>Asleep until the first dwarf meeting.</strong> He shares the dwarves' movement loop, so he does nothing until the
+  first dwarf has appeared <strong>[source]</strong>.</li>
+<li><strong>He moves only on your motion turns in the deep cave.</strong> You control his clock, not his direction <strong>[source]</strong>.</li>
+<li><strong>Roaming:</strong> a uniform random exit, never straight back; his first step out of the den is always to its doorstep.</li>
+<li><strong>Attached:</strong> once he has seen you, he is in your room on every motion turn, until you climb above the Hall of Mists.</li>
+<li><strong>The robbery is certain.</strong> Attached, if you carry any treasure (the pyramid is exempt in the Plover and Dark
+  rooms), he takes them all to the den that same turn, places the chest there the first time, then goes home and
+  forgets you <strong>[source]</strong>.</li>
+<li><strong>"Shiver me timbers."</strong> If the chest is the only treasure you have not seen, you carry and see no treasure, the
+  chest is not yet placed and your lamp is lit, he places the chest without stealing anything <strong>[source]</strong>.</li>
+<li><strong>Off for good</strong> once you have seen the chest. Until then he can rob you again.</li>
+</ul>
+<h2 id="2-what-we-tried">2. What we tried</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Idea</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bait with the gold, early in leg 1 (runs 16-17)</td>
+<td>works, but the wait for him was long and dark-room deaths followed <strong>[observed]</strong></td>
+</tr>
+<tr>
+<td>Pacing by the den's doorstep (the bait loop)</td>
+<td>the most reliable trigger, and the worst knife spot of the game: followers throw on every pace <strong>[engine]</strong></td>
+</tr>
+<tr>
+<td>Bait with the diamonds on the walk into the maze (current)</td>
+<td>the diamonds are on the way and are not a tool; the best case is a robbery during the walk-in with no loop at all (run 48, turn 134) <strong>[observed]</strong></td>
+</tr>
+<tr>
+<td>"Shiver me timbers" instead of a robbery (+0 turns)</td>
+<td>needs the chest to be the last unseen treasure, which forces the den visit late in the game; no plan found that gains from it so far (open, <a href="every-road.html">chapter 25</a>)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-the-price-of-the-chest">3. The price of the chest</h2>
+<p>A robbery moves the bait into the den, so the route picks it up a second time: <strong>+1 turn</strong>. That is why the current
+route's best live finish is 224 = 223 dwarf-free + 1 <strong>[engine]</strong>. Leg 3, which contains the pirate, has the widest
+spread of any leg: over 2,400 simulated games its median is 2 turns over plan and its 90th percentile 9, because the
+bait loop has no fixed length <strong>[simulated]</strong>. Leg 3's restart limit (2 turns against the record 226) stops the loop
+early.</p>
+<h2 id="limitations">Limitations</h2>
+<p>The pirate's random walk shares one random stream with the dwarves; we cannot predict or steer it (<a href="rng.html">chapter 13</a>).</p>
+<h2 id="references">References</h2>
+<ol>
+<li>python-adventure <code>game.py</code> 202-292, <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a>.</li>
+<li>Project: <code>pirate_bait_leg_workflow.md</code> §2-§5; <code>fkt_227_run48_how_its_done.md</code> §3.3.</li>
+</ol>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Folklore to measurement</strong>: rules of thumb replaced by source code, engine runs and live checks</td>
+<td>← <a href="dwarves.html">11. Dwarves, death risk, and the axe</a></td>
+<td><a href="rng.html">13. Can the dice be predicted?</a> →</td>
+</tr>
+<tr>
+<td><strong>Luck, and how to live with it</strong>: a random game played for a deterministic record</td>
+<td>← <a href="dwarves.html">11. Dwarves, death risk, and the axe</a></td>
+<td><a href="variance.html">14. Variance: a plan is a distribution</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="dwarves.html">11. Dwarves, death risk, and the axe</a></span><span><a href="rng.html">13. Can the dice be predicted?</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

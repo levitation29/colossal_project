@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>24. The record runs · Colossal Cave in the fewest turns</title>
+<meta name="description" content="Turns per leg are live; &quot;E&quot; is the endgame. Source: the project&#x27;s results file."><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/runs.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html">17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html" class=cur>24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="24-the-record-runs">24. The record runs</h1>
+<p><em>Turns per leg are live; "E" is the endgame. Source: the project's results file.</em></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Date</th>
+<th>Turns</th>
+<th>Route</th>
+<th>Legs + endgame</th>
+<th>Note</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>26</td>
+<td>2026-12-06</td>
+<td>247</td>
+<td>RAtweaked, fighting dwarves</td>
+<td>38/80/50/30 + 49</td>
+<td>first record</td>
+</tr>
+<tr>
+<td>31</td>
+<td>2026-12-07</td>
+<td>244</td>
+<td>RAtweaked, never throwing</td>
+<td>37/80/50/28 + 49</td>
+<td>robbed in the maze</td>
+</tr>
+<tr>
+<td>34</td>
+<td>2026-12-07</td>
+<td>243</td>
+<td>RAtweaked, never throwing</td>
+<td>38/80/48/29 + 48</td>
+<td></td>
+</tr>
+<tr>
+<td>36</td>
+<td>2026-12-07</td>
+<td>239</td>
+<td>FKT07</td>
+<td>37/81/37/56 + 28</td>
+<td>closing-window route</td>
+</tr>
+<tr>
+<td>38</td>
+<td>2026-12-07</td>
+<td>235</td>
+<td>FKT07 + den branch</td>
+<td>37/80/37/55 + 26</td>
+<td>three predicted blocks, all knives missed</td>
+</tr>
+<tr>
+<td>42</td>
+<td>2026-12-07</td>
+<td>232</td>
+<td>FKT10</td>
+<td>37/80/35/54 + 26</td>
+<td>robbed at the brink</td>
+</tr>
+<tr>
+<td>45</td>
+<td>2026-12-07</td>
+<td>228</td>
+<td>FKT14</td>
+<td>35/80/29/57 + 27</td>
+<td>robbed on the walk-in</td>
+</tr>
+<tr>
+<td>48</td>
+<td>2026-12-08</td>
+<td>227</td>
+<td>FKT15</td>
+<td>37/80/29/56 + 25</td>
+<td>two late blocks absorbed by the waits</td>
+</tr>
+<tr>
+<td><strong>53</strong></td>
+<td><strong>2026-12-08</strong></td>
+<td><strong>226</strong></td>
+<td><strong>FKT18</strong></td>
+<td><strong>35/81/28/56 + 26</strong></td>
+<td><strong>the fee shortcut confirmed live</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><img alt="The record over the live games, run 26 to run 53, with the 224 target" src="figs/records_over_runs.png" /></p>
+<h2 id="how-the-games-ended">How the games ended</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Games</th>
+<th>Records</th>
+<th>Restarted by the limits</th>
+<th>Died</th>
+<th>Abandoned (route change, mistakes)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>runs 27-53</td>
+<td>8</td>
+<td>10</td>
+<td>5</td>
+<td>4</td>
+</tr>
+<tr>
+<td>runs 54-66</td>
+<td>0</td>
+<td>13</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Runs 54-66 were played on FKT18 against the 226 record; all were restarted on the limits, most of them in leg 3 (the pirate leg).
+Run 66's restart followed a wrong send (chapter 20).</em></p>
+<h2 id="before-the-records-learning-to-finish">Before the records: learning to finish</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5</td>
+<td>148/350 in 309 turns</td>
+</tr>
+<tr>
+<td>16</td>
+<td>349/350 in 333</td>
+</tr>
+<tr>
+<td>17</td>
+<td>350 in 336: the first perfect game</td>
+</tr>
+<tr>
+<td>22</td>
+<td>350 in 337</td>
+</tr>
+<tr>
+<td>23</td>
+<td>350 in 273</td>
+</tr>
+<tr>
+<td>24</td>
+<td>350 in 281</td>
+</tr>
+<tr>
+<td>25</td>
+<td>350 in 269 (Rick Adams's walkthrough)</td>
+</tr>
+<tr>
+<td>26</td>
+<td>350 in 247: the first record</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="run-53-226-turns">Run 53: 226 turns</h2>
+<p><img alt="Run 53: the route and its events" src="figs/run53_226.png" /></p>
+<p>Plan 35/80/27/54 for the legs; the game spent four turns more: one dwarf block at the complex junction in leg 2, the
+robbery's second pickup in leg 3, and two blocks in leg 4 (the Giant Room and the Soft Room). The fee shortcut's <code>foo</code>
+returned the eggs as the source predicts. A full write-up: <a href="files/fkt_226_run53_how_its_done.pdf">run 53, how it was done (PDF)</a>.</p>
+<h2 id="run-48-227-turns">Run 48: 227 turns</h2>
+<p><img alt="Run 48: the route and its events" src="figs/run48_227.png" /></p>
+<p>The best case for the pirate: robbed on the step onto the den's doorstep at turn 134, no pacing. Two dwarf blocks
+after the last sighting used exactly the plan's two spare turns. Write-up:
+<a href="files/fkt_227_run48_how_its_done.pdf">run 48, how it was done (PDF)</a>.</p>
+<h2 id="earlier-records">Earlier records</h2>
+<p><img alt="Run 42, 232 turns: summary" src="figs/run42_232_summary.png" /></p>
+<p><img alt="Run 34, 243 turns: summary" src="figs/run34_243_summary.png" /></p>
+<h2 id="the-games-that-did-not-finish">The games that did not finish</h2>
+<p>About seventy live games were started; most were restarted early by the limits (chapter 17), some died (chapter
+11). Each one fed the post-run loop (chapter 18).</p>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Luck, and how to live with it</strong>: a random game played for a deterministic record</td>
+<td>← <a href="restarts.html">17. Choosing routes, and when to restart</a></td>
+<td>(end)</td>
+</tr>
+<tr>
+<td><strong>The record, game by game</strong>: from 336 turns to 226, and the target of 224</td>
+<td>← <a href="learning-by-play.html">5. Learning the cave by play</a></td>
+<td><a href="leaderboard.html">21. Leaderboard and head-to-head</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="fkt25.html">23. The current route, FKT25</a></span><span><a href="every-road.html">25. Every road we took</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

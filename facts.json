@@ -1,0 +1,70 @@
+{
+ "record.turns": {
+  "value": 226,
+  "source": "fastest_run_results.md, Current record"
+ },
+ "record.run": {
+  "value": 53,
+  "source": "fastest_run_results.md, Current record"
+ },
+ "record.date": {
+  "value": "2026-12-08",
+  "source": "fastest_run_results.md, record detail"
+ },
+ "fkt25.dwarf_free": {
+  "value": 223,
+  "source": "FKT25fromFKT18t17DragonBeforeVase_chain.md, Projected total"
+ },
+ "fkt25.waits": {
+  "value": 1,
+  "source": "FKT25fromFKT18t17DragonBeforeVase_chain.md, Projected total"
+ },
+ "fkt25.live_floor": {
+  "value": 224,
+  "source": "dwarf-free + the robbery's extra pickup"
+ },
+ "fkt25.beat": {
+  "value": 309,
+  "source": "tools_live/fkt/FKT25\u2026_budget_226.json, beat"
+ },
+ "fkt25.seeds": {
+  "value": 2400,
+  "source": "tools_live/fkt/FKT25\u2026_budget_226.json, seeds"
+ },
+ "fkt25.vs": {
+  "value": 226,
+  "source": "tools_live/fkt/FKT25\u2026_budget_226.json, record"
+ },
+ "fkt25.limits": {
+  "value": "1/1/2/3",
+  "source": "tools_live/fkt/FKT25\u2026_budget_226.json, legs"
+ },
+ "fkt25.reached": {
+  "value": 919,
+  "source": "variance_FKT25\u2026json"
+ },
+ "fkt25.died": {
+  "value": 1426,
+  "source": "variance_FKT25\u2026json"
+ },
+ "fkt25.fin_median": {
+  "value": 226,
+  "source": "variance_FKT25\u2026json"
+ },
+ "fkt25.fin_min": {
+  "value": 224,
+  "source": "variance_FKT25\u2026json"
+ },
+ "fkt18.beat": {
+  "value": 52,
+  "source": "tools_live/fkt/FKT18\u2026_budget_226.json, beat"
+ },
+ "chains.count": {
+  "value": 25,
+  "source": "FKT*_chain.md files"
+ },
+ "tools.python": {
+  "value": 117,
+  "source": "count of project .py files (excluding the vendored port)"
+ }
+}

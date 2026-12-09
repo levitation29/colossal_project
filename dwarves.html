@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11. Dwarves, death risk, and the axe · Colossal Cave in the fewest turns</title>
+<meta name="description" content="Five dwarves stand between a fewest-turn route and the score of 350. They cost turns by blocking moves and they end games with knives. Early on we treated "><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/dwarves.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html" class=cur>11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html">17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html">24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="dwarves-death-risk-and-why-we-put-the-axe-down">Dwarves, death risk, and why we put the axe down</h1>
+<h2 id="abstract">Abstract</h2>
+<p>Five dwarves stand between a fewest-turn route and the score of 350. They cost turns by blocking moves and they end
+games with knives. Early on we treated them as a fight: throw the axe, pick it up, throw again. Measured against the
+goal that actually matters, the expected time to a new record, fighting turned out to be the wrong policy. We read the
+dwarf code line by line, built a model of when a dwarf can throw and when it must block, and ended with a policy that
+never throws the axe at all, accepts a higher chance of dying, and restarts early instead. This chapter explains how
+we got there, with the numbers at each step.</p>
+<h2 id="1-why-a-model-was-needed">1. Why a model was needed</h2>
+<p>The first live runs (runs 3-7, 2026-12-05) followed the folk rule "kill the dwarves". Run 6 died to a knife at turn 49,
+and run 7 died too <strong>[observed]</strong>. Runs 19, 20 and 21 then died three times in a row, two of them on turns we had
+spent throwing the axe <strong>[observed]</strong> (<code>colossal_review_log.md</code>, 2026-12-06). We could not tell whether those deaths
+were bad luck or bad policy, because we had no model of what the dwarves do. Folk rules disagreed with each other:
+"fight", "flee to the building", "never stand still". The only way to settle it was to read the code.</p>
+<h2 id="2-the-dwarf-model-from-the-source-figure-1">2. The dwarf model, from the source (figure 1)</h2>
+<p><img alt="Figure 1. Dwarf engagement model" src="figs/dwarf_engagement_model.png" /></p>
+<p><em>Figure 1. What the game does each turn (left), and the choices open to the player with their costs (right). Drawn
+from <code>game.py</code> <code>move_to</code> (157-190), <code>move_dwarves</code> (192-301) and the axe throw (1285).</em></p>
+<ol>
+<li><strong>No dwarves before the Hall of Mists.</strong> Rooms numbered below 15 (the surface, the building, the debris room, the
+   bird chamber) run no dwarf code <strong>[source]</strong>. Saying <code>plugh</code> or <code>xyzzy</code> there makes every follower forget you.</li>
+<li><strong>The first meeting.</strong> Once past the Hall of Mists, every <em>motion</em> turn has a 5% chance of the first meeting. Of
+   the five dwarves, each of two coin flips removes one, leaving 3, 4 or 5. The first dwarf throws an axe that always
+   misses and leaves it on the floor <strong>[source]</strong>.</li>
+<li><strong>Only motion turns matter.</strong> Dwarves (and the pirate) act on moves, magic words, blocked moves, <code>look</code>,
+   <code>throw axe</code> and watering, not on <code>get</code>, <code>drop</code>, <code>inventory</code>, <code>fee</code> or <code>foo</code> <strong>[source]</strong>. A pickup is knife-free.</li>
+<li><strong>Random walk, then pursuit.</strong> An unattached dwarf walks to a uniformly random exit, never straight back unless
+   it is in a dead end. When your room is its new or previous room, it <em>attaches</em> and from then on is in your room
+   every motion turn <strong>[source]</strong>.</li>
+<li><strong>A dwarf throws only if it was already in your room last turn.</strong> Moving to a new room is safe: the follower
+   trails you. A motion turn spent in place (a blocked move, <code>look</code>, watering, throwing the axe, the troll-blocked
+   <code>cross</code>) draws one knife from every attached dwarf <strong>[source]</strong>.</li>
+<li><strong>Knives.</strong> Each knife hits with probability 0.095 × (dwarf_stage − 2): <strong>0% on the game's first volley</strong> (stage 2),
+   9.5% after it (stage 3). Feeding a dwarf raises the stage (never do it). One hit kills <strong>[source]</strong>.</li>
+<li><strong>The certain block.</strong> A follower remembers the room it came from. A move straight back into that room is refused
+   ("a little dwarf with a big knife blocks your way") and becomes a turn in place, so it also draws knives. For a
+   dwarf met for the first time this turn, the remembered room is wherever its random walk came from, so a block is
+   possible but not certain <strong>[source]</strong>; this distinction became live Rule 53b on 2026-12-08.</li>
+</ol>
+<p><strong>Consequence.</strong> Knives come from a small, predictable set of turns: backtracks out of dead ends with a follower, the
+two waterings of the beanstalk, the troll-blocked return across the bridge, and the pirate bait loop. On route FKT07
+the eight worst spots by knife hits were all of this kind <strong>[engine]</strong> (<code>tools_live/rng/dwarf_heatmap.py</code>, 800 seeds,
+<code>CDT_aware_planner_update.md</code> §16). Most of them are forced: the Soft Room, the east pit, the den and the dark room
+each have one exit.</p>
+<h2 id="3-fight-flee-or-ignore-the-measurements">3. Fight, flee, or ignore: the measurements</h2>
+<p><strong>Fight (throw the axe).</strong> A throw kills one dwarf in three <strong>[source]</strong>, but it is itself a turn in place, so every
+<em>other</em> attached dwarf throws a knife, and picking the axe up again is one more turn. Live, our throws killed 2 dwarves
+in 9 attempts around runs 27-28 <strong>[observed]</strong>.</p>
+<p><strong>Flee (detour to a magic word).</strong> We built escape routes for every step (<code>colossal_escape.py</code>, every route played in
+the engine before use). On route FKT07, 23-24 of 800 simulated games beat the 239 record with escapes, against 212
+for simply carrying on <strong>[engine]</strong>. A detour costs about ten turns and meets new dwarves and the pirate on the way.</p>
+<p><strong>Ignore (never throw).</strong> Keep to the plan; a follower trails without throwing; accept the blocks.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Policy (route RAtweaked, 800 seeds, 2026-12-07)</th>
+<th>Reach 350</th>
+<th>Deaths</th>
+<th>Median at 350</th>
+<th>Beat 247</th>
+<th>Hours per record</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>smart fight (one throw per room, always pick up)</td>
+<td>308</td>
+<td>445</td>
+<td>251</td>
+<td>55</td>
+<td>3.8</td>
+</tr>
+<tr>
+<td>never throw, from leg 1</td>
+<td>233</td>
+<td>544</td>
+<td>245</td>
+<td><strong>171</strong></td>
+<td><strong>1.8</strong></td>
+</tr>
+<tr>
+<td>never throw, from leg 2</td>
+<td>258</td>
+<td>513</td>
+<td>246</td>
+<td>136</td>
+<td>1.9</td>
+</tr>
+<tr>
+<td>never throw, from leg 3</td>
+<td>305</td>
+<td>442</td>
+<td>251</td>
+<td>52</td>
+<td>3.9</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>Source: <code>colossal_strategy.md</code> §1f [engine].</em></p>
+<p><strong>The reversal.</strong> On 2026-12-06 the same comparison, scored by "games that reach 350", said never-throwing was worse
+(63 of 200 against 101 for fighting) <strong>[engine]</strong>. Scored by "hours until a new record", the answer flips. Dying
+becomes cheap once you restart on purpose: a death is just an early restart, while a successful axe fight leaves you
+alive but several turns over plan and out of the running. <strong>The objective decides the policy.</strong> The same pattern
+appears in optimal-stopping problems, where maximising the chance of finishing differs from minimising the expected
+time to an exceptional result [inferred].</p>
+<h2 id="4-the-axe-four-reasons-it-stays-on-the-floor">4. The axe: four reasons it stays on the floor</h2>
+<ol>
+<li>Every throw is a turn in place: it costs a turn and draws a knife from every other follower <strong>[source]</strong>.</li>
+<li>It kills only one in three <strong>[source]</strong>; with 3-5 dwarves in the game, fighting to the end rarely ends.</li>
+<li>Picking it up costs a turn, and carrying it costs one of the seven carry slots (<a href="route-design.html">chapter 10</a>).</li>
+<li>Measured, never throwing halves the expected hours per record (table above) <strong>[engine]</strong>.</li>
+</ol>
+<p>The live rule since 2026-12-07 (<code>axe-nothrow</code>): never <code>throw axe</code>, never <code>get axe</code>; planned axe steps are skipped at
+no turn cost.</p>
+<h2 id="5-death-risk-on-the-current-route-fkt25">5. Death risk on the current route (FKT25)</h2>
+<p>2,400 simulated games, no restarts, policy as played <strong>[simulated]</strong> (<code>th_variance_report.py</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Leg</th>
+<th>Plan turns</th>
+<th>Games alive at the start</th>
+<th>Died in the leg</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>35</td>
+<td>2,400</td>
+<td>130</td>
+<td>5%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>80</td>
+<td>2,270</td>
+<td>460</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>3</td>
+<td>27</td>
+<td>1,810</td>
+<td>572</td>
+<td>32%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>55</td>
+<td>1,238</td>
+<td>215</td>
+<td>17%</td>
+</tr>
+<tr>
+<td>whole game</td>
+<td></td>
+<td></td>
+<td><strong>1,426</strong></td>
+<td><strong>59%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Leg 2 carries the two waterings and the troll crossing; leg 3 the pirate bait loop and the den exit. Live, games end
+by restart far more often than by death (runs 54-66 mostly restarted on the turn limits) <strong>[observed]</strong>, because the
+restart limits cut most of the long, dangerous games first.</p>
+<h2 id="limitations">Limitations</h2>
+<ul>
+<li>The death rates are for the simulator's policy without restarts; live restart decisions change who survives to
+  later legs.</li>
+<li>The dwarf model is the python-adventure port. We assume the live bot runs it (<a href="the-game-we-play.html">chapter 3</a>).</li>
+<li>The "certain block" applies to a dwarf that followed you; first-sighting blocks are modelled only by simulation.</li>
+</ul>
+<h2 id="references">References</h2>
+<ol>
+<li>python-adventure <code>game.py</code>, <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a> (commit 12f7ce9).</li>
+<li>Project files: <code>colossal_strategy.md</code> §1f, §2, §3; <code>CDT_aware_planner_update.md</code> §14-§16; <code>colossal_review_log.md</code>.</li>
+</ol>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Folklore to measurement</strong>: rules of thumb replaced by source code, engine runs and live checks</td>
+<td>← <a href="mechanics.html">4. Game mechanics that matter</a></td>
+<td><a href="pirate.html">12. The pirate: from thief to tool</a> →</td>
+</tr>
+<tr>
+<td><strong>The objective decides the policy</strong>: the same data answer different questions differently</td>
+<td>(start)</td>
+<td><a href="variance.html">14. Variance: a plan is a distribution</a> →</td>
+</tr>
+<tr>
+<td><strong>Luck, and how to live with it</strong>: a random game played for a deterministic record</td>
+<td>← <a href="rng.html">13. Can the dice be predicted?</a></td>
+<td><a href="pirate.html">12. The pirate: from thief to tool</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="route-design.html">10. Designing the route</a></span><span><a href="pirate.html">12. The pirate: from thief to tool</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:17 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
