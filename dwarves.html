@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>11. Dwarves, death risk, and the axe · Colossal Cave in the fewest turns</title>
 <meta name="description" content="Five dwarves stand between a fewest-turn route and the score of 350. They cost turns by blocking moves and they end games with knives. Early on we treated "><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
-<link rel="canonical" href="https://LOGIN.github.io/dwarves.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/dwarves.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
 :root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
@@ -249,6 +249,63 @@ no turn cost.</p>
 <p>Leg 2 carries the two waterings and the troll crossing; leg 3 the pirate bait loop and the den exit. Live, games end
 by restart far more often than by death (runs 54-66 mostly restarted on the turn limits), because the
 restart limits cut most of the long, dangerous games first.</p>
+<h2 id="6-dwarves-as-simple-agents-emergence-prediction-and-doctrine">6. Dwarves as simple agents: emergence, prediction and doctrine</h2>
+<p>Each dwarf rule in section 2 is a few lines of <code>move_dwarves</code>. Played against the cave's graph and your route,
+those rules make behaviour that none of them names: convoys of followers, rooms where a block is certain, and
+windows in which knives fly. Understanding that behaviour is what set our dwarf rules; the rules themselves came
+out much simpler than the model behind them.</p>
+<p><strong>What other fields call it.</strong></p>
+<ul>
+<li><em>Emergent gameplay</em> and <em>agent-based modelling</em>: simple local rules, complex collective behaviour. Reynolds's
+  boids (three rules make a flock, 1987) and Schelling's segregation model (mild preferences, sharp clustering,
+  1971) are the standard examples. Knowing every rule does not predict the system; you simulate it.</li>
+<li><em>Pac-Man's ghosts</em> are the closest game precedent: each chases a target with a short-sighted rule (Pittman, "The
+  Pac-Man Dossier"). They are deterministic, so players learned fixed patterns. The dwarves are random, so players
+  learn probabilities and a doctrine instead.</li>
+<li><em>Pursuit and evasion on graphs</em> ("cops and robbers"), including a randomly walking "drunk" robber (Kehagias and
+  Prałat, 2012). Adventure turns it round: the pursuers walk at random until they meet you, and the evader must also
+  finish a route.</li>
+<li><em>Enemy manipulation</em> is the speedrunners' name for exploiting an enemy's behaviour. Ours needs no control of the
+  random numbers.</li>
+<li><em>Partial observability</em>: you never see the room a dwarf came from, yet it decides whether going back is blocked.
+  Rule ER's test (a dwarf in two replies in a row is a follower) is a belief update.</li>
+<li><em>Threshold policies</em>: the best action depends on only a few features of a complicated state.</li>
+</ul>
+<p><strong>Volleys.</strong> Several dwarves can be in your room, and each throws on its own. Once the first volley is past, a
+knife hits 9.5% of the time, so with k dwarves throwing at least one hits with chance 1 - 0.905^k:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Dwarves throwing</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chance at least one knife hits</td>
+<td>9.5%</td>
+<td>18.1%</td>
+<td>25.9%</td>
+<td>32.9%</td>
+<td>39.3%</td>
+</tr>
+</tbody>
+</table></div>
+<p>Three dwarves throwing at once is survived about three volleys in four. Company is not the danger; standing still
+with company is. That is why 86% of knife deaths on the current route come on turns without a move.</p>
+<p><strong>Traps.</strong> A follower blocks only an exact backtrack, so the dangerous rooms are the ones a route must leave the way
+it came in: the Soft Room, the East Pit, the dark room, the alcove and the pirate's den. A magic word home drops
+every follower at once.</p>
+<p><strong>The doctrine that comes out.</strong> Three questions decide every turn: is a dwarf following, is the next move an exact
+backtrack, and will the next turn stand still? Keep moving, resend a blocked move, let a magic word home shed
+followers, and restart early when the risk is high.</p>
+<p><strong>Not yet measured.</strong> How many dwarves are alive and attached turn by turn on a route, how often three or more
+share a room, deaths by command type and number of dwarves present, and how often rule ER's follower test is wrong.
+These are the next simulator counts; they would turn the three questions into costs the route planner can use.</p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>The death rates are for the simulator's policy without restarts; live restart decisions change who survives to
@@ -259,6 +316,10 @@ restart limits cut most of the long, dangerous games first.</p>
 <h2 id="references">References</h2>
 <ol>
 <li>python-adventure <code>game.py</code>, <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a> (commit 12f7ce9).</li>
+<li>C. W. Reynolds, "Flocks, Herds and Schools: A Distributed Behavioral Model", <em>Computer Graphics</em> 21(4), 1987, 25-34, <a href="https://doi.org/10.1145/37402.37406">https://doi.org/10.1145/37402.37406</a>.</li>
+<li>T. C. Schelling, "Dynamic Models of Segregation", <em>Journal of Mathematical Sociology</em> 1(2), 1971, 143-186, <a href="https://doi.org/10.1080/0022250X.1971.9989794">https://doi.org/10.1080/0022250X.1971.9989794</a>.</li>
+<li>A. Kehagias and P. Prałat, "Some Remarks on Cops and Drunk Robbers", <em>Theoretical Computer Science</em> 463, 2012, 133-147, <a href="https://doi.org/10.1016/j.tcs.2012.08.016">https://doi.org/10.1016/j.tcs.2012.08.016</a>.</li>
+<li>J. Pittman, "The Pac-Man Dossier", <a href="https://www.gamedeveloper.com/design/the-pac-man-dossier">https://www.gamedeveloper.com/design/the-pac-man-dossier</a>.</li>
 <li>Project files: <code>colossal_strategy.md</code> §1f, §2, §3; <code>CDT_aware_planner_update.md</code> §14-§16; <code>colossal_review_log.md</code>.</li>
 </ol>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
@@ -288,5 +349,5 @@ restart limits cut most of the long, dangerous games first.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="route-design.html">10. Designing the route</a></span><span><a href="pirate.html">12. The pirate: from thief to tool</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:58 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 16:55 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

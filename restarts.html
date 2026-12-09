@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>17. Choosing routes, and when to restart · Colossal Cave in the fewest turns</title>
 <meta name="description" content="A route&#x27;s dwarf-free length is a lower bound on its live result, not a prediction. What matters is how often a live game on it beats the record, and how lo"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
-<link rel="canonical" href="https://LOGIN.github.io/restarts.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/restarts.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
 :root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
@@ -92,7 +92,7 @@ game on it beats the record, and how long that takes. We score routes by:</p>
 value <em>v</em>, the simulator counts the games that were at <em>v</em> there and later beat the record. The restart limit is the
 largest <em>v</em> from which any game still beat it. A live game over the limit is abandoned, because nothing in 2,400
 simulated games recovered from there.</p>
-<p>For FKT25 against the record 226, the limits are <strong>1/1/2/3</strong> turns at the ends of legs
+<p>For FKT25 against 226, the record before run 81, the limits are <strong>1/1/2/3</strong> turns at the ends of legs
 1 to 4.</p>
 <p>The table behind those limits, from the 2,400 simulated games (over-plan is counted from the start of the game to
 the end of each leg; "beat" = later finished below 226):</p>
@@ -193,5 +193,5 @@ record in-sample and 2.6 hours on fresh seeds.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="exact-search.html">16. The exact search and the proof</a></span><span><a href="learning-from-runs.html">18. Learning from earlier runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:58 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 16:55 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

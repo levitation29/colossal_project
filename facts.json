@@ -1,14 +1,14 @@
 {
  "record.turns": {
-  "value": 226,
+  "value": 225,
   "source": "fastest_run_results.md, Current record"
  },
  "record.run": {
-  "value": 53,
+  "value": 81,
   "source": "fastest_run_results.md, Current record"
  },
  "record.date": {
-  "value": "2026-12-08",
+  "value": "2026-12-09",
   "source": "fastest_run_results.md, record detail"
  },
  "fkt25.dwarf_free": {

@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Colossal Cave in the fewest turns: Colossal Cave Adventure 350 points, fewest turns</title>
 <meta name="description" content="The 350-point Colossal Cave Adventure (Crowther and Woods, 1977), played for the fewest turns: what we found, how, and what is still open. A research recor"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
-<link rel="canonical" href="https://LOGIN.github.io/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
 :root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
@@ -83,15 +83,15 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p><em>The 350-point Colossal Cave Adventure (Crowther and Woods, 1977), played for the fewest turns: what we found, how,
 and what is still open. A research record, 2026-12.</em></p>
 <p><strong>Kevin Normoyle and Trevor Deosaran</strong></p>
-<p><small>Version 1.18 · last modified 2026-12-09 14:58 MST</small></p>
-<p><img class="hero" src="figs/home_terminal_1977_screen.png" alt="A 1970s green-screen terminal running the original 1977 game: .RUN ADVENT, WELCOME TO ADVENTURE!! WOULD YOU LIKE INSTRUCTIONS?, N, the road and the building, then 223 more turns, BLAST, the explosion, You scored 350 out of a possible 350, using 226 turns., ADVENTURER GRANDMASTER, Congratulations!!"></p>
+<p><small>Version 1.20 · last modified 2026-12-09 16:55 MST</small></p>
+<p><img class="hero" src="figs/home_terminal_1977_screen_225.png" alt="A 1970s green-screen terminal running the original 1977 game: .RUN ADVENT, WELCOME TO ADVENTURE!! WOULD YOU LIKE INSTRUCTIONS?, N, the road and the building, then 222 more turns, BLAST, the explosion, You scored 350 out of a possible 350, using 225 turns., ADVENTURER GRANDMASTER, Congratulations!!"></p>
 <h2 id="abstract">Abstract</h2>
 <p>Colossal Cave Adventure, the first text adventure, asks the player to find fifteen treasures and survive the cave's
 closing for a perfect 350 points. We asked the question many players carried for decades: what is the <strong>fewest
 number of turns</strong> in which that can be done? Working from the game's source (Brandon Rhodes's Python port of the
 1977 game), a simulator of the dwarves and the pirate, exact search, and live games played hands-off through a
-browser, we lowered the best result we know of from 247 to <strong>226 turns</strong> (run 53,
-2026-12-08). Our current route needs 223 turns with no dwarf interference, and its best
+browser, we lowered the best result we know of from 247 to <strong>225 turns</strong> (run 81,
+2026-12-09). Our current route needs 223 turns with no dwarf interference, and its best
 possible live finish is 224. With its first two trips fixed, no arrangement of its errands is
 shorter; whether any route at all beats it is still open. The work was done by Kevin with Claude Opus 5.5, an AI
 model, writing and running the tools under his direction.</p>
@@ -103,11 +103,11 @@ drew this in 2026 in the style of those maps; it is a reconstruction, not a surv
 <p><em>Now: where the knives land, in 2,400 simulated games of our route played to the end; most deaths come on turns
 where the player stands still (<a href="dwarves.html">chapter 11</a>).</em></p>
 <h2 id="the-record-run-by-run">The record, run by run</h2>
-<p>247 (run 26) → 244 (run 31) → 243 (run 34) → 239 (run 36) → 235 (run 38) → 232 (run 42) → 228 (run 45) → 227 (run 48) → 226 (run 53)</p>
-<p><img alt="The record over the live games, run 26 to run 53" src="figs/records_over_runs.png" /></p>
-<p><strong>How the 226 turns were spent.</strong> Every turn of the record game, one cell each: four trips out from the building and
+<p>247 (run 26) → 244 (run 31) → 243 (run 34) → 239 (run 36) → 235 (run 38) → 232 (run 42) → 228 (run 45) → 227 (run 48) → 226 (run 53) → 225 (run 81)</p>
+<p><img alt="The record over the live games, run 26 to run 81" src="figs/records_over_runs_225.png" /></p>
+<p><strong>How the 225 turns were spent.</strong> Every turn of the record game, one cell each: four trips out from the building and
 back, then the closing.</p>
-<p><img alt="Every one of the 226 turns of the record game as a coloured cell, one row per trip: moves, magic words, treasures taken and banked, dwarf trouble and the closing waits" src="figs/record_game_ribbon.png" /></p>
+<p><img alt="Every one of the 225 turns of the record game as a coloured cell, one row per trip: moves, magic words, treasures taken and banked, dwarf trouble and the closing waits" src="figs/record_game_ribbon_225.png" /></p>
 <p><a href="leaderboard.html">The leaderboard and head-to-head comparison</a> · <a href="fkt25.html">The current route</a> ·
 <a href="how-we-count.html">How we count</a></p>
 <h2 id="where-to-start">Where to start</h2>
@@ -191,11 +191,11 @@ back, then the closing.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>The record, game by game</strong>: from 336 turns to 226, and the target of 224</td>
+<td><strong>The record, game by game</strong>: from 336 turns to 225, and the target of 224</td>
 <td>(start)</td>
 <td><a href="learning-by-play.html">5. Learning the cave by play</a> →</td>
 </tr>
 </tbody>
 </table></div><div class="pn"><span></span><span><a href="prologue.html">Prologue: a fifty-year question</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:58 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 16:55 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

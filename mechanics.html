@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>4. Game mechanics that matter · Colossal Cave in the fewest turns</title>
 <meta name="description" content="Every rule below is read in python-adventure game.py (commit 12f7ce9); line numbers given."><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
-<link rel="canonical" href="https://LOGIN.github.io/mechanics.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/mechanics.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
 :root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
@@ -159,6 +159,100 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 </table></div>
 <p>The magic words (<code>xyzzy</code>, <code>plugh</code>, <code>plover</code>) are travel-table entries in <code>advent.dat</code>; chapter 2 measures what each
 is worth.</p>
+<h2 id="the-two-closing-clocks">The two closing clocks</h2>
+<p>The game ends on two counters, <code>clock1</code> and <code>clock2</code> (<code>game.py</code> lines 49-50, 466-475, and the panic at 162-167 and,
+for the grate, 1052-1058).</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th></th>
+<th><code>clock1</code>: until "closing soon"</th>
+<th><code>clock2</code>: until "the cave is now closed"</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Starts at</td>
+<td>30</td>
+<td>50; cut to 15 by the panic (once)</td>
+</tr>
+<tr>
+<td>Ticks when</td>
+<td>every treasure has been seen at least once, and the command starts in the deep cave (location 15 or beyond, not Y2)</td>
+<td>every command once <code>clock1</code> has run out</td>
+</tr>
+<tr>
+<td>At zero</td>
+<td>"A sepulchral voice ... cave closing soon": <code>start_closing_cave()</code>; that turn's command still runs; magic words now fail</td>
+<td><code>close_cave()</code>: that turn's command is cancelled and you wake at the NE end of the repository</td>
+</tr>
+<tr>
+<td>Seen by the player</td>
+<td>nothing when it starts; only the message at zero</td>
+<td>the panic message, then the closing message</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The panic.</strong> While the cave is closing, any move that would end above ground (PLUGH at Y2 would take you to
+the building) is cancelled with "this exit is closed", and the first such try sets <code>clock2</code> to 15; so does trying to
+unlock the grate. Our endgame does this on purpose with PLUGH at Y2: 15 turns instead
+of 50.</p>
+<p><strong>Why the window matters.</strong> <code>clock1</code> starts silently at the first sighting of the last unseen treasure. The rest of
+the last trip runs inside its 30 ticks, so deep-cave work after that sighting costs nothing, and a dwarf block there
+replaces a closing wait instead of adding a turn. Turns at the building or at Y2 do not tick it. A perfect game
+therefore lasts (turns to the last treasure banked) + 54 − D, where D ≤ 29 is the number of deep-cave turns between
+the last first sighting and the last drop.</p>
+<p><strong>How we know the count live.</strong> The game prints nothing when <code>clock1</code> starts, so we do not wait for the message. At
+the end of the last trip, <code>colossal_clock.py</code> replays the commands actually sent in the engine (a dwarf-blocked move
+counts as a turn in place) and gives the exact number of waits; the page then plays the endgame and stops if Y2, the
+panic or the blast does not come when expected.</p>
+<p><strong>Run 81, the 225-turn record:</strong></p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Turn</th>
+<th>What happened</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>164</td>
+<td>the rug seen in the dragon's canyon, the last treasure not yet seen: <code>clock1</code> starts (30)</td>
+</tr>
+<tr>
+<td>200</td>
+<td>last treasure banked; 29 ticks used, 1 left; the clock tool says 0 waits</td>
+</tr>
+<tr>
+<td>201-202</td>
+<td><code>plugh</code> to Y2, <code>s</code>: no ticks (Y2 does not count)</td>
+</tr>
+<tr>
+<td>203</td>
+<td><code>n</code> into Y2: the last tick, "cave closing soon"; <code>clock2</code> = 50</td>
+</tr>
+<tr>
+<td>204</td>
+<td><code>plugh</code> at Y2: the panic, <code>clock2</code> = 15; the page projects 225</td>
+</tr>
+<tr>
+<td>205-212</td>
+<td>to Witt's End, the magazine dropped there (the last point)</td>
+</tr>
+<tr>
+<td>213-218</td>
+<td><code>inventory</code> while waiting</td>
+</tr>
+<tr>
+<td>219</td>
+<td><code>clock2</code> reaches 0: "the cave is now closed", the command cancelled, moved to the repository</td>
+</tr>
+<tr>
+<td>220-225</td>
+<td>the rod carried across, <code>blast</code>: 350 in 225</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -181,5 +275,5 @@ is worth.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a></span><span><a href="learning-by-play.html">5. Learning the cave by play</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:58 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 16:55 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
