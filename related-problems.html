@@ -2,7 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>8. Relation to other optimisation problems · Colossal Cave in the fewest turns</title>
 <meta name="description" content="A fewest-turn Adventure looks at first like the travelling salesman problem: visit fifteen treasure rooms by the shortest tour. It is not, and the ways it "><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
-<link rel="canonical" href="https://levitation29.github.io/colossal_project/related-problems.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+<link rel="canonical" href="https://LOGIN.github.io/related-problems.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
 :root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
@@ -151,11 +151,67 @@ classical ones, says what transferred, and what did not.</p>
 <tr>
 <td>Go-Explore, text-game agents (Jericho, TextWorld)</td>
 <td>archives of reached states; learned exploration</td>
-<td>not aimed at proofs</td>
+<td>Jericho's agents stayed at Adventure's starting score (below)</td>
 <td>not tried</td>
 </tr>
 </tbody>
 </table></div>
+<h2 id="prior-work-ai-research-that-played-adventure">Prior work: AI research that played Adventure</h2>
+<p>Adventure has been a test for AI agents for years, with very little success. As far as we found (web search,
+2026-12-09), no learned or language-model agent has finished the 350-point game, and no attempt of any kind has
+counted its turns.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Attempt</th>
+<th>Game played</th>
+<th>Agent</th>
+<th>Reported result on Adventure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Jericho benchmark, Hausknecht et al., AAAI 2020, <a href="https://ojs.aaai.org/index.php/AAAI/article/view/6297">https://ojs.aaai.org/index.php/AAAI/article/view/6297</a></td>
+<td><code>advent</code> (Z-machine)</td>
+<td>random, NAIL, TDQN, DRRN</td>
+<td>.1 of the maximum for all four, about the 36 points a new game starts with</td>
+</tr>
+<tr>
+<td>Bruce Tong, Ohio University McClure School blog, 19 Feb 2024, <a href="https://www.ohio.edu/scripps-college/mcclure/blog/chatgpt-and-colossal-cave-adventure">https://www.ohio.edu/scripps-college/mcclure/blog/chatgpt-and-colossal-cave-adventure</a></td>
+<td>the Unix game</td>
+<td>ChatGPT 3.5</td>
+<td>no score; it "mostly just wandered around the woods"</td>
+</tr>
+<tr>
+<td>Prediction market, 2024, <a href="https://manifold.markets/NLeseul/will-anyone-prompt-a-gpt-model-to-p">https://manifold.markets/NLeseul/will-anyone-prompt-a-gpt-model-to-p</a></td>
+<td>any version</td>
+<td>a prompted GPT model</td>
+<td>resolved "no": nobody banked five treasures automatically</td>
+</tr>
+<tr>
+<td>AdventureGPT, Lily Hughes-Robinson, <a href="https://github.com/oaguy1/AdventureGPT">https://github.com/oaguy1/AdventureGPT</a></td>
+<td>a Python port</td>
+<td>language-model agents</td>
+<td>no score published</td>
+</tr>
+<tr>
+<td>aaronsb/adventure, <a href="https://github.com/aaronsb/adventure">https://github.com/aaronsb/adventure</a></td>
+<td>python-adventure (the port we use)</td>
+<td>Claude Sonnet 4.6, with Haiku 4.5 as adviser</td>
+<td>no results published</td>
+</tr>
+<tr>
+<td>Terminal-Bench-Pro task, 21 Mar 2026, <a href="https://hub.harborframework.com/tasks/terminal-bench-pro/solve-colossal-cave-350-score">https://hub.harborframework.com/tasks/terminal-bench-pro/solve-colossal-cave-350-score</a></td>
+<td>an installed binary</td>
+<td>agents asked to write a 350-point solver</td>
+<td>no pass rates published</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What they have in common.</strong> Each treats Adventure as a game to make any progress in, not to finish fast. The
+learned agents of 2020 could not leave the starting score; the language-model attempts since have reported wandering
+or no numbers at all. Our approach is the opposite one: read the game's source, plan the whole route offline in the
+game's own code, and let the live player only execute the plan and decide when to restart.</p>
 <h2 id="why-plain-tsp-is-not-enough">Why plain TSP is not enough</h2>
 <p><img alt="Why Held-Karp is not enough" src="figs/heldkarp_not_enough.png" /></p>
 <ol>
@@ -168,7 +224,8 @@ classical ones, says what transferred, and what did not.</p>
    chance of a record, not the shortest on paper (chapter 14).</li>
 </ol>
 <h2 id="references">References</h2>
-<p>Project files <code>CDT_aware_planner_update.md</code> §17, <code>theory_research_plan.md</code> (research areas table).</p>
+<p>Project files <code>CDT_aware_planner_update.md</code> §17, <code>theory_research_plan.md</code> (research areas table); the prior-work
+search with every source, <code>research/ai_agents_on_adventure_20261209.md</code>.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -186,5 +243,5 @@ classical ones, says what transferred, and what did not.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="the-problem.html">7. The problem stated</a></span><span><a href="simulator.html">9. The simulator and its calibration</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 11:36 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 13:38 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
