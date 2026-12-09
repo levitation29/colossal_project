@@ -82,7 +82,8 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <h2 id="abstract">Abstract</h2>
 <p>Our live games were not played on our own computers. They were played on <strong>TnT Stories</strong>, a Facebook Messenger bot
 run by Trevor Deosaran that serves Colossal Cave one message at a time. We cannot see the bot's code. This chapter
-states our premise about which game it runs, the evidence for it, and what we cannot know.</p>
+states our premise about which game it runs, the evidence for it, how you can play it yourself (section 4), and
+what we cannot know.</p>
 <h2 id="1-the-premise">1. The premise</h2>
 <p>The bot runs <strong>python-adventure v1.7</strong> by Brandon Craig Rhodes: a Python 3 port of the 1977 Crowther-Woods FORTRAN
 game, driven by the original <code>advent.dat</code> data file (chapter 1). Everything we simulate, search and prove is done on
@@ -100,12 +101,33 @@ that port, so the premise matters.</p>
 <h2 id="3-what-the-bot-adds">3. What the bot adds</h2>
 <p>The bot wraps the game: banners, its own commands (<code>new</code>, <code>exit</code>, <code>restart adventure</code>), and an automatic "yes" to the
 game's question after <code>kill dragon</code> ("With what? Your bare hands?").</p>
-<h2 id="4-what-we-cannot-see">4. What we cannot see</h2>
+<h2 id="4-play-it-yourself">4. Play it yourself</h2>
+<p>TnT Stories is a public Facebook page, and anyone with a Facebook account can play.</p>
+<ol>
+<li><strong>Open the page:</strong> <a href="https://www.facebook.com/trinistories/">https://www.facebook.com/trinistories/</a> and press <strong>Message</strong>. Or open a chat directly:
+   <a href="https://m.me/trinistories">https://m.me/trinistories</a> (it opens in Messenger, on the web or in the phone app).</li>
+<li><strong>Start a game:</strong> send the message <code>new adventure</code>. The bot answers with the opening: <em>You are standing at the
+   end of a road before a small brick building...</em> and a short hint line of example commands.</li>
+<li><strong>Play:</strong> send one command per message, one or two words, as in 1977: directions (<code>n</code>, <code>s</code>, <code>e</code>, <code>w</code>, <code>ne</code>,
+   <code>nw</code>, <code>se</code>, <code>sw</code>, <code>u</code>, <code>d</code>, <code>in</code>, <code>out</code>), <code>look</code>, <code>inventory</code>, <code>get lamp</code>, <code>drop gold</code>, <code>on lamp</code>, the magic
+   words. The bot replies to each one. When the game asks a yes/no question, answer <code>yes</code> or <code>no</code>.</li>
+<li><strong>Pause and resume:</strong> <code>exit adventure</code> stops for now and keeps your game; <code>adventure</code> picks it up again.</li>
+<li><strong>Start over:</strong> <code>new adventure</code> (or <code>restart adventure</code>) begins a fresh game at once and <strong>discards the game you
+   had</strong>, without asking.</li>
+<li><strong>Check your progress for free:</strong> <code>check stats</code> shows your score, turns and lamp without using a turn. Avoid
+   <code>score</code>: on this bot it ends the game.</li>
+<li><strong>Finish:</strong> the game ends when you win (the cave closes and you blast your way out), when you die and decline
+   to be reincarnated, or when you quit. Its last message gives your score and turns: <em>You scored N out of a
+   possible 350 using T turns.</em> That line is your result (see <a href="how-we-count.html">How we count</a>).</li>
+</ol>
+<p>Send at a steady pace. Facebook may refuse messages sent very quickly ("Couldn't send"); if that happens, wait a
+minute and send again. The bot is run by Trevor Deosaran as a free service; please be kind to it.</p>
+<h2 id="5-what-we-cannot-see">5. What we cannot see</h2>
 <p>The bot's server code, its version, and its random seed. Our RNG study (chapter 13) shows it is not the port seeded
 with a small number. So the premise is strong evidence, not proof, and every live number on this site is the bot's
 own count.</p>
 <h2 id="references">References</h2>
 <p>Project files <code>source/PROVENANCE.txt</code> and <code>colossal_variant.md</code>; python-adventure,
 <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a>.</p><div class="pn"><span>← <a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a></span><span><a href="mechanics.html">4. Game mechanics that matter</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:40 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 10:41 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
