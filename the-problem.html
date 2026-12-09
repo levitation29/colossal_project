@@ -83,6 +83,18 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <h2 id="1-objective">1. Objective</h2>
 <p>Minimise <em>T</em>, the game's own turn count at the end of a game scoring 350/350, under the rules of the 1977 game as
 implemented in python-adventure.</p>
+<p>Because the dwarves and the pirate are random, a route is a policy, not a path, and what we actually minimise is
+the expected number of game turns played per record: the turns an attempt costs on average, divided by its chance
+of beating the target. A shorter plan lowers the first; slack and early restarts raise the second and cut the cost
+of failed attempts.</p>
+<p><strong>Stated formally</strong>, it is a stochastic shortest-path problem over the game's own states (Bertsekas and Tsitsiklis,
+1991). A state is the player's room, the objects carried and their places, the doors and creatures already dealt
+with, the clock, and where the dwarves and the pirate are; an action is a command; transitions are the game's code,
+random where the code draws a number; an attempt ends in death, at the final score, or at a restart. The state
+space is far too large to solve exactly, so we fix most of the policy by hand (the route, how to treat dwarves) and
+optimise the rest by simulation. Its relatives in operations research are stochastic vehicle routing (Gendreau,
+Laporte and Séguin, 1996) and dynamic vehicle routing, where routes are revised as information arrives (Pillac et
+al., 2013); chapter 8 compares them.</p>
 <h2 id="2-two-problems-in-one">2. Two problems in one</h2>
 <p><strong>The deterministic core.</strong> Switch off the dwarves and the pirate's randomness and the game is a deterministic state
 machine: each command maps one game state to the next. The fewest-turn game is then a shortest path in the state
@@ -106,11 +118,22 @@ deep-cave work done after the last sighting cost nothing until the window is ful
 <li><strong>Upper bounds</strong> come from routes that play: our best is 223 dwarf-free, 224
   best live, 226 achieved live.</li>
 <li><strong>Lower bounds</strong> come from relaxations: an exact search over a model of the route's errands proves 223 optimal with
-  the first two trips fixed; with every trip free the best proved lower bound is still far below (chapter 16).</li>
+  the first two trips fixed, that is, no arrangement of the route's 38 errands into its last trips is shorter; whether
+the errand set itself is complete is not proved. With every trip free the best proved lower bound is still far
+below (chapter 16).</li>
 </ul>
 <h2 id="5-what-solved-would-mean">5. What "solved" would mean</h2>
 <p>A proof that no 350-point game, with any route and perfect luck, takes fewer than <em>N</em> turns, together with a game of
 <em>N</em> turns. We have the second for 223 (dwarf-free) and the first only in part.</p>
+<h2 id="references">References</h2>
+<ol>
+<li>Bertsekas, D.P. and Tsitsiklis, J.N. 1991. An analysis of stochastic shortest path problems. <em>Mathematics of
+   Operations Research</em> 16(3), 580-595. <a href="https://doi.org/10.1287/moor.16.3.580">https://doi.org/10.1287/moor.16.3.580</a></li>
+<li>Gendreau, M., Laporte, G. and Séguin, R. 1996. Stochastic vehicle routing. <em>European Journal of Operational
+   Research</em> 88(1), 3-12. <a href="https://doi.org/10.1016/0377-2217(95">https://doi.org/10.1016/0377-2217(95</a>)00050-X</li>
+<li>Pillac, V., Gendreau, M., Guéret, C. and Medaglia, A.L. 2013. A review of dynamic vehicle routing problems.
+   <em>European Journal of Operational Research</em> 225(1), 1-11. <a href="https://doi.org/10.1016/j.ejor.2012.08.015">https://doi.org/10.1016/j.ejor.2012.08.015</a></li>
+</ol>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -133,5 +156,5 @@ deep-cave work done after the last sighting cost nothing until the window is ful
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="folklore-to-source.html">6. From folklore to source code</a></span><span><a href="related-problems.html">8. Relation to other optimisation problems</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 13:38 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:47 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

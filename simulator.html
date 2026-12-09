@@ -140,9 +140,50 @@ the simulator's on the same commands (<code>th_calibrate.py</code>, research ite
 </tr>
 </tbody>
 </table></div>
-<p>All three fall inside the ranges; sightings sit at the top edge. The test is written to call itself
-<strong>inconclusive</strong> below 20 games, and it does; game 20 is the next check. Separately, the live knife hit rate (4
-hits in 29 eligible knives, from the early runs) is consistent with the source's 9.5%.</p>
+<p>All three fall inside the ranges; sightings sit at the top edge. <strong>How the test works:</strong> for each live game it
+draws one simulated game of the same route and length, sums the counts, repeats this 5,000 times, and reports where
+the live total falls (two-sided p). <strong>Its power is low:</strong> with 19 games the simulated 95% ranges run from about half
+to about one and a half times their means, so only a rate off by half or more would show. The test is written to
+call itself <strong>inconclusive</strong> below 20 games, and it does; game 20 is the next check. Separately, the live knife hit
+rate (4 hits in 29 eligible knives, from the early runs; 95% interval 4% to 32%) is consistent with the source's
+9.5% but cannot pin it down.</p>
+<h2 id="5-uncertainty-and-fresh-seeds">5. Uncertainty and fresh seeds</h2>
+<p>Every simulated rate on this site is an estimate from a finite number of games, and routes are <em>chosen</em> on the
+same seeds they are scored on, which flatters the winner. Since 2026-12-09 the headline numbers carry 95% intervals
+and are checked on fresh seeds (<code>tools_live/theory/th_stats.py</code>, output <code>data/stats_FKT25.json</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>FKT25 against 226</th>
+<th>Seeds 0-2,399 (where it was chosen)</th>
+<th>Seeds 2,400-4,799 (fresh)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>games that beat 226</td>
+<td>309 (12.9%, 95% interval 11.6-14.3%)</td>
+<td>245 (10.2%, 9.1-11.5%)</td>
+</tr>
+<tr>
+<td>attempts per record</td>
+<td>7.8 (7.0-8.6)</td>
+<td>9.8</td>
+</tr>
+<tr>
+<td>restart limits fitted to these games</td>
+<td>1/1/2/3</td>
+<td>1/1/2/3 (the same)</td>
+</tr>
+<tr>
+<td>records lost by the limits or by rule ER</td>
+<td>0</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<p>The route really is good, but about 20% less good than its in-sample figure: expect the fresh-seed number live.
+The restart rules hold up out of sample.</p>
 <h2 id="limitations">Limitations</h2>
 <p>The simulator assumes the live bot is python-adventure (chapter 3). It cannot model a different random generator,
 which is why calibration is repeated after every run.</p>
@@ -163,5 +204,5 @@ which is why calibration is repeated after every run.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="related-problems.html">8. Relation to other optimisation problems</a></span><span><a href="route-design.html">10. Designing the route</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 13:38 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:47 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

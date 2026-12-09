@@ -83,9 +83,19 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p><strong>223 turns with no dwarf interference; best possible live finish 224;
 beats the 226 record in 309 of 2400 simulated games; restart limits
 1/1/2/3.</strong> It has not yet been completed live (the record, 226, was set on its parent FKT18).</p>
-<p><img alt="Every room route FKT25 visits: legs in colour, magic words, the riskiest knife spots" src="figs/fkt25_route_map.png" /></p>
-<p><em>Figure: the rooms FKT25 visits, each leg in its own colour, with the turn each treasure is picked up in the
-dwarf-free plan. Knife-spot counts come from the FKT07 heat map (800 simulated games).</em></p>
+<p>On fresh seeds (2,400-4,799) it beats 226 in 245 games, not 309: it was chosen because it did best on the first
+seeds, so expect the lower figure live (<a href="simulator.html">chapter 9</a>). Of the first 2,400 games, 919 reach 350
+(finishing at a median of 226, quartiles 225 and 227) and 1,426 die. The other 55 survive without 350: in 31 the
+cave began to close before the last trip got home, so its treasures could not be banked; in 14 the pirate robbed a
+second time; 10 had other causes.</p>
+<p><img alt="FKT25, trips 1 and 3" src="figs/route_trips13.png" /></p>
+<p><img alt="FKT25, trip 2" src="figs/route_trip2.png" /></p>
+<p><img alt="FKT25, trip 4 and the endgame" src="figs/route_trip4end.png" /></p>
+<p><em>Figures: the rooms FKT25 visits, one picture per part of the run: trips 1 and 3 (the upper cave, the fissure, the
+maze and the pirate), trip 2 (the deep cave to the west and north), trip 4 and the endgame. Dashed lines are the
+run, grey lines real passages, purple double lines magic words (named in each legend); stars mark the treasures
+taken, with the turn the dwarf-free plan takes them; red boxes are the likeliest knife spots in 800 simulated
+games of this route. The whole route on one page: <a href="figs/fkt25_route_map.png">figs/fkt25_route_map.png</a>.</em></p>
 <h2 id="the-commands">The commands</h2>
 <p><em>Leg 1 (35): coins, gold, jewelry, platinum pyramid.</em>
 <code>e</code> · <code>get lamp</code> · <code>xyzzy</code> · <code>on lamp</code> · <code>e</code> · <code>get cage</code> · <code>pit</code> · <code>e</code> · <code>get bird</code> · <code>w</code> · <code>d</code> · <code>s</code> · <code>get gold</code> · <code>n</code> ·
@@ -152,5 +162,5 @@ the pirate (chapters 11, 12). The distribution of finishes is in chapter 14.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="routes.html">22. Routes FKT01 to FKT25</a></span><span><a href="runs.html">24. The record runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-09 13:38 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-09 14:47 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>

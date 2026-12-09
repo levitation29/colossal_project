@@ -1,6 +1,11 @@
 fig dwarf_engagement_model.png: 532 KB
 fig pirate_interaction_model.png: 355 KB
 fig fkt25_route_map.png: 224 KB
+fig route_trips13.png: 571 KB
+fig route_trip2.png: 503 KB
+fig route_trip4end.png: 517 KB
+fig map1979_pencil.png: 577 KB
+fig knife_deaths.png: 82 KB
 fig records_over_runs.png: 73 KB
 fig home_terminal_1977src.png: 117 KB
 fig home_then_and_now.png: 122 KB
@@ -14,5 +19,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 38, facts 17, total 7.7 MB, base https://LOGIN.github.io/
+pages 38, facts 17, total 9.9 MB, base https://LOGIN.github.io/
 ERRORS:
