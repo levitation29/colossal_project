@@ -26,6 +26,14 @@ th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;tex
 th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
 img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
 img.hero{border:0;background:none;max-width:100%;border-radius:10px;margin:18px auto 8px}
+main img{cursor:zoom-in}
+#zv{position:fixed;inset:0;z-index:1000;background:rgba(20,24,22,.94);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:0;top:0;max-width:none;margin:0;border:0;transform-origin:0 0;cursor:grab;user-select:none;-webkit-user-drag:none}
+#zv img.drag{cursor:grabbing}
+#zv .zb{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:1001}
+#zv .zb button,#zv .zb a{font:600 15px 'IBM Plex Mono',monospace;background:#f4f7f2;color:#1d2b22;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+#zv .zh{position:fixed;left:12px;bottom:10px;color:#cfd6d1;font:13px 'IBM Plex Sans',sans-serif}
 blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
 .pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
 footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
@@ -131,5 +139,21 @@ be misused. Everything else about the method is described here and in the downlo
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="ai-under-direction.html">19. An AI research assistant under human direction</a></span><span><a href="leaderboard.html">21. Leaderboard and head-to-head</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:24 · text and data CC BY 4.0, code MIT ·
-the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div></body></html>
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:37 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
+<script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
+function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+function fit(){var W=innerWidth,H=innerHeight,w=im.naturalWidth||1,h=im.naturalHeight||1;s=Math.min((W-40)/w,(H-70)/h,1);x=(W-w*s)/2;y=(H-h*s)/2+20;ap()}
+function zoom(f,cx,cy){var n=Math.max(.1,Math.min(s*f,12));f=n/s;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s=n;ap()}
+function open(src,alt){im.onload=fit;im.src=src;im.alt=alt||'';op.href=src;v.classList.add('on');document.body.style.overflow='hidden';if(im.complete)fit()}
+function close(){v.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('main img').forEach(function(g){g.addEventListener('click',function(e){e.preventDefault();open(g.currentSrc||g.src,g.alt)})});
+v.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+v.addEventListener('dblclick',function(e){if(e.target===im)zoom(2,e.clientX,e.clientY)});
+v.addEventListener('pointerdown',function(e){if(e.target.closest('.zb'))return;pts[e.pointerId]=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId);im.classList.add('drag');last=[e.clientX,e.clientY,e.target===im]});
+v.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);if(k.length===2){var o=pts[k[0]],p=pts[k[1]],d0=Math.hypot(o[0]-p[0],o[1]-p[1]);pts[e.pointerId]=[e.clientX,e.clientY];o=pts[k[0]];p=pts[k[1]];var d1=Math.hypot(o[0]-p[0],o[1]-p[1]);if(d0)zoom(d1/d0,(o[0]+p[0])/2,(o[1]+p[1])/2);pd=1}else{x+=e.clientX-pts[e.pointerId][0];y+=e.clientY-pts[e.pointerId][1];pts[e.pointerId]=[e.clientX,e.clientY];ap()}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];im.classList.remove('drag');if(last&&!last[2]&&!pd&&Object.keys(pts).length===0&&Math.hypot(e.clientX-last[0],e.clientY-last[1])<5)close();if(!Object.keys(pts).length){pd=0;last=null}}
+v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.querySelector('.zb').addEventListener('click',function(e){var z=e.target.getAttribute('data-z');if(!z)return;var cx=innerWidth/2,cy=innerHeight/2;if(z==='in')zoom(1.4,cx,cy);else if(z==='out')zoom(1/1.4,cx,cy);else if(z==='fit')fit();else close()});
+addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')zoom(1.4,innerWidth/2,innerHeight/2);else if(e.key==='-')zoom(1/1.4,innerWidth/2,innerHeight/2);else if(e.key==='0')fit()});
+addEventListener('resize',function(){if(v.classList.contains('on'))fit()})})();</script></body></html>

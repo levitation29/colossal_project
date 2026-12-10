@@ -8,7 +8,7 @@ fig map1979_pencil.png: 253 KB
 fig knife_deaths.png: 82 KB
 fig records_over_runs_225.png: 74 KB
 fig home_terminal_1977_screen_225.png: 212 KB
-fig record_game_ribbon_225.png: 124 KB
+fig record_game_ribbon_225_v2.png: 309 KB
 fig run81_225.png: 239 KB
 fig run53_226.png: 226 KB
 fig run48_227.png: 262 KB
@@ -19,5 +19,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 38, facts 17, total 11.8 MB, base https://LOGIN.github.io/
+pages 38, facts 17, total 12.1 MB, base https://LOGIN.github.io/
 ERRORS:
