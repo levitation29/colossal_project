@@ -19,5 +19,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 38, facts 17, total 12.1 MB, base https://LOGIN.github.io/
+pages 38, facts 17, total 12.1 MB, base https://levitation29.github.io/colossal_project/
 ERRORS:
