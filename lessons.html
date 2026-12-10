@@ -92,13 +92,17 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <h2 id="1-the-objective-decides-the-policy">1. The objective decides the policy</h2>
 <p>Scored by "games that reach 350", fighting the dwarves won (101 of 200 against 63 for never throwing). Scored by
 "hours until a record", never throwing won by half (1.8 hours against 3.8). Same game, same code, opposite answers,
-because dying is cheap when you restart on purpose (<a href="dwarves.html">chapter 11</a>). Whenever an answer surprises you,
-first ask which question it answers.</p>
+because dying is cheap when you restart on purpose (<a href="dwarves.html">chapter 11</a>). On the current route the gap is
+wider: fighting beats 226 in 30 of 2,400 games against 309. Whenever an answer surprises you, first ask which
+question it answers: here the objective is turns played per record, and the policy follows from it.</p>
 <h2 id="2-slack-beats-nominal-length-under-uncertainty">2. Slack beats nominal length under uncertainty</h2>
 <p>Every 230-turn plan with no closing waits beat the 239 record in 0 of 800 simulated games; a 233-turn plan with
 spare waits beat it in 212 (<a href="route-design.html">chapter 10</a>). In run 48, two late dwarf blocks used up exactly the
 two spare turns and the game still finished on time. Schedules with no slack where the delays fall are fragile,
 however short they look.</p>
+<p>A route chosen on its own seeds flatters itself. FKT25 won the last-trip search with 309 records in 2,400 games; on
+2,400 fresh seeds it has 245, and the ratio to its parent fell from about six to about five. Every rate we quote for
+a chosen route is now also measured on seeds it was not chosen on (<a href="variance.html">chapter 14</a>).</p>
 <h2 id="3-read-the-source-not-the-folklore">3. Read the source, not the folklore</h2>
 <p>"Kill the dwarves", "the cave closes when you have everything", "waiting is wasted": each was wrong or half wrong,
 and about a hundred lines of code settled all three (<a href="folklore-to-source.html">chapter 6</a>). Three deaths in a row
@@ -119,10 +123,11 @@ when its proof can be re-run by anyone (<a href="exact-search.html">chapter 16</
 <p>For a day, the exact search "proved" things because of four bugs, one of which made it prune real plans. The cure
 was cheap: a test that makes the search rediscover a known answer, and another that makes it find a known better one
 (<a href="exact-search.html">chapter 16</a>).</p>
-<h2 id="8-an-ai-multiplies-a-persons-reach-and-needs-direction">8. An AI multiplies a person's reach, and needs direction</h2>
-<p>About 132 Python tools, 25 numbered routes and some seventy live games in a few days. The AI built
+<h2 id="8-in-this-project-an-ai-did-most-of-the-work-under-direction">8. In this project an AI did most of the work, under direction</h2>
+<p>About 133 Python tools, 25 numbered routes and more than eighty live games in a few days. The AI built
 and checked; the person chose questions, refused weak evidence and stopped dead ends. Several of the AI's mistakes
-were caught only because the person asked a plain question (<a href="ai-under-direction.html">chapter 19</a>).</p>
+were caught only because the person asked a plain question (<a href="ai-under-direction.html">chapter 19</a>). We did not
+measure the division of labour, so this is our account of one project, not a finding about AI in general.</p>
 <h2 id="9-old-problems-wait-for-new-tools">9. Old problems wait for new tools</h2>
 <p>In 1979 the question could not be answered: the source was rare, every experiment cost a night at a terminal, and
 luck could not be told from skill. An open port, cheap simulation and an AI changed all three
@@ -154,7 +159,7 @@ luck could not be told from skill. An open port, cheap simulation and an AI chan
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="open-problems.html">27. Open problems, and how to beat us</a></span><span><a href="faq.html">FAQ</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:59 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:28 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

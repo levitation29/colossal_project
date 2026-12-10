@@ -92,7 +92,8 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p>Most of the code, searches, simulations and live play in this project were done by Claude Opus 5.5, an AI model,
 working in long sessions with Kevin. The AI multiplied what one person could do in a week. It also made real
 mistakes, and the project's reliability came from the working practices built around it, most of them asked for by
-the human. This chapter describes the division of labour honestly.</p>
+the human. This chapter describes the division of labour; it does not measure it. We did not record the human's
+time or count which ideas came from whom.</p>
 <h2 id="1-who-did-what">1. Who did what</h2>
 <div class="tw"><table>
 <thead>
@@ -108,7 +109,7 @@ the human. This chapter describes the division of labour honestly.</p>
 </tr>
 <tr>
 <td>set the rules of live play (only game commands to the bot; pace; when to stop)</td>
-<td>wrote and tested about 132 Python tools</td>
+<td>wrote and tested about 133 Python tools</td>
 </tr>
 <tr>
 <td>chose what to try next, and stopped what was not worth it</td>
@@ -124,6 +125,10 @@ the human. This chapter describes the division of labour honestly.</p>
 </tr>
 </tbody>
 </table></div>
+<p>The usual pattern: the human asked a question (could a certain block be detected early? does fighting pay?), the
+model built the tool, ran the simulations and proposed a rule, and the human decided whether it went live. The human
+set the goal, the rules of play and the standard of evidence, chose what to try next and what to stop, and approved
+every change to how live games were played.</p>
 <h2 id="2-practices-that-made-it-work">2. Practices that made it work</h2>
 <ul>
 <li><strong>Written workflows</strong> for every repeated job (a live run, a post-run review, a route tweak, a research idea), so
@@ -186,7 +191,7 @@ refusing weak evidence, and stopping dead ends early.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="learning-from-runs.html">18. Learning from earlier runs</a></span><span><a href="hands-off-play.html">20. Playing hands-off through a browser</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:59 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:28 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

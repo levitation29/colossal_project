@@ -111,6 +111,28 @@ the bugs we found in our own proof machinery, and where the bound work stands.</
   turns is cut.</li>
 </ul>
 <p>If the search ends before its time limit, the best plan found is optimal <em>for this model</em>.</p>
+<p>Outline (simplified; the paper's appendix A):</p>
+<pre><code>search(state):
+  # state: room, errands done, load, treasures banked and seen, turns
+  if all errands done and all banked:
+      record turns + closing; return
+  if turns + bound(state) &gt;= best: return          # prune
+  if dominated(state): return    # same state seen in no more turns
+  for each errand e that is allowed now, nearest first:
+      search(state after walking to e and doing it)
+  if carrying a treasure:
+      search(state after walking home and banking)
+</code></pre>
+<p>The bound, one line per term:</p>
+<ul>
+<li><strong>commands of every remaining errand</strong>: each must be typed;</li>
+<li><strong>one drop per unbanked treasure</strong>: each must be dropped in the building;</li>
+<li><strong>the cheapest entry into each remaining errand room</strong>, on a relaxed graph with every door open: each room must be
+  walked into at least once, and opening doors can only make walks shorter.</li>
+</ul>
+<p>Each term is at most what any completion must spend, so the bound never exceeds the true remainder and pruning
+cannot remove the best plan. The 38 errands are listed in the paper's appendix B and on the
+<a href="downloads.html">Downloads</a> page.</p>
 <h2 id="3-results">3. Results</h2>
 <div class="tw"><table>
 <thead>
@@ -199,7 +221,7 @@ argument, and an independent check of the search, are the remaining work behind 
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="building-routes.html">15. Building routes</a></span><span><a href="restarts.html">17. Choosing routes, and when to restart</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:59 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:28 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

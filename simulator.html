@@ -169,8 +169,12 @@ usually one where a dwarf came early, while a game with no dwarf keeps going. Th
 the dice are the same. <strong>The restart-safe test</strong> (<code>th_calibrate_first.py</code>) looks only at when the first dwarf
 appeared, which no restart can change because restarts come after it, and treats a game with no dwarf as unfinished
 at its length (a one-sample log-rank test, which assumes a restart depends on the game so far, not on when the
-next dwarf would appear). A comparison against simulated games played under the full live restart policy would
-need neither correction; it is an open problem. It finds 34 first sightings where the simulator expects 38.7 (p = 0.45):
+next dwarf would appear). A third test needs neither correction: it compares whole attempts, each simulated game cut where the full live
+policy would end it (restart limits, rule ER, the leg-1 two-dwarf rule; <code>th_calibrate_policy.py --live-policy</code>).
+For the 13 live attempts on FKT25 against 226 (runs 71-84 without run 73, stopped by a refused send): turns 1,448
+against a simulated mean of 1,511 (p 0.82), knives 39 against 40.0 (p 1.0), blocks 13 against 10.9 (p 0.48),
+deaths 5 against 2.6 (p 0.18): consistent. Cut by the restart limits alone, the simulated attempts would show 64.5
+knives and 20.7 blocks, because the other rules end attempts exactly where following dwarves throw and block. It finds 34 first sightings where the simulator expects 38.7 (p = 0.45):
 consistent. With 36 games the knife and block ranges still run from about two thirds to one and a
 half times their means, so only a large error would show. Separately, the live knife hit
 rate (4 hits in 29 eligible knives, from the early runs; 95% interval 4% to 32%) is consistent with the source's
@@ -232,7 +236,7 @@ which is why calibration is repeated after every run.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="related-problems.html">8. Relation to other optimisation problems</a></span><span><a href="route-design.html">10. Designing the route</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:59 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:28 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
