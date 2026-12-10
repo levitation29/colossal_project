@@ -155,12 +155,16 @@ the end of each leg; "beat" = later finished below 226):</p>
 <p>Leg 3 is almost never on plan because the pirate's robbery always costs its extra pickup; that is why its limit
 is 2 while legs 1 and 2 allow only 1. With these limits a record attempt averages 138 commands, and a record takes
 about <strong>7.8 attempts, roughly 1,070 commands or 2.1 hours</strong> at the live pace (<code>colossal_fkt.py cost</code>).</p>
-<p>This is an optimal-stopping rule with the over-plan as its state. Two refinements were added from live play: restart
+<p>This is a stopping rule with the over-plan as its state, chosen to lose no simulated record, not to minimise turns
+per record, and it does not quite: a trip-1 limit of 0 instead of 1 gives up 3 of 309 records but cuts the turns
+per record by about 5% on the seeds it was set on and about 4% on fresh seeds (paired bootstrap 95% intervals 4-6%
+and 1-6%, <code>data/i3/limit_combos.json</code>); the trip-1 limit of 1 rests on 3 games of 274. Over-plan is counted from
+the start of the game, not per leg. Two refinements were added from live play: restart
 mid-leg once a leg's limit is already exceeded, and Rule 53b, restart when a dwarf that has been following you makes a
 needed straight-back move certain to be blocked with the budget already spent (chapter 11).</p>
 <h2 id="3-why-a-better-rate-beats-a-shorter-plan">3. Why a better rate beats a shorter plan</h2>
 <p>FKT25 and its parent FKT18 differ by one dwarf-free turn, but FKT25 beats the record in 309 of
-2400 games against 52 for FKT18: its order puts the dragon before the vase and
+2,400 games against 52 for FKT18: its order puts the dragon before the vase and
 leaves slack where the delays fall. Likewise, every 230-turn plan with no closing waits beat the 239 record in 0 of
 800 games (chapter 10).</p>
 <h2 id="4-a-tested-alternative">4. A tested alternative</h2>
@@ -201,7 +205,7 @@ record in-sample and 2.6 hours on fresh seeds.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="exact-search.html">16. The exact search and the proof</a></span><span><a href="learning-from-runs.html">18. Learning from earlier runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:12 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:37 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

@@ -185,7 +185,9 @@ for simply carrying on. A detour costs about ten turns and meets new dwarves and
 </tr>
 </tbody>
 </table></div>
-<p><em>Source: <code>colossal_strategy.md</code> §1f.</em></p>
+<p><em>Source: <code>colossal_strategy.md</code> §1f.</em> On the current route (FKT25, 2,400 seeds, against 226) the gap is wider:
+fighting (pick up the axe, throw at every dwarf) beats the record in 30 games and dies in 2,332, against 309 and
+1,426 for never throwing, about 8,600 turns per record against about 1,070.</p>
 <p><strong>The reversal.</strong> On 2026-12-06 the same comparison, scored by "games that reach 350", said never-throwing was worse
 (63 of 200 against 101 for fighting). Scored by "hours until a new record", the answer flips. Dying
 becomes cheap once you restart on purpose: a death is just an early restart, while a successful axe fight leaves you
@@ -304,7 +306,9 @@ knife hits 9.5% of the time, so with k dwarves throwing at least one hits with c
 </tbody>
 </table></div>
 <p>Three dwarves throwing at once is survived about three volleys in four. Company is not the danger; standing still
-with company is. That is why 86% of knife deaths on the current route come on turns without a move.</p>
+with company is. On the current route, turns without a move are only 7.6% of the turns spent with a dwarf in the
+room, yet they draw 79% of the knives and 86% of the knife deaths: a turn standing still with a dwarf killed 12.3%
+of the time, a turn on the move 0.17% (2,400 simulated games, <code>tools_live/theory/th_knife_exposure.py</code>).</p>
 <p><strong>Traps.</strong> A follower blocks only an exact backtrack, so the dangerous rooms are the ones a route must leave the way
 it came in: the Soft Room, the East Pit, the dark room, the alcove and the pirate's den. A magic word home drops
 every follower at once.</p>
@@ -357,7 +361,7 @@ These are the next simulator counts; they would turn the three questions into co
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="route-design.html">10. Designing the route</a></span><span><a href="pirate.html">12. The pirate: from thief to tool</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:12 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 01:37 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
