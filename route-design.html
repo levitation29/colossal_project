@@ -139,7 +139,8 @@ things (<code>game.py</code> 891: a pickup is refused when you already hold seve
 So the fifteen treasures, plus the tools needed to reach them (bottle, keys, food, rod, cage, bird, pillow), cannot
 travel together. Each leg starts and ends at the building.</p>
 <p><strong>Why four.</strong> Every three-leg merge we built was worse: either one leg became too long to carry, or it broke the
-ordering around the closing clock (section 4) (<code>colossal_strategy.md</code> §5). Leg 4 of FKT25 ends holding
+ordering around the closing clock (section 4) (<code>colossal_strategy.md</code> §5). On the route of that time, the local
+search found 224 dwarf-free turns with four trips, 224 with five, and 227 with three or six. Leg 4 of FKT25 ends holding
 exactly seven things (eggs, emerald, lamp, pillow, rug, silver, vase): the limit binds.</p>
 <p><strong>Why legs also make the analysis tractable.</strong> A leg is a closed sub-problem: the same start and end room, a fixed
 set of goals, a known carry budget. That gives:</p>
@@ -249,7 +250,7 @@ FKT25 keeps one closing wait.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="simulator.html">9. The simulator and its calibration</a></span><span><a href="dwarves.html">11. Dwarves, death risk, and the axe</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:48 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:58 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

@@ -181,6 +181,14 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <td><strong>35/80/29/56 + 25</strong></td>
 <td><strong>played hands-off; the closing window absorbed a late block</strong></td>
 </tr>
+<tr>
+<td>84</td>
+<td>2026-12-10</td>
+<td>225 (tie)</td>
+<td>FKT25</td>
+<td>35/80/29/55 + 26</td>
+<td>ties run 81; the 3rd game after play resumed</td>
+</tr>
 </tbody>
 </table></div>
 <p><img alt="The record over the live games, run 26 to run 81, with the 224 target" src="figs/records_over_runs_225.png" /></p>
@@ -211,16 +219,16 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <td>0</td>
 </tr>
 <tr>
-<td>runs 67-81</td>
+<td>runs 67-84</td>
+<td>1, and 1 tie</td>
+<td>11</td>
+<td>5</td>
 <td>1</td>
-<td>see the note</td>
-<td>see the note</td>
-<td>0</td>
 </tr>
 </tbody>
 </table></div>
 <p><em>Runs 54-66 were played on FKT18 against the 226 record; all were restarted on the limits, most of them in leg 3 (the pirate leg).
-Run 66's restart followed a wrong send (chapter 20). From run 71 the route was FKT25; runs 71-80 were restarted on the limits or died (runs 71 and 74 died in legs 4 and 2), and run 81 set the 225 record.</em></p>
+Run 66's restart followed a wrong send (chapter 20). From run 71 the route was FKT25. Runs 71-80 were restarted on the limits or died, run 81 set the 225 record, runs 82-83 were restarted or died, and run 84 tied it. The deaths were runs 71, 74, 79, 80 and 83. Run 70 was abandoned when Messenger refused a send; run 72's number was used for two games, so runs 67-84 are 19 games.</em></p>
 <h2 id="before-the-records-learning-to-finish">Before the records: learning to finish</h2>
 <div class="tw"><table>
 <thead>
@@ -264,6 +272,52 @@ Run 66's restart followed a wrong send (chapter 20). From run 71 the route was F
 </tr>
 </tbody>
 </table></div>
+<h2 id="run-84-a-tie-at-225-and-how-many-tries-it-takes">Run 84: a tie at 225, and how many tries it takes</h2>
+<p><img alt="Run 84: the route and its events" src="figs/run84_225.png" /></p>
+<p>Run 84 (2026-12-10 00:32) finished in 225 turns, the same as run 81. It went almost the same way: legs 1, 2 and 4
+on plan, leg 3 two over for the same two reasons (the pirate robbed in the maze, so a second diamond pickup, and a
+dwarf blocked the way out of his den). Leg 4 was clean, so the plan's one closing wait was used: 223 + 2 = 225 again.
+Only two knives were thrown, both missed. A full write-up:
+<a href="files/fkt_225_run84_how_its_done.pdf">run 84, how it was done (PDF)</a>.</p>
+<p><strong>How many tries?</strong> In simulation, 309 of 2400 games on FKT25 finish in 225 or fewer
+(12.9%) on the seeds the route was chosen on, and 245 of 2,400 (10.2%) on fresh seeds. Restarts do not change that
+rate, because they only stop games the simulator says will not make it. Live:</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Games on FKT25</th>
+<th>Played</th>
+<th>225 or fewer</th>
+<th>Expected (chosen seeds)</th>
+<th>Expected (fresh seeds)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>runs 71-81 (to the record)</td>
+<td>12</td>
+<td>1 (the 12th)</td>
+<td>1.5</td>
+<td>1.2</td>
+</tr>
+<tr>
+<td>runs 82-84 (after the record)</td>
+<td>3</td>
+<td>1 (the 3rd)</td>
+<td>0.4</td>
+<td>0.3</td>
+</tr>
+<tr>
+<td>all</td>
+<td>15</td>
+<td>2</td>
+<td>1.9</td>
+<td>1.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>The record came late and the tie came early. Together, 2 in 15 is what the simulator predicts on either set of
+seeds. Beating 225 is about 1 game in 51 on this route, with tighter limits.</p>
 <h2 id="run-81-225-turns">Run 81: 225 turns</h2>
 <p><img alt="Run 81: the route and its events" src="figs/run81_225.png" /></p>
 <p><img alt="Run 81, turn by turn: each of the 225 turns as a coloured cell, one row per trip" src="figs/record_game_ribbon_225_v2.png" /></p>
@@ -290,7 +344,7 @@ after the last sighting used exactly the plan's two spare turns. Write-up:
 <p><img alt="Run 42, 232 turns: summary" src="figs/run42_232_summary.png" /></p>
 <p><img alt="Run 34, 243 turns: summary" src="figs/run34_243_summary.png" /></p>
 <h2 id="the-games-that-did-not-finish">The games that did not finish</h2>
-<p>About seventy live games were started; most were restarted early by the limits (chapter 17), some died (chapter
+<p>More than eighty live games were started; most were restarted early by the limits (chapter 17), some died (chapter
 11). Each one fed the post-run loop (chapter 18).</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
@@ -314,7 +368,7 @@ after the last sighting used exactly the plan's two spare turns. Write-up:
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="fkt25.html">23. The current route, FKT25</a></span><span><a href="every-road.html">25. Every road we took</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:48 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:58 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

@@ -113,11 +113,11 @@ the <code>se</code> out of the den, and the <code>w</code> out of the Soft Room 
 end or the pirate's doing.</p>
 <h2 id="4-calibration-against-live-games">4. Calibration against live games</h2>
 <p>Live games are the only test the simulator cannot give itself. After each run, the game's counts are compared with
-the simulator's on the same commands (<code>th_calibrate.py</code>, research item T3). As of 2026-12-09:</p>
+the simulator's on the same commands (<code>th_calibrate.py</code>, research item T3). As of 2026-12-10, after run 84:</p>
 <div class="tw"><table>
 <thead>
 <tr>
-<th>Count (19 live games, 2,115 commands)</th>
+<th>Count (36 live games, 3,759 commands, runs 45-84)</th>
 <th>Live</th>
 <th>Simulated mean</th>
 <th>Simulated 95% range</th>
@@ -127,32 +127,45 @@ the simulator's on the same commands (<code>th_calibrate.py</code>, research ite
 <tbody>
 <tr>
 <td>knives thrown</td>
-<td>40</td>
-<td>54.6</td>
-<td>29-87</td>
-<td>0.33</td>
+<td>86</td>
+<td>100.2</td>
+<td>64-141</td>
+<td>0.49</td>
 </tr>
 <tr>
 <td>dwarf blocks</td>
-<td>15</td>
-<td>16.4</td>
-<td>8-27</td>
-<td>0.92</td>
+<td>29</td>
+<td>31.1</td>
+<td>19-45</td>
+<td>0.85</td>
 </tr>
 <tr>
-<td>dwarf sightings</td>
-<td>18</td>
-<td>15.3</td>
-<td>13-18</td>
-<td>0.06</td>
+<td>games with a dwarf seen (matched on length)</td>
+<td>34</td>
+<td>28.1</td>
+<td>24-32</td>
+<td>0.002</td>
+</tr>
+<tr>
+<td>first sightings, restart-safe test</td>
+<td>34</td>
+<td>38.7 expected</td>
+<td>z = -0.76</td>
+<td>0.45</td>
 </tr>
 </tbody>
 </table></div>
-<p>All three fall inside the ranges; sightings sit at the top edge. <strong>How the test works:</strong> for each live game it
-draws one simulated game of the same route and length, sums the counts, repeats this 5,000 times, and reports where
-the live total falls (two-sided p). <strong>Its power is low:</strong> with 19 games the simulated 95% ranges run from about half
-to about one and a half times their means, so only a rate off by half or more would show. The test is written to
-call itself <strong>inconclusive</strong> below 20 games, and it does; game 20 is the next check. Separately, the live knife hit
+<p>Knives and blocks fall well inside the ranges. The third row looks like a failure, but it is a flaw in that test, not
+in the simulator. <strong>How the test works:</strong> for each live game it draws one simulated game of the same route and length,
+sums the counts, repeats this 5,000 times, and reports where the live total falls (two-sided p). Matching on length
+is the problem for sightings: a live game is restarted <em>because</em> a dwarf caused trouble, so a short live game is
+usually one where a dwarf came early, while a game with no dwarf keeps going. That pushes the live count up even when
+the dice are the same. <strong>The restart-safe test</strong> (<code>th_calibrate_first.py</code>) looks only at when the first dwarf
+appeared, which no restart can change because restarts come after it, and treats a game with no dwarf as unfinished
+at its length (a one-sample log-rank test). It finds 34 first sightings where the simulator expects 38.7 (p = 0.45):
+consistent. The same restart effect pushes the live block count up a little, so blocks are if anything slightly
+fewer live than simulated. With 36 games the knife and block ranges still run from about two thirds to one and a
+half times their means, so only a large error would show. Separately, the live knife hit
 rate (4 hits in 29 eligible knives, from the early runs; 95% interval 4% to 32%) is consistent with the source's
 9.5% but cannot pin it down.</p>
 <h2 id="5-uncertainty-and-fresh-seeds">5. Uncertainty and fresh seeds</h2>
@@ -212,7 +225,7 @@ which is why calibration is repeated after every run.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="related-problems.html">8. Relation to other optimisation problems</a></span><span><a href="route-design.html">10. Designing the route</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:48 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-10 00:58 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
