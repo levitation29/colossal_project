@@ -190,10 +190,14 @@ that walking:</p>
 <td>single tour with precedence</td>
 <td>68-90, not closed</td>
 </tr>
+<tr>
+<td>trips home under the carry limit, no precedence</td>
+<td>79-90, not closed (best trip set found: 90)</td>
+</tr>
 </tbody>
 </table></div>
-<p>Even the best tour bound ignores the carry limit and the doors that open only later. The next steps: a capacitated,
-multi-trip model with precedence as a root bound, then distances that respect gate states, each tested on every
+<p>The tour bounds ignore the doors that open only later, and the trip model (last row) shows the carry limit adds at
+most 11 turns. The next steps: the trip model with precedence as a root bound, then distances that respect gate states, each tested on every
 logged plan before it is trusted.</p>
 <h2 id="6-what-a-finished-proof-would-and-would-not-say">6. What a finished proof would and would not say</h2>
 <p>It would prove that no plan expressible as an ordering of these errands beats 223. To claim the game itself is
@@ -221,7 +225,7 @@ argument, and an independent check of the search, are the remaining work behind 
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="building-routes.html">15. Building routes</a></span><span><a href="restarts.html">17. Choosing routes, and when to restart</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:50 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-11 13:14 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

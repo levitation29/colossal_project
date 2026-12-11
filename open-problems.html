@@ -94,8 +94,10 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 fixed, or none, 30-50 minute searches found nothing below 223, but their lower bounds stopped at about 158 and 146
 (chapter 16).</p>
 <p><strong>Why it is hard.</strong> The bound is weak in the walking: FKT25 walks 122 turns between errands, and the best bound
-computed so far (an exact single tour on a relaxed map) proves only 79. The missing 40 turns come from the carry
-limit (forcing trips home), precedence (tools before treasures) and doors that open only after an action.</p>
+computed so far (an exact single tour on a relaxed map) proves only 79. The missing turns come from the carry
+limit (forcing trips home), precedence (tools before treasures) and doors that open only after an action. A trip
+model (11 Dec 2026) shows the carry limit alone is worth at most 11 of them: under it the best trips on the relaxed map
+walk between 79 and 90 turns, so door states and order are the rest.</p>
 <p><strong>Worth.</strong> Zero turns if 223 is optimal, but it is the difference between "fewest known" and "solved". If a 222
 exists, one turn and the headline.</p>
 <p><strong>Approaches.</strong> A capacitated multi-trip routing model with precedence (CP-SAT or an integer program) as a root
@@ -153,7 +155,7 @@ it, another when you pick it up; see Zarf's comparison). Each has its own fewest
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a></span><span><a href="lessons.html">28. Lessons fifty years on</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-10 15:50 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-11 13:14 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
