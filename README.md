@@ -1,6 +1,8 @@
 # Colossal Cave in the fewest turns
 
-**Website: https://levitation29.github.io/colossal_project/**
+- **Website:** https://levitation29.github.io/colossal_project/
+- **Paper (PDF):** [Colossal Cave in the fewest turns](https://levitation29.github.io/colossal_project/files/colossal_fewest_turns.pdf),
+  by Kevin Normoyle and Trevor Deosaran (also in this repository as `files/colossal_fewest_turns.pdf`)
 
 This repository holds the published website of a project to finish *Colossal Cave Adventure* (Crowther and Woods,
 350-point version) with a full 350 points in as few game turns as possible, played live and hands-off.
@@ -36,7 +38,7 @@ python-adventure port (Apache License 2.0).
   project's sources and replaced as a whole on every release, so a change made directly here would be lost. To
   suggest a correction, email us (below).
 - Each page shows its version and build date. `facts.json` holds the key numbers the pages and the paper are built from.
-- An academic paper on the project is in preparation.
+- The paper's newest version is always `files/colossal_fewest_turns.pdf`; its version and date are on its first page.
 
 ## Licences
 
