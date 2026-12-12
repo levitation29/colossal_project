@@ -153,7 +153,7 @@ cannot remove the best plan. The 38 errands are listed in the paper's appendix B
 </tr>
 <tr>
 <td>Every trip free, 35 minutes</td>
-<td>nothing below 223; lower bound 145; not complete</td>
+<td>nothing below 223; lower bound 146 when stopped (145 at the start); not complete</td>
 </tr>
 <tr>
 <td>Every trip free, with the 79-turn walking tour in the bound</td>
@@ -165,6 +165,7 @@ cannot remove the best plan. The 38 errands are listed in the paper's appendix B
 </tr>
 </tbody>
 </table></div>
+<p><img alt="The proof's gap: each lower bound against the 223-turn plan" src="figs/proof_gap.png" /></p>
 <h2 id="4-our-own-bugs">4. Our own bugs</h2>
 <p>On 2026-12-08 we found that the search had been returning only its starting plan. Four bugs, each now covered by a
 test: the fee words were counted as four turns in the bound (over-estimating it, so real plans were pruned); there
@@ -197,7 +198,7 @@ that walking:</p>
 </tr>
 <tr>
 <td>single tour with precedence</td>
-<td>68-90, not closed</td>
+<td>at least 79 (the solver's interval was 68-90, not closed; adding precedence cannot lower the 79)</td>
 </tr>
 <tr>
 <td>trips home under the carry limit, no precedence</td>
@@ -234,7 +235,7 @@ argument, and an independent check of the search, are the remaining work behind 
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="building-routes.html">15. Building routes</a></span><span><a href="restarts.html">17. Choosing routes, and when to restart</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-11 22:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:45 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

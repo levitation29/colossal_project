@@ -143,6 +143,59 @@ route's best live finish is 224 = 223 dwarf-free + 1. Leg 3, which contains the 
 spread of any leg: over 2,400 simulated games its median is 2 turns over plan and its 90th percentile 9, because the
 bait loop has no fixed length. Leg 3's restart limit (2 turns against 226, the record before run 81) stops the loop
 early.</p>
+<h2 id="4-how-long-baiting-takes">4. How long baiting takes</h2>
+<p>The pirate starts in his den and walks at random; he robs you when he finds you carrying treasure. We measured the
+wait in the engine (dwarves removed, 400 seeds per row, the player pacing back and forth by the den's doorstep,
+<code>colossal_pirate_sim.py</code>):</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Turns he has roamed since waking</th>
+<th>Robbed within 300 turns</th>
+<th>Median wait</th>
+<th>90th percentile</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>100%</td>
+<td>3</td>
+<td>6</td>
+</tr>
+<tr>
+<td>10</td>
+<td>94%</td>
+<td>3</td>
+<td>31</td>
+</tr>
+<tr>
+<td>25</td>
+<td>86%</td>
+<td>5</td>
+<td>123</td>
+</tr>
+<tr>
+<td>100</td>
+<td>69%</td>
+<td>33</td>
+<td>197</td>
+</tr>
+<tr>
+<td>250</td>
+<td>64%</td>
+<td>49</td>
+<td>227</td>
+</tr>
+</tbody>
+</table></div>
+<p>The earlier you bait, the shorter and surer the wait: after 100 turns of roaming a third of games are not robbed
+within 300 turns. Pacing beats standing still: after 50 turns of roaming, the median wait is 11 turns pacing and 17
+standing with <code>look</code> (each <code>look</code> moves him one step too, but he sees you in his new room or the one he just left,
+so moving covers more of his path). Waiting by the Hall of Mists is far worse (a median of 55 to 85). Nothing lures
+him: no sound, item or action, only his random walk while you move or look. Early routes baited him in the first trip for
+that reason; the current route meets him in its third trip, on the walk into the maze with the diamonds (section 2),
+and accepts the longer, more random wait that leg 3's spread shows.</p>
 <h2 id="limitations">Limitations</h2>
 <p>The pirate's random walk shares one random stream with the dwarves; we cannot predict or steer it (<a href="rng.html">chapter 13</a>).</p>
 <h2 id="references">References</h2>
@@ -172,7 +225,7 @@ early.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="dwarves.html">11. Dwarves, death risk, and the axe</a></span><span><a href="rng.html">13. Can the dice be predicted?</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-11 22:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:45 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

@@ -59,6 +59,34 @@
   "value": 52,
   "source": "tools_live/fkt/FKT18\u2026_budget_226.json, beat"
  },
+ "fkt25.fresh_beat": {
+  "value": 245,
+  "source": "data/heldout/FKT25_budget_226_heldout2400.json, beat (seeds 2,400-4,799)"
+ },
+ "j.l1123_in": {
+  "value": 911,
+  "source": "early_restart_..._lim1123.json, limits 1/1/2/3 + certain-block rule, seeds 0-2,399"
+ },
+ "j.l1123_fresh": {
+  "value": 1124,
+  "source": "early_restart_..._lim1123_heldout2400.json, seeds 2,400-4,799"
+ },
+ "j.l0023_in": {
+  "value": 809,
+  "source": "early_restart_..._lim0023.json, limits 0/0/2/3 + certain-block rule, seeds 0-2,399"
+ },
+ "j.l0023_fresh": {
+  "value": 1027,
+  "source": "early_restart_..._lim0023_heldout2400.json, seeds 2,400-4,799"
+ },
+ "j.l1123_third": {
+  "value": 973,
+  "source": "early_restart_..._lim1123_heldout4800.json, seeds 4,800-7,199"
+ },
+ "j.l0023_third": {
+  "value": 889,
+  "source": "early_restart_..._lim0023_heldout4800.json, seeds 4,800-7,199"
+ },
  "chains.count": {
   "value": 25,
   "source": "FKT*_chain.md files"

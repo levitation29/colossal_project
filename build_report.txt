@@ -6,6 +6,10 @@ fig route_trip2.png: 503 KB
 fig route_trip4end.png: 517 KB
 fig map1979_pencil.png: 253 KB
 fig knife_deaths.png: 82 KB
+fig history_timeline.png: 216 KB
+fig proof_gap.png: 134 KB
+fig restart_limits.png: 145 KB
+fig ai_loop.png: 100 KB
 fig records_over_runs_225.png: 74 KB
 fig home_terminal_1977_screen_225.png: 212 KB
 fig record_game_ribbon_225_v2.png: 309 KB
@@ -20,5 +24,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 39, facts 17, total 17.7 MB, base https://levitation29.github.io/colossal_project/
+pages 39, facts 24, total 18.3 MB, base https://levitation29.github.io/colossal_project/
 ERRORS:

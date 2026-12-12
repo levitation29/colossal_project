@@ -95,8 +95,8 @@ edited the best route by hand-sized ideas and measured each one, and an errand-l
 constraints and ranks its candidates in the simulator. This chapter describes each, with what it produced.</p>
 <h2 id="1-generation-1-whole-game-planners-2026-12-05-to-12-07">1. Generation 1: whole-game planners (2026-12-05 to 12-07)</h2>
 <p><code>colossal_route.py</code> grouped the treasures into legs, routed each leg on the map, and emitted a command list with a
-leg table. Hundreds of candidate plans were generated (the project keeps 236 of them). The best of this generation,
-built on Rick Adams's walkthrough and tidied ("RAtweaked"), was 242 turns dwarf-free and set the first records (247,
+leg table. Hundreds of candidate plans were generated (the project keeps 194 of them, with 42 chain pages). The best of this generation,
+built on Palmer's walkthrough (on Rick Adams's site) and tidied ("RAtweaked"), was 242 turns dwarf-free and set the first records (247,
 244, 243). Its weakness was the closing clock: it waited 25 turns at the end.</p>
 <h2 id="2-generation-2-the-tweak-workflow-fkt01-fkt16">2. Generation 2: the tweak workflow (FKT01-FKT16)</h2>
 <p>Each tweak was one idea applied to the current best route, replayed in the engine for its exact dwarf-free length,
@@ -122,8 +122,33 @@ banking stops. The search:</p>
 <p>It produced FKT17-FKT24 at 224 turns. FKT25 (223) came from a plateau walk over equal-length orders of FKT18's last
 trips, ranked by simulated record rate (309 of 2,400 games beat 226,
 against 52 for FKT18).</p>
+<h2 id="4-a-worked-example-the-fee-shortcut-fkt16-from-idea-to-verdict">4. A worked example: the fee shortcut (FKT16), from idea to verdict</h2>
+<p>One route change, followed through every step of the tweak workflow.</p>
+<ol>
+<li><strong>The idea came from the source.</strong> A window search over the game's code (<code>th_peephole.py</code>, 8 December, 12:30)
+   flagged the giant's magic words. In <code>game.py</code>, <code>fee</code> records the turn it was said, and <code>foo</code> works exactly three
+   turns later. The game never checks that <code>fie</code> and <code>foe</code> were said, and <code>foo</code> works in any room.</li>
+<li><strong>The engine check.</strong> So <code>fee</code>, then two commands the route needs anyway, then <code>foo</code> returns the golden eggs two
+   turns sooner than <code>fee fie foe foo</code>. Replayed in the engine: two turns fewer, and nothing else changes.</li>
+<li><strong>Where the turns go.</strong> Before the last first sighting of a treasure, two turns saved shorten the game: the old
+   RAtweaked route went from 242 to 240. On FKT12, the route of the time, the eggs come after that sighting, so the
+   two turns cannot shorten the game: the cave's closing clock is already running. They became two extra closing
+   waits instead (3 instead of 1), and the plan stayed at 224 turns.</li>
+<li><strong>The simulator's verdict.</strong> Same length, more slack: the new route, FKT16, beat the 227 record in 304 of 2,400
+   simulated games, against 191 for FKT12. Two waits that absorb a dwarf's delay were worth more than half again as
+   many records.</li>
+<li><strong>A live rule for the edge case.</strong> If a dwarf blocks a move between <code>fee</code> and <code>foo</code>, the three-turn count still
+   runs, so <code>foo</code> is sent as the third command after <code>fee</code> whatever happened, and the walk is finished after it. The
+   simulator was changed to play the same rule (FKT16 still beat 227 in 304 games), and the planner now rewrites
+   every candidate with the shortcut (<code>colossal_feeskip.py</code>).</li>
+<li><strong>Live confirmation.</strong> FKT16 was made the live default on 8 December, but the first game with the shortcut, run 52, was played on
+   FKT18, a planner variant of FKT16 that kept it. In run 53, also on FKT18, the <code>foo</code> reply showed the nest of golden
+   eggs, and that game set the 226 record.</li>
+</ol>
+<p>The verdict, logged like every other: adopted. The example also shows the project's main lesson in small: the change that made
+no route shorter still raised the record rate, because the turns it saved became slack. Every later route kept it.</p>
 <h2 id="references">References</h2>
-<p>Project files <code>CDT_aware_planner_update.md</code>, <code>fkt_tweak_workflow.md</code>, <code>fkt_tweak_attempts.md</code>, <code>colossal_route.py</code>,
+<p>Project files <code>CDT_aware_planner_update.md</code> (§22), <code>fkt_tweak_workflow.md</code> (§0b), <code>fkt_tweak_attempts.md</code>, <code>colossal_route.py</code>,
 <code>colossal_cdt_search.py</code>, <code>tools_live/theory/th_order_sim.py</code>.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
@@ -142,7 +167,7 @@ against 52 for FKT18).</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="variance.html">14. Variance: a plan is a distribution</a></span><span><a href="exact-search.html">16. The exact search and the proof</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-11 22:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:45 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
