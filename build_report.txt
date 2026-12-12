@@ -7,7 +7,7 @@ fig route_trip4end.png: 517 KB
 fig map1979_pencil.png: 253 KB
 fig knife_deaths.png: 82 KB
 fig history_timeline.png: 216 KB
-fig proof_gap.png: 134 KB
+fig proof_gap.png: 153 KB
 fig restart_limits.png: 145 KB
 fig ai_loop.png: 100 KB
 fig records_over_runs_225.png: 74 KB

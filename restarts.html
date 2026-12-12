@@ -168,6 +168,11 @@ out the same 99 times (<code>tools_live/theory/th_limit_opt.py</code>). Against 
 0/0/1/2, which the autoplayer played against 225 (runs 85-103); from run 104 it plays 0/0/2/3 against 226. Two refinements were added from live play: restart
 mid-leg once a leg's limit is already exceeded, and Rule 53b, restart when a dwarf that has been following you makes a
 needed straight-back move certain to be blocked with the budget already spent (chapter 11).</p>
+<p><strong>A rule learned from the whole state (12 December 2026).</strong> Over-plan is not all a trip end tells you: dwarves met,
+knives thrown, blocks and the robbery are known too. A logistic model of the chance of a record from all of them,
+with a restart threshold per trip fitted exactly as the limits were, needs 1,259 turns per record on fresh seeds
+against 1,280 for the fitted limits (paired 95% interval of the difference -6% to +3%). The extra state buys no
+clear gain: over-plan carries most of it.</p>
 <h2 id="3-why-a-better-rate-beats-a-shorter-plan">3. Why a better rate beats a shorter plan</h2>
 <p>FKT25 and its parent FKT18 differ by one dwarf-free turn, but FKT25 beats the record in 309 of
 2,400 games against 52 for FKT18: its order puts the dragon before the vase and
@@ -212,7 +217,7 @@ record in-sample and 2.6 hours on fresh seeds; the 0/0/2/3 figures with both rul
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="exact-search.html">16. The exact search and the proof</a></span><span><a href="learning-from-runs.html">18. Learning from earlier runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 04:24 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

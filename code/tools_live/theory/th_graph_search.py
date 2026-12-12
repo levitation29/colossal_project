@@ -88,6 +88,22 @@ class Model:
             self.rooms_of.append([r for r, _c in st])
             self.intra.append(sum(self.dist[a][b] for (a, _x), (b, _y) in zip(st, st[1:])))
             self.deepcmds.append(sum(fs(c) for r, c in st if deep(r)))
+        # NI-03 (2026-12-12): each errand's rooms as one node. After an errand the player stands in its LAST step room,
+        # or beyond it if the last commands move (`cross`): those landing rooms join the node too (more members can only
+        # lower a distance, so the bound stays valid). The old walking term charged entries only from FIRST rooms.
+        MOVES = {"n", "s", "e", "w", "u", "d", "ne", "nw", "se", "sw", "in", "out", "up", "down", "cross", "climb",
+                 "jump", "enter", "plugh", "xyzzy", "plover", "y2", "back"}
+        self.comp = []
+        for i, e in enumerate(self.ids):
+            st = self.E[e]["steps"]; rs = set(self.rooms_of[i])
+            if any(c in MOVES for c in st[-1][1]): rs |= set(self.adj[st[-1][0]])
+            if any(c.startswith("kill dragon") for c in st[-1][1]): rs |= {120}   # M12 F1: the game moves you from 119 to 120
+            self.comp.append(frozenset(rs))
+        # M12 F2: the den errand's `bait-loop` already ends with the move onto the doorstep (room 84), so its inside walking
+        # is from 84, not from the errand's first room 57
+        if "den@57" in self.idx: self.intra[self.idx["den@57"]] = self.dist[84][114]
+        n = len(self.ids)
+        self.cdist = [[min(self.dist[a][b] for a in self.comp[i] for b in self.comp[j]) for j in range(n)] for i in range(n)]
 
     # -- the relaxed graph: every travel entry open, so its distances are never more than the real ones
     def _relaxed(self):
@@ -110,6 +126,7 @@ class Model:
                 elif a == 303:
                     for t in self.g0.troll.starting_rooms:
                         if t.n != r.n: adj[r.n].add(t.n)
+        self.adj = adj
         N = max(self.rooms) + 1; INF = 999
         self.dist = [[INF] * N for _ in range(N)]
         for s in self.rooms:
@@ -330,6 +347,8 @@ def cmd_search(a):
     collected = {}; missing_at_max = []
     NODOM = "--no-dominance" in a
     NOWALK = "--no-walk-bound" in a      # ablation (imagined review i8 G1): bound without the walking term
+    OLDB = "--old-bound" in a            # NI-03: the bound before 2026-12-12 (first rooms only, no tree term)
+    NOTREE = "--no-tree-bound" in a      # NI-03: the corrected nearest-entry term only
     FARFIRST = "--far-first" in a        # ablation: try errands farthest first instead of nearest first
     FORCE = None; DEBUG = "--debug" in a
     if "--force" in a:
@@ -361,8 +380,32 @@ def cmd_search(a):
         drops = ntre - R.banked
         if drops: sites.add(HOME)
         cand = sites | {cur, HOME}
-        if not NOWALK: X += sum(min((M.dist[u][s] for u in cand if u != s), default=0) for s in sites)   # s == cur: already there
-        X += drops + (0 if R.k is not None else 1)          # +1: the loot `get` of the chest is at least one more
+        if not OLDB:
+            for i in rem: cand |= M.comp[i]          # NI-03: a walk can start from any room an errand leaves you in
+        W = sum(min((M.dist[u][s] for u in cand if u != s), default=0) for s in sites) if not NOWALK else 0
+        if not NOWALK and not OLDB and not NOTREE and rem:
+            # NI-03 tree term: contract each remaining errand's rooms (free inside: its walking is in `intra`), add the
+            # current room and, with treasures to bank, the building; every plan's between-errand walking connects
+            # these nodes, so it is at least their minimum spanning tree (Prim, O(n^2)).
+            nodes = list(rem); extra = [cur] + ([HOME] if drops else [])
+            k = len(nodes) + len(extra)
+            def dd(x, y):
+                # M12 F3: a tree edge may be walked either way, so weigh it by the shorter direction
+                if x < len(nodes) and y < len(nodes): return min(M.cdist[nodes[x]][nodes[y]], M.cdist[nodes[y]][nodes[x]])
+                if x >= len(nodes) and y >= len(nodes):
+                    p, q = extra[x - len(nodes)], extra[y - len(nodes)]; return min(M.dist[p][q], M.dist[q][p])
+                if x >= len(nodes): x, y = y, x
+                r = extra[y - len(nodes)]; return min(min(M.dist[r][b], M.dist[b][r]) for b in M.comp[nodes[x]])
+            INF = 10 ** 6; best_d = [INF] * k; used = [False] * k; best_d[k - 1 if not drops else k - 2] = 0; tree = 0
+            for _ in range(k):
+                v = min((j for j in range(k) if not used[j]), key=lambda j: best_d[j]); used[v] = True; tree += best_d[v]
+                for j in range(k):
+                    if not used[j]:
+                        w = dd(v, j)
+                        if w < best_d[j]: best_d[j] = w
+            W = max(W, tree)
+        X += W
+        X += drops      # M12 F2: no +1 for the loot `get`: `loot` is already in the den errand's commands
         T = R.g.turns
         kmin = R.k if R.k is not None else 0
         if R.L is None:
@@ -485,7 +528,7 @@ def cmd_search(a):
 
     if "--root-bound" in a:                  # imagined review i8 O4: the bound at the root, and its walking term
         lb0 = lower_bound(done0, R.g.loc.n)
-        print(json.dumps({"fix_trips": fix, "root_bound": lb0, "no_walk_bound": NOWALK, "turns_so_far": R.g.turns, "maxd": MAXD,
+        print(json.dumps({"fix_trips": fix, "root_bound": lb0, "no_walk_bound": NOWALK, "old_bound": OLDB, "no_tree_bound": NOTREE, "turns_so_far": R.g.turns, "maxd": MAXD,
                           "endgame_k": ENDGAME_K}), flush=True)
         return
     t0 = time.time()
@@ -500,7 +543,7 @@ def cmd_search(a):
         print("stats", dict(stats), "missing at max", missing_at_max, "nall", nall, flush=True)
         print(f"T17 collect: {len(collected)} plans with best case <= {collect} ({'complete' if not timed_out[0] else 'stopped by the time limit'}); {cf.name}", flush=True)
         return
-    res = {"ablation": {"no_dominance": NODOM, "no_walk_bound": NOWALK, "far_first": FARFIRST}, "fix_trips": fix, "errands": len(M.ids), "minutes": minutes, "seconds": round(secs, 1), "complete": complete,
+    res = {"ablation": {"no_dominance": NODOM, "no_walk_bound": NOWALK, "far_first": FARFIRST, "old_bound": OLDB, "no_tree_bound": NOTREE}, "fix_trips": fix, "errands": len(M.ids), "minutes": minutes, "seconds": round(secs, 1), "complete": complete,
            "best_case_total": best, "start_best_case": (t0s + R0.k) if t0s is not None else None, "lower_bound_if_incomplete": gap_lb,
            "stats": dict(stats), "best_trips": best_trips, "made": C.now()}
     tag = f"graph_search_fix{fix}"

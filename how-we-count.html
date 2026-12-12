@@ -121,6 +121,43 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
   many times. We list such results separately, as non-practical, with the expected number of attempts when it can
   be estimated.</li>
 </ul>
+<h2 id="both-sides-of-each-claim">Both sides of each claim</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Quantity</th>
+<th>Best found</th>
+<th>Other side</th>
+<th>Holds for</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Live turns for 350</td>
+<td>225 (run 81)</td>
+<td>224 for this route (its dwarf-free 223 plus the robbery's pickup)</td>
+<td>this route; no bound for the game</td>
+</tr>
+<tr>
+<td>Dwarf-free plan length</td>
+<td>223</td>
+<td>proved with the first two trips fixed; at least 177 with the first trip fixed, 167 with every trip free</td>
+<td>this errand set (<a href="exact-search.html">chapter 16</a>)</td>
+</tr>
+<tr>
+<td>Turns per record against 226</td>
+<td>889 on untouched seeds 4,800-7,199 (limits 0/0/2/3, live from run 104; 1,027 on the seeds that helped choose it)</td>
+<td>none: a simulated estimate, not a bound</td>
+<td>the simulator, this route (<a href="restarts.html">chapter 17</a>)</td>
+</tr>
+<tr>
+<td>Record rate against 226, playing straight through</td>
+<td>531 of 4,800 untouched seeds (11.1%)</td>
+<td>10.2% to 12.0% (95% interval)</td>
+<td>the simulator, this route</td>
+</tr>
+</tbody>
+</table></div>
 <h2 id="terms">Terms</h2>
 <div class="tw"><table>
 <thead>
@@ -164,7 +201,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p>Send the full transcript (every command and reply), the game version or port, the final score message, and the
 date. A result counts here if it meets the rules above. We will replay your commands in python-adventure where the
 port allows, and list it on the <a href="leaderboard.html">leaderboard</a> with what was counted. Send it to <strong>levitation29yahoo@gmail.com</strong>.</p><div class="pn"><span>← <a href="how-to-read.html">How to read this site</a></span><span><a href="history.html">1. A history of Colossal Cave Adventure</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 04:24 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

@@ -106,8 +106,8 @@ the bugs we found in our own proof machinery, and where the bound work stands.</
 <h2 id="2-the-search">2. The search</h2>
 <p>Depth-first branch and bound over sequences of errands and banking stops, nearest errand first, with:</p>
 <ul>
-<li>an <strong>admissible lower bound</strong>: turns so far + every remaining errand's commands + one drop per unbanked treasure +
-  the cheapest entry into every remaining errand room on a relaxed graph with every door open;</li>
+<li>a <strong>lower bound</strong>: turns so far + every remaining errand's commands + one drop per unbanked treasure + a walking
+  term on a relaxed graph with every door open (section 2 below);</li>
 <li><strong>dominance</strong>: a state (room, errands done, items carried, treasures banked and seen) reached again in no fewer
   turns is cut.</li>
 </ul>
@@ -128,9 +128,14 @@ the bugs we found in our own proof machinery, and where the bound work stands.</
 <ul>
 <li><strong>commands of every remaining errand</strong>: each must be typed;</li>
 <li><strong>one drop per unbanked treasure</strong>: each must be dropped in the building;</li>
-<li><strong>the cheapest entry into each remaining errand room</strong>, on a relaxed graph with every door open: each room must be
-  walked into at least once, and opening doors can only make walks shorter.</li>
+<li><strong>a walking term</strong>, on a relaxed graph with every door open (opening doors can only make walks shorter): the larger
+  of the cheapest entry into each remaining errand room, from any room an errand can leave you in, and a minimum
+  spanning tree over the remaining errands, each errand's rooms one node (the walks between errands must connect
+  them all).</li>
 </ul>
+<p>Until 12 December the walking term charged entries only from errands' first rooms. That is not a valid bound when an
+errand ends in another room, as killing the dragon does (it moves you from room 119 to 120; the old term gave 145
+at the start of the whole game, where the corrected term gives 133). Every result below uses the corrected bound, and the 223 certificate also holds with no walking term at all.</p>
 <p>Each term is at most what any completion must spend, so the bound never exceeds the true remainder and pruning
 cannot remove the best plan. The 38 errands are listed in the paper's appendix B and on the
 <a href="downloads.html">Downloads</a> page.</p>
@@ -145,23 +150,23 @@ cannot remove the best plan. The 38 errands are listed in the paper's appendix B
 <tbody>
 <tr>
 <td>First two trips fixed</td>
-<td><strong>complete: 223 is optimal</strong></td>
-</tr>
-<tr>
-<td>First trip fixed, 30-50 minutes</td>
-<td>nothing below 223; lower bound 158; not complete</td>
-</tr>
-<tr>
-<td>Every trip free, 35 minutes</td>
-<td>nothing below 223; lower bound 146 when stopped (145 at the start); not complete</td>
-</tr>
-<tr>
-<td>Every trip free, with the 79-turn walking tour in the bound</td>
-<td>lower bound 174 (49 short of 223)</td>
+<td><strong>complete: 223 is optimal</strong> (61 s, 126,320 nodes)</td>
 </tr>
 <tr>
 <td>First two trips fixed, ablations</td>
-<td>without dominance 597,387 nodes, without the walking bound 135,123, farthest errand first 129,617 (full search 93,069); all complete at 223</td>
+<td>without dominance 1,250,065 nodes, without the walking term 135,123, farthest errand first 176,731; all complete at 223</td>
+</tr>
+<tr>
+<td>First trip fixed, 30 minutes</td>
+<td>nothing below 223; lower bound 149; not complete</td>
+</tr>
+<tr>
+<td>Every trip free, 30 minutes</td>
+<td>nothing below 223; lower bound 135; not complete</td>
+</tr>
+<tr>
+<td>With the exact 74-turn path in the bound: every trip free / first trip fixed</td>
+<td>lower bound 167 / 177 (56 and 46 short of 223)</td>
 </tr>
 </tbody>
 </table></div>
@@ -173,9 +178,9 @@ was no final banking stop; a path cache was keyed on too little of the inventory
 reused for another); and a snapshot of the game did not restore which objects were fixed in place. Conclusions
 drawn from the buggy runs were withdrawn. The tests now require the search to <strong>rediscover</strong> its start plan and to
 <strong>find</strong> a known better plan from a worse start.</p>
-<h2 id="5-the-bound-work-2026-12-09">5. The bound work (2026-12-09)</h2>
+<h2 id="5-the-bound-work-2026-12-09-to-12-12">5. The bound work (2026-12-09 to 12-12)</h2>
 <p>The gap is almost all in the walking. FKT25 walks 122 turns between errands (on the relaxed graph). Lower bounds on
-that walking:</p>
+that walking, every trip free:</p>
 <div class="tw"><table>
 <thead>
 <tr>
@@ -185,29 +190,23 @@ that walking:</p>
 </thead>
 <tbody>
 <tr>
-<td>nearest entry (the search's)</td>
-<td>49</td>
+<td>cheapest entry, from any room an errand leaves you in (the search's first term)</td>
+<td>41</td>
 </tr>
 <tr>
-<td>assignment (each errand entered and left once)</td>
-<td>55</td>
+<td>minimum spanning tree over the errands (the search's second term)</td>
+<td>56</td>
 </tr>
 <tr>
-<td>exact single tour, no precedence (CP-SAT)</td>
-<td>79</td>
-</tr>
-<tr>
-<td>single tour with precedence</td>
-<td>at least 79 (the solver's interval was 68-90, not closed; adding precedence cannot lower the 79)</td>
-</tr>
-<tr>
-<td>trips home under the carry limit, no precedence</td>
-<td>79-90, not closed (best trip set found: 90)</td>
+<td>exact shortest path from the start through every errand, no precedence (CP-SAT)</td>
+<td>74</td>
 </tr>
 </tbody>
 </table></div>
-<p>The tour bounds ignore the doors that open only later, and the trip model (last row) shows the carry limit adds at
-most 11 turns. The next steps: the trip model with precedence as a root bound, then distances that respect gate states, each tested on every
+<p>The path bound is too slow to solve at every node of the search, so it is used at the start only. Earlier versions of
+this table gave 49, 55, 79 and a trip model at 79-90: they used a model in which an errand that leaves you in another room (the
+troll bridge's <code>cross</code>, and killing the dragon, which moves you to the next room) was charged from the wrong room, so they could overstate the bound; they are withdrawn. The
+next steps: a bound with trips home and prerequisites, then distances that respect door states, each tested on every
 logged plan before it is trusted.</p>
 <h2 id="6-what-a-finished-proof-would-and-would-not-say">6. What a finished proof would and would not say</h2>
 <p>It would prove that no plan expressible as an ordering of these errands beats 223. To claim the game itself is
@@ -235,7 +234,7 @@ argument, and an independent check of the search, are the remaining work behind 
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="building-routes.html">15. Building routes</a></span><span><a href="restarts.html">17. Choosing routes, and when to restart</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-12 01:46 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-12 04:24 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
