@@ -85,6 +85,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
 <a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
 <main><h1 id="17-choosing-routes-and-when-to-restart">17. Choosing routes, and when to restart</h1>
@@ -163,7 +164,7 @@ the start of the game, not per leg. Chosen directly for turns per record (every 
 on seeds 0-2,399), the best set against 226 is 0/0/2/3: 991 turns per record against 1,074 in-sample and 1,280
 against 1,332 on fresh seeds (4% fewer), for 290 records instead of 309; refitted on 100 bootstrap samples it came
 out the same 99 times (<code>tools_live/theory/th_limit_opt.py</code>). Against 225 the same search returns the no-loss set
-0/0/1/2, which is what the autoplayer now plays. Two refinements were added from live play: restart
+0/0/1/2, which the autoplayer played against 225 (runs 85-103); from run 104 it plays 0/0/2/3 against 226. Two refinements were added from live play: restart
 mid-leg once a leg's limit is already exceeded, and Rule 53b, restart when a dwarf that has been following you makes a
 needed straight-back move certain to be blocked with the budget already spent (chapter 11).</p>
 <h2 id="3-why-a-better-rate-beats-a-shorter-plan">3. Why a better rate beats a shorter plan</h2>
@@ -209,7 +210,7 @@ record in-sample and 2.6 hours on fresh seeds.</p>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="exact-search.html">16. The exact search and the proof</a></span><span><a href="learning-from-runs.html">18. Learning from earlier runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-11 18:21 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-11 19:05 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

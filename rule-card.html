@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rule card: playing FKT25 by hand · Colossal Cave in the fewest turns</title>
+<meta name="description" content="The replay file is the command list. Most lines are one command, typed as written. This card gives everything else: the five lines that are not single comm"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/rule-card.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+img.hero{border:0;background:none;max-width:100%;border-radius:10px;margin:18px auto 8px}
+main img{cursor:zoom-in}
+#zv{position:fixed;inset:0;z-index:1000;background:rgba(20,24,22,.94);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:0;top:0;max-width:none;margin:0;border:0;transform-origin:0 0;cursor:grab;user-select:none;-webkit-user-drag:none}
+#zv img.drag{cursor:grabbing}
+#zv .zb{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:1001}
+#zv .zb button,#zv .zb a{font:600 15px 'IBM Plex Mono',monospace;background:#f4f7f2;color:#1d2b22;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+#zv .zh{position:fixed;left:12px;bottom:10px;color:#cfd6d1;font:13px 'IBM Plex Sans',sans-serif}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="rng.html">13. Can the dice be predicted?</a>
+<a href="variance.html">14. Variance: a plan is a distribution</a>
+<a href="building-routes.html">15. Building routes</a>
+<a href="exact-search.html">16. The exact search and the proof</a>
+<a href="restarts.html">17. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">18. Learning from earlier runs</a>
+<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
+<a href="routes.html">22. Routes FKT01 to FKT25</a>
+<a href="fkt25.html">23. The current route, FKT25</a>
+<a href="runs.html">24. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">25. Every road we took</a>
+<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">27. Open problems, and how to beat us</a>
+<a href="lessons.html">28. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="rule-card.html" class=cur>Rule card: playing FKT25 by hand</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="rule-card-playing-route-fkt25-by-hand">Rule card: playing route FKT25 by hand</h1>
+<p>The <a href="files/FKT25_replay.txt">replay file</a> is the command list. Most lines are one command, typed as written. This card
+gives everything else: the five lines that are not single commands, and the rules for resending and restarting. With
+the replay file and this card, a person can play the route the way our autoplayer and simulator do. The game is
+python-adventure v1.7 (commit 12f7ce9); other versions differ in small ways (<a href="downloads.html">Downloads</a>).</p>
+<h2 id="the-five-special-lines">The five special lines</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Line</th>
+<th>What to do</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>axe-nothrow</code> (first line after the <code>#</code> comments)</td>
+<td>Not a command. It names the dwarf policy: never throw the axe, resend blocked moves.</td>
+</tr>
+<tr>
+<td><code>bait-loop</code></td>
+<td>You are in the maze beside the pirate's den, after <code>e</code>. Walk the three-room loop <code>n</code>, <code>e</code>, <code>n</code>, <code>n</code>, <code>e</code>, <code>n</code>, ... until the pirate robs you ("Har, har ... I'll just take all this booty"). Never stand still and never step back the way you came. Then walk to the den's doorstep; the next line, <code>nw</code>, enters the den.</td>
+</tr>
+<tr>
+<td><code>loot</code></td>
+<td>In the den, <code>get</code> every treasure lying there: the chest, and the treasures he took from you.</td>
+</tr>
+<tr>
+<td><code>wait-closing</code></td>
+<td>Send <code>inventory</code> until one tick of the closing clock is left (the next line, <code>n</code>, is the last tick). How many: see below.</td>
+</tr>
+<tr>
+<td><code>wait</code></td>
+<td>Send <code>inventory</code> until the cave closes ("The sepulchral voice entones ... the cave is now closed").</td>
+</tr>
+</tbody>
+</table></div>
+<p><code>diamo</code> is <code>diamonds</code> cut to the five letters the parser reads. After <code>kill dragon</code> the game asks whether you mean
+with your bare hands: answer <code>yes</code>. The file has no line for it because the TnT Stories bot answers for you.</p>
+<h2 id="the-closing-waits">The closing waits</h2>
+<p>The game prints nothing when its closing clock starts: it starts at the first sighting of the last treasure you
+have not seen, and it then counts 30 turns spent in the deep cave (turns above the Hall of Mists, at the building
+or at Y2 do not count).
+So the number of <code>wait-closing</code> turns is 29 − D, where D is the number of deep-cave turns you played between that
+first sighting and your last drop at the building (<a href="mechanics.html">chapter 4</a>). Count D from your own transcript:
+every turn the game counted, a blocked move included. In the dwarf-free plan the whole endgame takes 54 − D turns
+after the last drop, and the route is 223 turns.</p>
+<h2 id="resend">Resend</h2>
+<p>If the game replies "A little dwarf with a big knife blocks your way", send the same command again. The block
+cost a turn; nothing else changes. Do not throw the axe, and do not fight: in our simulations never throwing gave
+about ten times as many records against 226 as throwing at every dwarf (309 against 30 in 2,400 games;
+<a href="dwarves.html">chapter 11</a>).</p>
+<h2 id="restart">Restart</h2>
+<p>An attempt that cannot beat the record any more should be abandoned, because a new attempt is cheaper than
+finishing a lost one. <em>Over-plan</em> is the game's turn count minus the plan's turn count at the same line, counted
+from the start of the game. The plan's counts at the trip ends are 35, 115, 142 and 197.</p>
+<p>Restart (type <code>new adventure</code>, which destroys the save) when any of these happens:</p>
+<ol>
+<li><strong>Over the trip limit.</strong> At a trip's end, or mid-trip once it is already certain, over-plan is above the
+   trip's limit. Against the 226 record our runs 71-84 used 1, 1, 2, 3 for trips 1 to 4, and from run 104 the
+   autoplayer uses 0, 0, 2, 3 (fewer turns per record, though it gives up some records); against 225 they are
+   0, 0, 1, 2. Trip 3 always costs one turn to the robbery's extra pickup, so count
+   that turn as spent before you reach the den.</li>
+<li><strong>Two dwarves in trip 1.</strong> Two or more dwarves appear in the same reply during the first trip.</li>
+<li><strong>A certain block.</strong> A dwarf that was already shown after your previous move is following you, and the plan has
+   moves still ahead in this trip that step straight back the way you came (before the next <code>plugh</code> or <code>xyzzy</code>,
+   which drops every follower). In the replay file these are lines 15, 19, 25, 28, 34, 67, 140, 159 and 188. Each
+   such move will be blocked once. Restart if over-plan + those blocks (+ 1 in
+   trip 3 before the den) is above the trip's limit.</li>
+<li><strong>The pour (against 225 only).</strong> A dwarf is in the room on the line just before <code>pour water</code>.</li>
+</ol>
+<p>Against 225, rules 1 to 4 together threw away none of the 47 records in our 2,400 simulated games (seeds 0-2,399),
+nor any of the 48 in 2,400 fresh games (seeds 2,400-4,799); a record then takes about 4,000 turns of play, about
+50 attempts. Against 226, the 1/1/2/3 limits and rule 3 threw away no record on either set of seeds, and a record
+takes about 1,100 turns of play; the 0/0/2/3 limits give up 19 of 309 records (25 of 245 on the fresh seeds) but
+need about 4% fewer turns per record (<a href="restarts.html">chapter 17</a>).</p>
+<h2 id="what-the-card-does-not-give-you">What the card does not give you</h2>
+<p>It does not give the tables' numbers without the simulator: to reproduce those you would replay the file with these
+rules over seeds 0-2,399 (see <a href="downloads.html">Downloads</a>, "Reproducing a number"). The simulator that does
+this is in the repository's <code>code/</code> folder.</p><div class="pn"><span>← <a href="downloads.html">Downloads and reproducing our numbers</a></span><span><a href="references.html">References</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-11 19:05 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
+<script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
+function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+function fit(){var W=innerWidth,H=innerHeight,w=im.naturalWidth||1,h=im.naturalHeight||1;s=Math.min((W-40)/w,(H-70)/h,1);x=(W-w*s)/2;y=(H-h*s)/2+20;ap()}
+function zoom(f,cx,cy){var n=Math.max(.1,Math.min(s*f,12));f=n/s;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s=n;ap()}
+function open(src,alt){im.onload=fit;im.src=src;im.alt=alt||'';op.href=src;v.classList.add('on');document.body.style.overflow='hidden';if(im.complete)fit()}
+function close(){v.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('main img').forEach(function(g){g.addEventListener('click',function(e){e.preventDefault();open(g.currentSrc||g.src,g.alt)})});
+v.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+v.addEventListener('dblclick',function(e){if(e.target===im)zoom(2,e.clientX,e.clientY)});
+v.addEventListener('pointerdown',function(e){if(e.target.closest('.zb'))return;pts[e.pointerId]=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId);im.classList.add('drag');last=[e.clientX,e.clientY,e.target===im]});
+v.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);if(k.length===2){var o=pts[k[0]],p=pts[k[1]],d0=Math.hypot(o[0]-p[0],o[1]-p[1]);pts[e.pointerId]=[e.clientX,e.clientY];o=pts[k[0]];p=pts[k[1]];var d1=Math.hypot(o[0]-p[0],o[1]-p[1]);if(d0)zoom(d1/d0,(o[0]+p[0])/2,(o[1]+p[1])/2);pd=1}else{x+=e.clientX-pts[e.pointerId][0];y+=e.clientY-pts[e.pointerId][1];pts[e.pointerId]=[e.clientX,e.clientY];ap()}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];im.classList.remove('drag');if(last&&!last[2]&&!pd&&Object.keys(pts).length===0&&Math.hypot(e.clientX-last[0],e.clientY-last[1])<5)close();if(!Object.keys(pts).length){pd=0;last=null}}
+v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.querySelector('.zb').addEventListener('click',function(e){var z=e.target.getAttribute('data-z');if(!z)return;var cx=innerWidth/2,cy=innerHeight/2;if(z==='in')zoom(1.4,cx,cy);else if(z==='out')zoom(1/1.4,cx,cy);else if(z==='fit')fit();else close()});
+addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')zoom(1.4,innerWidth/2,innerHeight/2);else if(e.key==='-')zoom(1/1.4,innerWidth/2,innerHeight/2);else if(e.key==='0')fit()});
+addEventListener('resize',function(){if(v.classList.contains('on'))fit()})})();</script></body></html>

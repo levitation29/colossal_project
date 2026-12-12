@@ -85,6 +85,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
 <a href="downloads.html" class=cur>Downloads and reproducing our numbers</a>
+<a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
 <main><h1 id="downloads-and-reproducing-our-numbers">Downloads and reproducing our numbers</h1>
@@ -92,6 +93,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <ul>
 <li><a href="files/colossal_fewest_turns.pdf">The paper (PDF)</a>: <em>Colossal Cave in the fewest turns</em>, by Kevin Normoyle and Trevor Deosaran, the newest version (its version and date are on the first page).</li>
 <li><a href="files/FKT25_replay.txt">Route FKT25, replay file</a>: the current route and the route of the 225-turn record, as the simulator plays it.</li>
+<li><a href="rule-card.html">Rule card</a>: how to play the FKT25 replay file by hand: its special lines, the closing waits, and the resend and restart rules.</li>
 <li><a href="files/errands.json">The 38 errands</a>: the planner's and exact search's building blocks for the current route (commands, location, prerequisites), as in the paper's appendix B.</li>
 <li><a href="files/FKT18_replay.txt">Route FKT18, replay file</a>: the route of the 226-turn record (the previous one).</li>
 <li><a href="files/variance_FKT25.json">FKT25 variance data</a>: per-leg spread and finishing distribution over 2,400 games.</li>
@@ -102,17 +104,23 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p>python-adventure v1.7, <a href="https://github.com/brandon-rhodes/python-adventure">https://github.com/brandon-rhodes/python-adventure</a> (Apache License 2.0). Our numbers use
 commit 12f7ce9.</p>
 <h2 id="reproducing-a-number">Reproducing a number</h2>
+<p>(The tools below do these for you; this is how to check them by hand.)</p>
 <ol>
 <li>Install python-adventure and replay a route's commands with dwarves switched off: the turn count is the route's
    dwarf-free length (FKT25: 223).</li>
-<li>Replay with dwarves on over seeds 0-2,399 and count the games below the record: the record rate
+<li>Replay with dwarves on over seeds 0-2,399, following the <a href="rule-card.html">rule card</a>, and count the games below the record: the record rate
    (FKT25 against 226: 309).</li>
 </ol>
-<h2 id="not-published-available-if-there-is-interest">Not published (available if there is interest)</h2>
-<p>We have not published the project's simulator, planners, search and analysis tools, or the full live transcripts.
-We could, if there is interest: they would first need separating from the private live-play scripts (see
-<a href="hands-off-play.html">Hands-off play</a>).</p><div class="pn"><span>← <a href="glossary.html">Glossary</a></span><span><a href="references.html">References</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-11 18:21 · text and data CC BY 4.0, code MIT ·
+<h2 id="the-tools-and-the-transcripts">The tools and the transcripts</h2>
+<ul>
+<li><a href="https://github.com/levitation29/colossal_project/tree/main/code">The tools</a>: the simulator, the restart and calibration tools and the exact search, with
+  their data and the copy of python-adventure we used (MIT; python-adventure Apache 2.0). Its README gives the
+  commands that reproduce the papers' main numbers.</li>
+<li><a href="https://github.com/levitation29/colossal_project/tree/main/transcripts">The game transcripts</a>: the 40 live games we kept in full (runs 27, 45, 49-69 and 71-87, every game on the current route), commands and the game's replies only
+  (CC BY 4.0 for our part).</li>
+</ul>
+<p>Not published: the scripts that play live on the chat bot (see <a href="hands-off-play.html">Hands-off play</a>).</p><div class="pn"><span>← <a href="glossary.html">Glossary</a></span><span><a href="rule-card.html">Rule card: playing FKT25 by hand</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-11 19:05 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

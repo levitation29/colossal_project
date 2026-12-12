@@ -1,0 +1,222 @@
+# FKT25fromFKT18t17DragonBeforeVase: FKT tweak (fkt_tweak_workflow.md), parent FKT18fromFKT16cdtRun10c45d7d1DropRodBeforeBank, cycle 25
+# idea: T17 order search (Kevin 23:06: don't require a perfect leg 3): FKT18 with the last trip reordered by the plateau walk scored on the simulator: emerald, kill dragon (rug seen earlier), fee-eggs, then back for the vase, pillow, silver; graph-model shortest walks. 223 dwarf-free (FKT18 224); sim 309/2400 beat 226 (FKT18 52)
+# saved 2026-12-08 23:15 MST by colossal_fkt.py save; dwarf-free 223 turns
+# th_order_sim.py T17: FKT18 trips 1-2 + [["get_rod@11", "wave_rod@17", "get_diamo@27", "den@57", "drop_rod@3"], ["emerald@99", "kill_dragon+@119", "feefie_get_eggs@92", "get_vase@97", "get_pillow@96", "get_silver@28"]]; best case 224
+axe-nothrow
+e
+get lamp
+xyzzy
+on lamp
+e
+get cage
+pit
+e
+get bird
+w
+d
+s
+get gold
+n
+d
+free bird
+drop cage
+s
+get jewel
+n
+w
+get coins
+e
+n
+n
+plover
+ne
+get pyramid
+s
+plover
+plugh
+drop gold
+drop jewel
+drop coins
+drop pyramid
+get bottle
+get food
+get keys
+plugh
+s
+d
+bedquilt
+slab
+s
+d
+pour water
+u
+w
+u
+reservoir
+get water
+s
+s
+d
+s
+d
+pour water
+u
+e
+d
+get oil
+u
+w
+d
+climb
+w
+get eggs
+n
+oil door
+n
+get trident
+w
+d
+drop bottle
+sw
+u
+toss eggs
+cross
+barren
+e
+feed bear
+open chain
+get chain
+get bear
+fork
+ne
+e
+get spice
+fork
+w
+w
+cross
+free bear
+sw
+sw
+d
+drop keys
+bedquilt
+e
+n
+open clam
+d
+d
+get pearl
+shell
+s
+u
+e
+u
+n
+plugh
+drop trident
+drop pearl
+drop spice
+drop chain
+xyzzy
+get rod
+pit
+d
+w
+wave rod
+w
+get diamo
+n
+s
+e
+s
+s
+s
+n
+e
+bait-loop
+nw
+loot
+se
+n
+d
+debris
+xyzzy
+drop rod
+drop diamo
+drop chest
+plugh
+s
+d
+bedquilt
+w
+oriental
+n
+w
+drop lamp
+e
+get emerald
+w
+get lamp
+nw
+s
+se
+ne
+slab
+u
+s
+kill dragon
+get rug
+n
+d
+s
+d
+fee
+climb
+w
+foo
+get eggs
+n
+n
+w
+d
+se
+get vase
+se
+e
+get pillow
+w
+ne
+e
+u
+e
+u
+get silver
+n
+plugh
+drop pillow
+drop silver
+drop eggs
+drop emerald
+drop rug
+drop vase
+plugh
+s
+wait-closing
+n
+plugh
+s
+d
+w
+d
+e
+get magazine
+e
+drop magazine
+wait
+sw
+get rod
+ne
+drop rod
+sw
+blast

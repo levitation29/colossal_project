@@ -1,0 +1,1196 @@
+[
+ {
+  "i": 11,
+  "cmd": "d",
+  "room": "R12",
+  "exposures": 4,
+  "out": [
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 14,
+  "cmd": "n",
+  "room": "R12",
+  "exposures": 3,
+  "out": [
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 16,
+  "cmd": "free bird",
+  "room": "R19",
+  "exposures": 3,
+  "out": [
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 17,
+  "cmd": "drop cage",
+  "room": "R19",
+  "exposures": 3,
+  "out": [
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 20,
+  "cmd": "n",
+  "room": "R19",
+  "exposures": 2,
+  "out": [
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 21,
+  "cmd": "w",
+  "room": "R23",
+  "exposures": 2,
+  "out": [
+   "w",
+   "s",
+   "e",
+   "n",
+   "e",
+   "e",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 13
+ },
+ {
+  "i": 22,
+  "cmd": "get coins",
+  "room": "R23",
+  "exposures": 2,
+  "out": [
+   "w",
+   "s",
+   "e",
+   "n",
+   "e",
+   "e",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 13
+ },
+ {
+  "i": 23,
+  "cmd": "e",
+  "room": "R19",
+  "exposures": 1,
+  "out": [
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 24,
+  "cmd": "n",
+  "room": "R20",
+  "exposures": 1,
+  "out": [
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 4
+ },
+ {
+  "i": 25,
+  "cmd": "n",
+  "room": "R21",
+  "exposures": 1,
+  "out": [
+   "plugh"
+  ],
+  "back": [
+   "plugh"
+  ],
+  "verified_seed": 1,
+  "cost": 2
+ },
+ {
+  "i": 39,
+  "cmd": "plugh",
+  "room": "R21",
+  "exposures": 5,
+  "out": [
+   "plugh"
+  ],
+  "back": [
+   "plugh"
+  ],
+  "verified_seed": 1,
+  "cost": 2
+ },
+ {
+  "i": 40,
+  "cmd": "s",
+  "room": "R20",
+  "exposures": 5,
+  "out": [
+   "d",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 41,
+  "cmd": "d",
+  "room": "R24",
+  "exposures": 5,
+  "out": [
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 42,
+  "cmd": "bedquilt",
+  "room": "R28",
+  "exposures": 5,
+  "out": [
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 47,
+  "cmd": "u",
+  "room": "R32",
+  "exposures": 3,
+  "out": [
+   "w",
+   "n",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 48,
+  "cmd": "w",
+  "room": "R34",
+  "exposures": 3,
+  "out": [
+   "n",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab"
+  ],
+  "verified_seed": 1,
+  "cost": 12
+ },
+ {
+  "i": 54,
+  "cmd": "d",
+  "room": "R34",
+  "exposures": 3,
+  "out": [
+   "n",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab"
+  ],
+  "verified_seed": 1,
+  "cost": 12
+ },
+ {
+  "i": 58,
+  "cmd": "u",
+  "room": "R32",
+  "exposures": 1,
+  "out": [
+   "w",
+   "n",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 119,
+  "cmd": "d",
+  "room": "R12",
+  "exposures": 1,
+  "out": [
+   "d",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u"
+  ],
+  "verified_seed": 1,
+  "cost": 7
+ },
+ {
+  "i": 121,
+  "cmd": "wave rod",
+  "room": "R13",
+  "exposures": 1,
+  "out": [
+   "w",
+   "w",
+   "w",
+   "n",
+   "e",
+   "e",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 13
+ },
+ {
+  "i": 122,
+  "cmd": "w",
+  "room": "R14",
+  "exposures": 1,
+  "out": [
+   "w",
+   "w",
+   "n",
+   "e",
+   "e",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 13
+ },
+ {
+  "i": 125,
+  "cmd": "s",
+  "room": "AA",
+  "exposures": 1,
+  "out": [
+   "s",
+   "n",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "d",
+   "n",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 18
+ },
+ {
+  "i": 127,
+  "cmd": "s",
+  "room": "AZ1",
+  "exposures": 1,
+  "out": [
+   "s",
+   "d",
+   "e",
+   "w",
+   "e",
+   "e",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s",
+   "e",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 23
+ },
+ {
+  "i": 128,
+  "cmd": "s",
+  "room": "AP50",
+  "exposures": 1,
+  "out": [
+   "d",
+   "e",
+   "w",
+   "e",
+   "e",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s",
+   "e",
+   "s",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 23
+ },
+ {
+  "i": 130,
+  "cmd": "n",
+  "room": "AP55",
+  "exposures": 1,
+  "out": [
+   "e",
+   "e",
+   "w",
+   "s",
+   "w",
+   "w",
+   "w",
+   "e",
+   "e",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s",
+   "e",
+   "s",
+   "s",
+   "s",
+   "n"
+  ],
+  "verified_seed": 1,
+  "cost": 29
+ },
+ {
+  "i": 131,
+  "cmd": "e",
+  "room": "R92",
+  "exposures": 1,
+  "out": [
+   "e",
+   "w",
+   "s",
+   "w",
+   "w",
+   "w",
+   "e",
+   "e",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s",
+   "e",
+   "s",
+   "s",
+   "s",
+   "n",
+   "e"
+  ],
+  "verified_seed": 1,
+  "cost": 29
+ },
+ {
+  "i": 132,
+  "cmd": "bait-loop",
+  "room": "R93",
+  "exposures": 1,
+  "out": [
+   "w",
+   "s",
+   "w",
+   "w",
+   "w",
+   "e",
+   "e",
+   "w",
+   "u",
+   "e",
+   "e",
+   "e",
+   "y2",
+   "d",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "e",
+   "u",
+   "w",
+   "w",
+   "w",
+   "s",
+   "e",
+   "s",
+   "s",
+   "s",
+   "n",
+   "e",
+   "e"
+  ],
+  "verified_seed": 1,
+  "cost": 29
+ },
+ {
+  "i": 143,
+  "cmd": "plugh",
+  "room": "R21",
+  "exposures": 2,
+  "out": [
+   "plugh"
+  ],
+  "back": [
+   "plugh"
+  ],
+  "verified_seed": 1,
+  "cost": 2
+ },
+ {
+  "i": 144,
+  "cmd": "s",
+  "room": "R20",
+  "exposures": 2,
+  "out": [
+   "d",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 145,
+  "cmd": "d",
+  "room": "R24",
+  "exposures": 2,
+  "out": [
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 146,
+  "cmd": "bedquilt",
+  "room": "R28",
+  "exposures": 2,
+  "out": [
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 147,
+  "cmd": "w",
+  "room": "R29",
+  "exposures": 2,
+  "out": [
+   "oriental",
+   "w",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 148,
+  "cmd": "oriental",
+  "room": "R50",
+  "exposures": 2,
+  "out": [
+   "w",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 151,
+  "cmd": "drop lamp",
+  "room": "R89",
+  "exposures": 2,
+  "out": [
+   "e",
+   "plover",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "plover",
+   "out"
+  ],
+  "verified_seed": 1,
+  "cost": 6
+ },
+ {
+  "i": 152,
+  "cmd": "e",
+  "room": "R67",
+  "exposures": 2,
+  "out": [
+   "plover",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "plover"
+  ],
+  "verified_seed": 1,
+  "cost": 4
+ },
+ {
+  "i": 153,
+  "cmd": "get emerald",
+  "room": "R67",
+  "exposures": 2,
+  "out": [
+   "plover",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "plover"
+  ],
+  "verified_seed": 1,
+  "cost": 4
+ },
+ {
+  "i": 155,
+  "cmd": "get lamp",
+  "room": "R89",
+  "exposures": 1,
+  "out": [
+   "nw",
+   "s",
+   "se",
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental",
+   "n",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 18
+ },
+ {
+  "i": 156,
+  "cmd": "nw",
+  "room": "R88",
+  "exposures": 1,
+  "out": [
+   "s",
+   "se",
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental",
+   "n"
+  ],
+  "verified_seed": 1,
+  "cost": 16
+ },
+ {
+  "i": 157,
+  "cmd": "s",
+  "room": "R50",
+  "exposures": 1,
+  "out": [
+   "se",
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 158,
+  "cmd": "se",
+  "room": "R29",
+  "exposures": 1,
+  "out": [
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 12
+ },
+ {
+  "i": 159,
+  "cmd": "ne",
+  "room": "R28",
+  "exposures": 1,
+  "out": [
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt"
+  ],
+  "verified_seed": 1,
+  "cost": 10
+ },
+ {
+  "i": 160,
+  "cmd": "slab",
+  "room": "R34",
+  "exposures": 1,
+  "out": [
+   "s",
+   "d",
+   "climb",
+   "w",
+   "n",
+   "n",
+   "w",
+   "d",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab"
+  ],
+  "verified_seed": 1,
+  "cost": 20
+ },
+ {
+  "i": 166,
+  "cmd": "d",
+  "room": "R34",
+  "exposures": 1,
+  "out": [
+   "n",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab"
+  ],
+  "verified_seed": 1,
+  "cost": 12
+ },
+ {
+  "i": 167,
+  "cmd": "s",
+  "room": "R32",
+  "exposures": 1,
+  "out": [
+   "d",
+   "climb",
+   "w",
+   "n",
+   "n",
+   "w",
+   "d",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab",
+   "s"
+  ],
+  "verified_seed": 1,
+  "cost": 20
+ },
+ {
+  "i": 168,
+  "cmd": "d",
+  "room": "R33",
+  "exposures": 1,
+  "out": [
+   "climb",
+   "w",
+   "n",
+   "n",
+   "w",
+   "d",
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "slab",
+   "s",
+   "d"
+  ],
+  "verified_seed": 1,
+  "cost": 20
+ },
+ {
+  "i": 177,
+  "cmd": "d",
+  "room": "R49",
+  "exposures": 1,
+  "out": [
+   "bedquilt",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 178,
+  "cmd": "se",
+  "room": "R50",
+  "exposures": 1,
+  "out": [
+   "se",
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 179,
+  "cmd": "get vase",
+  "room": "R50",
+  "exposures": 1,
+  "out": [
+   "se",
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w",
+   "oriental"
+  ],
+  "verified_seed": 1,
+  "cost": 14
+ },
+ {
+  "i": 180,
+  "cmd": "se",
+  "room": "R29",
+  "exposures": 1,
+  "out": [
+   "ne",
+   "e",
+   "u",
+   "e",
+   "u",
+   "n",
+   "plugh"
+  ],
+  "back": [
+   "plugh",
+   "s",
+   "d",
+   "bedquilt",
+   "w"
+  ],
+  "verified_seed": 1,
+  "cost": 12
+ }
+]

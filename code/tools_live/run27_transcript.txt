@@ -1,0 +1,114 @@
+You :: new adventure
+TnT Stories :: You are standing at the end of a road before a small brick building. Around you is a forest. A small stream flows out of the building and down a gully.
+You :: e
+TnT Stories :: You are inside a building, a well house for a large spring. There are some keys on the ground here. There is a shiny brass lamp nearby. There is food here. There is a bottle of water here.
+You :: get lamp
+TnT Stories :: OK
+You :: xyzzy
+TnT Stories :: It is now pitch dark. If you proceed you will likely fall into a pit.
+You :: on lamp
+TnT Stories :: Your lamp is now on. You are in a debris room filled with stuff washed in from the surface. A low wide passage with cobbles becomes plugged with mud and debris here, but an awkward canyon leads upward and west. A note on the wall says "magic word XYZZY". A three foot black rod with a rusty star on an end lies nearby.
+You :: e
+TnT Stories :: You are crawling over cobbles in a low passage.
+You :: get cage
+TnT Stories :: OK
+You :: pit
+TnT Stories :: At your feet is a small pit breathing traces of white mist. An east pa
+You :: e
+TnT Stories :: You are in a splendid chamber thirty feet high. The walls are frozen r
+You :: get bird
+TnT Stories :: OK
+You :: w
+TnT Stories :: You're at top of small pit. Rough stone steps lead down the pit.
+You :: d
+TnT Stories :: You are at one end of a vast hall stretching forward out of sight to t
+You :: s
+TnT Stories :: This is a low room with a crude note on the wall. The note says, "you
+You :: get gold
+TnT Stories :: OK
+You :: n
+TnT Stories :: You're in Hall of Mists.
+You :: n
+TnT Stories :: You are in the Hall of the Mountain King, with passages off in all dir
+You :: free bird
+TnT Stories :: The little bird attacks the green snake, and in an astounding flurry d
+You :: drop cage
+TnT Stories :: OK
+You :: s
+TnT Stories :: A little dwarf just walked around a corner, saw you, threw a little axe at you which missed, cursed, and ran away. You are in the south side chamber. There is a little axe here. There is precious jewelry here! [DWARF,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: get jewel
+TnT Stories :: OK
+You :: n
+TnT Stories :: There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! You're in hall of mt king [DWARF,KNIFE]
+You :: throw axe
+TnT Stories :: You attack a little dwarf, but he dodges out of the way. There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! You're in hall of mt king [DWARF,KNIFE,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: w
+TnT Stories :: There is a threatening little dwarf in the room with you! You are in the west side chamber of the Hall of the Mountain King. [DWARF]
+You :: throw axe
+TnT Stories :: You attack a little dwarf, but he dodges out of the way. There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! [DWARF,KNIFE,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: get coins
+TnT Stories :: OK
+You :: e
+TnT Stories :: There are 2 threatening little dwarves in the room with you. You're in hall of mt king [DWARF]
+You :: throw axe
+TnT Stories :: You killed a little dwarf. The body vanishes in a cloud of greasy black smoke. There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! [DWARF,KNIFE,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: n
+TnT Stories :: There is a threatening little dwarf in the room with you! You are in a low n/s passage at a hole in the floor. [DWARF]
+You :: throw axe
+TnT Stories :: You attack a little dwarf, but he dodges out of the way. There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! [DWARF,KNIFE,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: get silver
+TnT Stories :: OK
+You :: n
+TnT Stories :: There is a threatening little dwarf in the room with you! You are in a large room, with a passage to the south, a passage to the west, and a wall of broken rock to the east. There is a large "Y2" [DWARF]
+You :: plover
+TnT Stories :: There is a threatening little dwarf in the room with you! You're in a small chamber lit by an eerie green light. [DWARF]
+You :: throw axe
+TnT Stories :: You killed a little dwarf. You're in PLOVER room. There is a little axe here. [DWARF,AXE]
+You :: get axe
+TnT Stories :: OK
+You :: ne
+TnT Stories :: You're in the dark-room. A corridor leading south is the only exit. A
+You :: get pyramid
+TnT Stories :: OK
+You :: s
+TnT Stories :: You're in PLOVER room. There is an emerald here the size of a PLOVER's
+You :: plover
+TnT Stories :: You're at "Y2".
+You :: plugh
+TnT Stories :: You're inside building. There are some keys on the ground here. There
+You :: drop pyramid
+TnT Stories :: OK
+You :: drop coins
+TnT Stories :: OK
+You :: drop jewel
+TnT Stories :: OK
+You :: drop silver
+TnT Stories :: OK
+You :: drop gold
+TnT Stories :: OK
+You :: get bottle
+TnT Stories :: OK
+You :: get food
+TnT Stories :: OK
+You :: get keys
+TnT Stories :: OK
+You :: plugh
+TnT Stories :: You're at "Y2".
+You :: s
+TnT Stories :: You are in a low n/s passage at a hole in the floor.
+You :: d
+TnT Stories :: You are in a dirty broken passage. To the east is
+You :: bedquilt
+TnT Stories :: There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It misses! You are in Bedquilt [DWARF,KNIFE]
+You :: throw axe
+TnT Stories :: You attack a little dwarf, but he dodges out of the way. There is a threatening little dwarf in the room with you! One sharp nasty knife is thrown at you! It gets you! Oh dear, you seem to have gotten yourself killed. ... Do you want me to try to reincarnate you? All right. ... You're inside building. [DWARF,KNIFE,AXE,DEATH]
