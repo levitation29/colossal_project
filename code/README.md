@@ -16,6 +16,9 @@ Run from this folder (`code/`):
     python3 -I tools_live/theory/th_limit_opt.py tools_live/fkt/FKT25fromFKT18t17DragonBeforeVase_budget_226.json \
         data/heldout/FKT25_budget_226_heldout2400.json --record 226 --boot 100   # limits chosen for turns per record
     python3 -I tools_live/theory/th_graph_search.py search --fix 2 --minutes 10 --no-ledger   # exact search, ~45 s
+    python3 -I tools_live/theory/th_early_restart.py FKT25fromFKT18t17DragonBeforeVase --record 226 --limits 0,0,2,3   # other limits
+    python3 -I tools_live/theory/th_graph_search.py search --fix 2 --no-ledger --no-dominance   # ablations: also
+        --no-walk-bound, --far-first; --root-bound prints the bound at the start (--fix 0: the whole game)
 
 The first run of a simulation tool plays the route on 2,400 seeds and caches the traces in `tools_live/theory/data/`
 (about a minute). Seeds 2,400-4,799 are the fresh seeds. The route's command list is

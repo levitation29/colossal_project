@@ -329,6 +329,8 @@ def cmd_search(a):
     collect = int(a[a.index("--collect") + 1]) if "--collect" in a else None   # T17: keep EVERY plan with best case <= this
     collected = {}; missing_at_max = []
     NODOM = "--no-dominance" in a
+    NOWALK = "--no-walk-bound" in a      # ablation (imagined review i8 G1): bound without the walking term
+    FARFIRST = "--far-first" in a        # ablation: try errands farthest first instead of nearest first
     FORCE = None; DEBUG = "--debug" in a
     if "--force" in a:
         FORCE = []
@@ -359,7 +361,7 @@ def cmd_search(a):
         drops = ntre - R.banked
         if drops: sites.add(HOME)
         cand = sites | {cur, HOME}
-        X += sum(min((M.dist[u][s] for u in cand if u != s), default=0) for s in sites)   # s == cur: already there
+        if not NOWALK: X += sum(min((M.dist[u][s] for u in cand if u != s), default=0) for s in sites)   # s == cur: already there
         X += drops + (0 if R.k is not None else 1)          # +1: the loot `get` of the chest is at least one more
         T = R.g.turns
         kmin = R.k if R.k is not None else 0
@@ -460,7 +462,7 @@ def cmd_search(a):
         for i in range(nall):
             if done >> i & 1 or (M.needs[i] & ~done): continue
             opts.append((M.dist[cur][M.rooms_of[i][0]], i))
-        opts.sort()
+        opts.sort(reverse=FARFIRST)
         if R.carried_treasures() and not last_bank: opts.append((M.dist[cur][HOME], -1))
         for _d, i in opts:
             s = R.state()
@@ -481,6 +483,11 @@ def cmd_search(a):
             else: cur.append(x)
         return out
 
+    if "--root-bound" in a:                  # imagined review i8 O4: the bound at the root, and its walking term
+        lb0 = lower_bound(done0, R.g.loc.n)
+        print(json.dumps({"fix_trips": fix, "root_bound": lb0, "no_walk_bound": NOWALK, "turns_so_far": R.g.turns, "maxd": MAXD,
+                          "endgame_k": ENDGAME_K}), flush=True)
+        return
     t0 = time.time()
     dfs(done0, bool(seq))
     secs = time.time() - t0
@@ -493,7 +500,7 @@ def cmd_search(a):
         print("stats", dict(stats), "missing at max", missing_at_max, "nall", nall, flush=True)
         print(f"T17 collect: {len(collected)} plans with best case <= {collect} ({'complete' if not timed_out[0] else 'stopped by the time limit'}); {cf.name}", flush=True)
         return
-    res = {"fix_trips": fix, "errands": len(M.ids), "minutes": minutes, "seconds": round(secs, 1), "complete": complete,
+    res = {"ablation": {"no_dominance": NODOM, "no_walk_bound": NOWALK, "far_first": FARFIRST}, "fix_trips": fix, "errands": len(M.ids), "minutes": minutes, "seconds": round(secs, 1), "complete": complete,
            "best_case_total": best, "start_best_case": (t0s + R0.k) if t0s is not None else None, "lower_bound_if_incomplete": gap_lb,
            "stats": dict(stats), "best_trips": best_trips, "made": C.now()}
     tag = f"graph_search_fix{fix}"

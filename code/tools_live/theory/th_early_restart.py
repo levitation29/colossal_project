@@ -54,6 +54,7 @@ def main():
     ap.add_argument("--seeds", type=int, default=2400)
     ap.add_argument("--seed-start", type=int, default=0, help="held-out test: limits stay those of the budget file")
     ap.add_argument("--only", default="", help="comma list of seeds to replay and print (debug)")
+    ap.add_argument("--limits", default="", help="override the budget file's limits, e.g. 0,0,2,3 (imagined review i8: 0/0/2/3 under the full policy); writes *_lim<L>.json and does not touch the attempt-ends file")
     a = ap.parse_args()
     ESCM = _load(ROOT / "colossal_escape.py", "colossal_escape")
     DD = _load(HERE / "th_dwarf_doctrine.py", "th_dwarf_doctrine")
@@ -61,7 +62,7 @@ def main():
             if l.strip() and not l.startswith("#")]
     bud = json.loads(sorted((ROOT / "tools_live/fkt").glob(f"{a.chain}_budget_{a.record}.json"))[-1].read_text())
     ends = [L["last_cmd_index"] for L in bud["legs"]]              # 0-based plan index of each leg's LAST command
-    lims = [L["budget"] for L in bud["legs"]]
+    lims = [int(x) for x in a.limits.split(",")] if a.limits else [L["budget"] for L in bud["legs"]]
     loot = next(i for i, c in enumerate(cmds) if c == "loot")      # 0-based
     # rooms after each planned command (engine, a seed that reaches 350) -> exact backtracks
     cr, merged, r2loc, nodwarf, mapgraph = ESCM.world()
@@ -155,7 +156,7 @@ def main():
     # + the pour rule against 225 or less), for th_calibrate_policy.py --live-policy
     _ex = ("l1",) + (("pour",) if a.record <= 225 else ())
     (HERE / "data").mkdir(exist_ok=True)
-    (HERE / "data" / f"attempt_ends_{a.chain}_vs{a.record}_s{a.seed_start}.json").write_text(json.dumps(
+    if not a.limits: (HERE / "data" / f"attempt_ends_{a.chain}_vs{a.record}_s{a.seed_start}.json").write_text(json.dumps(
         {str(r["seed"]): end_turn(r, True, _ex) for r in rows}) + "\n")
     beats = [r for r in rows if r["beat"]]
     lost = [r["seed"] for r in beats if r["er"] and (not r["cur"] or r["er"][1] < r["turns"])]
@@ -179,13 +180,21 @@ def main():
            "turns_per_record_current": round(t_cur / nb), "turns_per_record_er": round(t_er / nb),
            "saved_when_fired_mean": round(sum((end_turn(r, False) - end_turn(r, True)) for r in fired) / (len(fired) or 1), 1),
            "fired_by_leg": dict(collections.Counter(leg_of(r["er"][0]) + 1 for r in fired))}
+    # records KEPT under each policy (a record is kept if no rule ends the attempt before it finishes) and turns per kept record
+    def _pol(rule, extra=()):
+        kept = sum(1 for r in beats if end_turn(r, rule, extra) >= r["turns"])
+        tt = sum(end_turn(r, rule, extra) for r in rows)
+        return {"records_kept": kept, "turns_per_record": round(tt / (kept or 1)), "turns_per_attempt": round(tt / len(rows), 1)}
+    res["limits"] = lims
+    res["policies"] = {"limits_only (stop at first turn over)": _pol(False), "limits+ER": _pol(True), "limits+ER+leg1": _pol(True, ("l1",))}
     for k, v in res.items():
         if k != "exact_backtracks":
             print(f"{k:28} {v}")
     print("exact backtracks (0-based plan index):", ", ".join(f"{i}:{cmds[i]}" for i in sorted(back)))
     _vs = "" if a.record == 226 else f"_vs{a.record}"     # R81-1: the 226 files keep their names; other records get a suffix
-    dest = ROOT / "data" / (f"early_restart_{a.chain}{_vs}.json" if not a.seed_start
-                            else f"early_restart_{a.chain}{_vs}_heldout{a.seed_start}.json")
+    _lt = f"_lim{''.join(map(str, lims))}" if a.limits else ""
+    dest = ROOT / "data" / (f"early_restart_{a.chain}{_vs}{_lt}.json" if not a.seed_start
+                            else f"early_restart_{a.chain}{_vs}{_lt}_heldout{a.seed_start}.json")
     dest.write_text(json.dumps(res, indent=1) + "\n")
     print("wrote", dest.relative_to(ROOT))
 
