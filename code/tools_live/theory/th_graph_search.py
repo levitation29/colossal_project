@@ -358,6 +358,8 @@ def cmd_search(a):
     if collect is not None: best = collect + 1
     print(f"search: {len(M.ids)} errands, fix first {fix} trips, start plan {t0s} dwarf-free, best case {best} (k {R0.k})", flush=True)
     SMT_ONLY[0] = "--smt" in a          # set AFTER the start plan is realised (the start plan itself has k = 1)
+    if "--maxd" in a:                   # NI-14 (2026-12-12): plans that leave closing slack (D <= N: 29-N waits), set after the start plan
+        globals()["MAXD"] = int(a[a.index("--maxd") + 1]); print(f"  --maxd {MAXD}", flush=True)
     if SMT_ONLY[0]:
         print(f"  --smt: only plans that meet the pirate empty-handed after every other treasure is seen (k = 0); "
               f"the start plan's best case {best} is the bar to beat", flush=True)
@@ -537,7 +539,8 @@ def cmd_search(a):
     complete = not timed_out[0]
     gap_lb = None if complete else min(cut_lb[0], best)
     if collect is not None:
-        cf = C.DATA / f"graph_collect_fix{fix}_{collect}.json"
+        cf = (pathlib.Path(a[a.index("--out") + 1]).with_suffix(".collect.json") if "--out" in a   # 2026-12-12: --out no longer overwrites the shared file
+              else C.DATA / f"graph_collect_fix{fix}_{collect}{'_maxd' + str(MAXD) if MAXD != 29 else ''}.json")
         cf.write_text(json.dumps({"made": C.now(), "fix": fix, "collect": collect, "complete": not timed_out[0],
                                   "plans": collected, "endgame": list(M.endgame)}) + "\n")
         print("stats", dict(stats), "missing at max", missing_at_max, "nall", nall, flush=True)

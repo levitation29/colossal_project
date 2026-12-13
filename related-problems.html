@@ -163,6 +163,12 @@ classical ones, says what transferred, and what did not.</p>
 <td>Jericho's agents stayed at Adventure's starting score (below)</td>
 <td>not tried</td>
 </tr>
+<tr>
+<td>An RL-trained controller for a language-model agent (Zhu and Kaneko, ACG 2025; authors' copy <a href="https://www.graco.c.u-tokyo.ac.jp/~kaneko/ar/acg2025-text-games.pdf">https://www.graco.c.u-tokyo.ac.jp/~kaneko/ar/acg2025-text-games.pdf</a>)</td>
+<td>a small PPO-trained network that, each step, picks one of a few hand-written instructions for GPT-3.5 (in WebShop also whether to call GPT-4)</td>
+<td>tested on TextWorld and WebShop, not Adventure; measures score and success, not turns</td>
+<td>as an analogy only: our restart rule also picks one of a few actions from the state, and a learned state rule gained nothing clear over the fitted limits, chapter 17</td>
+</tr>
 </tbody>
 </table></div>
 <h2 id="prior-work-ai-research-that-played-adventure">Prior work: AI research that played Adventure</h2>
@@ -252,7 +258,7 @@ search with every source, <code>research/ai_agents_on_adventure_20261209.md</cod
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="the-problem.html">7. The problem stated</a></span><span><a href="simulator.html">9. The simulator and its calibration</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-12 04:25 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-13 04:01 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
