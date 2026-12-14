@@ -7,7 +7,7 @@
 This repository holds the published website of a project to finish *Colossal Cave Adventure* (Crowther and Woods,
 350-point version) with a full 350 points in as few game turns as possible, played live and hands-off.
 
-- **Record:** 350 points in **225 turns** (run 81, 9 December 2026), tied by run 84. It's the fewest turns known to us,
+- **Record:** 350 points in **225 turns** (run 81, 9 December 2026), tied by runs 84 and 111. It's the fewest turns known to us,
   not a proven optimum.
 - **Route:** FKT25, 223 turns without dwarf trouble, and at least 224 in live play, because the pirate's robbery
   adds a pickup.
