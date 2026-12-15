@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -124,16 +126,17 @@ after <em>S</em>; unused ones become waits. With the endgame sequence fixed, the
 deep-cave work done after the last sighting cost nothing until the window is full.</p>
 <h2 id="4-bounds">4. Bounds</h2>
 <ul>
-<li><strong>Upper bounds</strong> come from routes that play: our best is 223 dwarf-free, 224
-  best live, 225 achieved live.</li>
-<li><strong>Lower bounds</strong> come from relaxations: an exact search over a model of the route's errands proves 223 optimal with
-  the first two trips fixed, that is, no arrangement of the route's 38 errands into its last trips is shorter; whether
-the errand set itself is complete is not proved. With every trip free the best proved lower bound is still far
-below (chapter 16).</li>
+<li><strong>Upper bounds</strong> come from routes that play: our best is 212 dwarf-free (FKT30),
+  216 its best live finish, 220 achieved live (FKT29).</li>
+<li><strong>Lower bounds</strong> come from relaxations: an exact search over a model of the old route's errands proved 223 optimal
+  with the first two trips fixed, that is, no arrangement of those 38 errands into the last trips is shorter. The
+  errand set itself was not complete, and that is the lesson: plans of 215 and 212 exist outside it, without the rod
+  (<a href="how-we-found-212.html">chapter 18</a>). With every trip free the best proved lower bound is still far
+below (chapter 17).</li>
 </ul>
 <h2 id="5-what-solved-would-mean">5. What "solved" would mean</h2>
 <p>A proof that no 350-point game, with any route and perfect luck, takes fewer than <em>N</em> turns, together with a game of
-<em>N</em> turns. We have the second for 223 (dwarf-free) and the first only in part.</p>
+<em>N</em> turns. We have the second for 212 (dwarf-free, replayed in the engine) and the first only in part.</p>
 <h2 id="references">References</h2>
 <ol>
 <li>Bertsekas, D.P. and Tsitsiklis, J.N. 1991. An analysis of stochastic shortest path problems. <em>Mathematics of
@@ -156,7 +159,7 @@ below (chapter 16).</li>
 <tr>
 <td><strong>The fifty-year question</strong>: from a 1979 terminal room to what is proved and what is still open</td>
 <td>← <a href="history.html">1. A history of Colossal Cave Adventure</a></td>
-<td><a href="exact-search.html">16. The exact search and the proof</a> →</td>
+<td><a href="exact-search.html">17. The exact search and the proof</a> →</td>
 </tr>
 <tr>
 <td><strong>The cave as an optimisation problem</strong>: where classical theory fits, where it breaks, and what is proved</td>
@@ -165,7 +168,7 @@ below (chapter 16).</li>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="folklore-to-source.html">6. From folklore to source code</a></span><span><a href="related-problems.html">8. Relation to other optimisation problems</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

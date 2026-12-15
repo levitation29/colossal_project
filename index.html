@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -92,17 +94,18 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <p><em>The 350-point Colossal Cave Adventure (Crowther and Woods, 1977), played for the fewest turns: what we found, how,
 and what is still open. A research record, 2026-12.</em></p>
 <p><strong>Kevin Normoyle and Trevor Deosaran</strong></p>
-<p><small>Version 1.62 · last modified 2026-12-13 19:02 MST</small></p>
-<p><img class="hero" src="figs/home_terminal_1977_screen_225.png" alt="Reconstruction: a 1970s green-screen terminal set out as the original 1977 game would print the record game: .RUN ADVENT, WELCOME TO ADVENTURE!! WOULD YOU LIKE INSTRUCTIONS?, N, the road and the building, then 222 more turns, BLAST, the explosion, You scored 350 out of a possible 350, using 225 turns., ADVENTURER GRANDMASTER, Congratulations!!"></p>
+<p><small>Version 1.74 · last modified 2026-12-15 14:06 MST</small></p>
+<p><img class="hero" src="figs/home_terminal_1977_screen_220.png" alt="Reconstruction: a 1970s green-screen terminal set out as the original 1977 game would print the record game: .RUN ADVENT, WELCOME TO ADVENTURE!! WOULD YOU LIKE INSTRUCTIONS?, N, the road and the building, then 217 more turns, BLAST, the explosion, You scored 350 out of a possible 350, using 220 turns., ADVENTURER GRANDMASTER, Congratulations!!"></p>
 <h2 id="abstract">Abstract</h2>
 <p>Colossal Cave Adventure, the first text adventure, asks the player to find fifteen treasures and survive the cave's
 closing for a perfect 350 points. We asked the question many players carried for decades: what is the <strong>fewest
 number of turns</strong> in which that can be done? Working from the game's source (Brandon Rhodes's Python port of the
 1977 game), a simulator of the dwarves and the pirate, exact search, and live games played hands-off through a
-browser, we lowered the best result we know of from 247 to <strong>225 turns</strong> (run 81,
-2026-12-09). Our current route needs 223 turns with no dwarf interference, and its best
-possible live finish is 224. With its first two trips fixed, no arrangement of its errands is
-shorter; whether any route at all beats it is still open. The work was done by Kevin with Claude Opus 5.5, an AI
+browser, we lowered the best result we know of from 247 to <strong>220 turns</strong> (run 164,
+2026-12-14) on route FKT29, which lets the pirate rob four treasures at once so that his den visit folds into
+the first trip (<a href="the-folded-bait.html">chapter 13</a>). The shortest plan we have found, FKT30, needs
+212 turns with no dwarf interference, so its best possible live finish is 216;
+it was found by an anytime beam search and is not proved optimal (<a href="how-we-found-212.html">chapter 18</a>). The work was done by Kevin with Claude Opus 5.5, an AI
 model, writing and running the tools under his direction.</p>
 <p><img alt="A pencil map of the cave on green-barred line-printer paper: rooms crammed at the top left, rubbed-out and redrawn boxes, crossed-out guesses, a maze crossed out, notes about XYZZY, PLUGH, the pirate and a death, doodles, and a slanted note about a CS211 batch job due tomorrow" src="figs/map1979_pencil.png" /></p>
 <p><em>Then: how the cave got mapped around 1979, in pencil on line-printer paper, crammed, rubbed out and redrawn. We
@@ -112,17 +115,17 @@ drew this in 2026 in the style of those maps; it is a reconstruction, not a surv
 <p><em>Now: where the knives land, in 2,400 simulated games of our route played to the end; most deaths come on turns
 where the player stands still (<a href="dwarves.html">chapter 11</a>).</em></p>
 <h2 id="the-record-run-by-run">The record, run by run</h2>
-<p>247 (run 26) → 244 (run 31) → 243 (run 34) → 239 (run 36) → 235 (run 38) → 232 (run 42) → 228 (run 45) → 227 (run 48) → 226 (run 53) → 225 (run 81)</p>
-<p><img alt="The record over the live games, run 26 to run 81" src="figs/records_over_runs_225.png" /></p>
-<p><strong>How the 225 turns were spent.</strong> Every turn of the record game, one cell each: four trips out from the building and
+<p>247 (run 26) → 244 (run 31) → 243 (run 34) → 239 (run 36) → 235 (run 38) → 232 (run 42) → 228 (run 45) → 227 (run 48) → 226 (run 53) → 225 (run 81) → 222 (run 127) → 220 (run 164)</p>
+<p><img alt="The record over the live games, run 26 to run 164" src="figs/records_over_runs_220.png" /></p>
+<p><strong>How the 220 turns were spent.</strong> Every turn of the record game, one cell each: three trips out from the building and
 back, then the closing.</p>
-<p><img alt="Every one of the 225 turns of the record game as a coloured cell, one row per trip: moves, magic words, treasures taken and banked, dwarf trouble and the closing waits" src="figs/record_game_ribbon_225_v2.png" /></p>
-<p><a href="leaderboard.html">The leaderboard and head-to-head comparison</a> · <a href="fkt25.html">The current route</a> ·
+<p><img alt="Every one of the 220 turns of the record game as a coloured cell, one row per trip: moves, magic words, treasures taken and banked, dwarf trouble and the closing waits" src="figs/record_game_ribbon_220.png" /></p>
+<p><a href="leaderboard.html">The leaderboard and head-to-head comparison</a> · <a href="the-folded-bait.html">The current route</a> ·
 <a href="how-we-count.html">How we count</a></p>
 <h2 id="where-to-start">Where to start</h2>
 <ul>
 <li><strong>You played it in the 1970s:</strong> <a href="prologue.html">the Prologue</a>, then <a href="magic-words.html">the magic words</a>.</li>
-<li><strong>You want to beat us:</strong> <a href="fkt25.html">the route</a>, <a href="mechanics.html">the mechanics</a>, <a href="how-we-count.html">how to submit</a>.</li>
+<li><strong>You want to beat us:</strong> <a href="the-folded-bait.html">the route</a>, <a href="mechanics.html">the mechanics</a>, <a href="how-we-count.html">how to submit</a>.</li>
 <li><strong>You study optimisation or AI:</strong> <a href="the-problem.html">the problem</a>, <a href="variance.html">variance</a>,
   <a href="exact-search.html">the proof</a>, <a href="ai-under-direction.html">the AI's role</a>.</li>
 <li><strong>Every reader path:</strong> <a href="how-to-read.html">How to read this site</a>.</li>
@@ -158,28 +161,30 @@ back, then the closing.</p>
 <li><a href="route-design.html">10. Designing the route</a></li>
 <li><a href="dwarves.html">11. Dwarves, death risk, and the axe</a></li>
 <li><a href="pirate.html">12. The pirate: from thief to tool</a></li>
-<li><a href="rng.html">13. Can the dice be predicted?</a></li>
-<li><a href="variance.html">14. Variance: a plan is a distribution</a></li>
-<li><a href="building-routes.html">15. Building routes</a></li>
-<li><a href="exact-search.html">16. The exact search and the proof</a></li>
-<li><a href="restarts.html">17. Choosing routes, and when to restart</a></li>
-<li><a href="learning-from-runs.html">18. Learning from earlier runs</a></li>
-<li><a href="ai-under-direction.html">19. An AI research assistant under human direction</a></li>
-<li><a href="hands-off-play.html">20. Playing hands-off through a browser</a></li>
+<li><a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a></li>
+<li><a href="rng.html">14. Can the dice be predicted?</a></li>
+<li><a href="variance.html">15. Variance: a plan is a distribution</a></li>
+<li><a href="building-routes.html">16. Building routes</a></li>
+<li><a href="exact-search.html">17. The exact search and the proof</a></li>
+<li><a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a></li>
+<li><a href="restarts.html">19. Choosing routes, and when to restart</a></li>
+<li><a href="learning-from-runs.html">20. Learning from earlier runs</a></li>
+<li><a href="ai-under-direction.html">21. An AI research assistant under human direction</a></li>
+<li><a href="hands-off-play.html">22. Playing hands-off through a browser</a></li>
 </ul>
 <p><strong>V. Results</strong></p>
 <ul>
-<li><a href="leaderboard.html">21. Leaderboard and head-to-head</a></li>
-<li><a href="routes.html">22. Routes FKT01 to FKT25</a></li>
-<li><a href="fkt25.html">23. The current route, FKT25</a></li>
-<li><a href="runs.html">24. The record runs</a></li>
+<li><a href="leaderboard.html">23. Leaderboard and head-to-head</a></li>
+<li><a href="routes.html">24. Every route, FKT01 onwards</a></li>
+<li><a href="fkt25.html">25. The 225 route, FKT25 (history)</a></li>
+<li><a href="runs.html">26. The record runs</a></li>
 </ul>
 <p><strong>VI. Context and legacy</strong></p>
 <ul>
-<li><a href="every-road.html">25. Every road we took</a></li>
-<li><a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a></li>
-<li><a href="open-problems.html">27. Open problems, and how to beat us</a></li>
-<li><a href="lessons.html">28. Lessons fifty years on</a></li>
+<li><a href="every-road.html">27. Every road we took</a></li>
+<li><a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a></li>
+<li><a href="open-problems.html">29. Open problems, and how to beat us</a></li>
+<li><a href="lessons.html">30. Lessons fifty years on</a></li>
 </ul>
 <p><strong>Back matter</strong></p>
 <ul>
@@ -201,13 +206,13 @@ back, then the closing.</p>
 </thead>
 <tbody>
 <tr>
-<td><strong>The record, game by game</strong>: from 336 turns to 225, and the target of 224</td>
+<td><strong>The record, game by game</strong>: from 336 turns to 220, and the target of 216</td>
 <td>(start)</td>
 <td><a href="learning-by-play.html">5. Learning the cave by play</a> →</td>
 </tr>
 </tbody>
 </table></div><div class="pn"><span></span><span><a href="prologue.html">Prologue: a fifty-year question</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

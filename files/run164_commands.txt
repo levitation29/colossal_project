@@ -1,0 +1,220 @@
+e
+get lamp
+xyzzy
+on lamp
+e
+get cage
+pit
+e
+get bird
+w
+d
+s
+get gold
+n
+d
+free bird
+drop cage
+s
+get jewel
+n
+w
+get coins
+u
+w
+e
+e
+get diamo
+n
+s
+e
+s
+s
+s
+n
+e
+e
+nw
+get gold
+get diamo
+get jewel
+get coins
+get chest
+se
+n
+d
+debris
+xyzzy
+drop gold
+drop diamo
+drop jewel
+drop coins
+drop chest
+get bottle
+get food
+get keys
+plugh
+s
+d
+bedquilt
+slab
+s
+d
+pour water
+u
+w
+u
+reservoir
+get water
+s
+s
+d
+s
+d
+pour water
+u
+e
+d
+get oil
+u
+w
+d
+climb
+w
+get eggs
+n
+oil door
+n
+get trident
+w
+d
+drop bottle
+sw
+u
+toss eggs
+cross
+barren
+e
+feed bear
+open chain
+get chain
+get bear
+fork
+ne
+e
+get spice
+fork
+w
+w
+cross
+free bear
+sw
+sw
+d
+drop keys
+bedquilt
+e
+n
+open clam
+d
+d
+get pearl
+shell
+s
+u
+e
+u
+n
+plover
+ne
+get pyramid
+s
+s
+plover
+plugh
+drop trident
+drop pyramid
+drop pearl
+drop spice
+drop chain
+plugh
+s
+d
+bedquilt
+w
+oriental
+n
+w
+drop lamp
+e
+get emerald
+w
+get lamp
+nw
+s
+se
+ne
+slab
+u
+s
+kill dragon
+get rug
+n
+d
+s
+d
+fee
+climb
+w
+foo
+get eggs
+n
+n
+w
+d
+se
+get vase
+se
+e
+get pillow
+w
+ne
+e
+u
+e
+u
+get silver
+n
+plugh
+drop pillow
+drop silver
+drop eggs
+drop emerald
+drop rug
+drop vase
+plugh
+s
+inventory
+n
+plugh
+s
+d
+w
+d
+e
+get magazine
+e
+drop magazine
+inventory
+inventory
+inventory
+inventory
+inventory
+inventory
+inventory
+sw
+get rod
+ne
+drop rod
+sw
+blast

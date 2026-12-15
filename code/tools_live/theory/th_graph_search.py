@@ -38,6 +38,7 @@ import th_common as C, th_fast as F
 ROOT = C.ROOT
 Z = ROOT / "tools_live" / "fkt" / "z"
 HOME, BAIT, DEN, Y2 = 3, 57, 114, 33
+KCOUNT = [False]     # 2026-12-13 --kcount: the robbery costs one `get` per treasure carried at the bait (not a flat 1)
 SMT_ONLY = [False]   # R81-7: --smt keeps only plans where the pirate places the chest without a robbery (k = 0)
 ENDGAME_K, MAXD = 54, 29
 
@@ -250,7 +251,7 @@ class Run:
                 if c == "bait-loop":
                     tr = self.carried_treasures()
                     if tr and SMT_ONLY[0]: return False      # R81-7 --smt: only "shiver me timbers" plans (k = 0)
-                    if tr: self.k = 1
+                    if tr: self.k = len(tr) if KCOUNT[0] else 1
                     elif g.treasures_not_found == 1 and g.chest.prop < 0: self.k = 0      # shiver me timbers
                     else: return False
                     self.cmds.append("bait-loop")
@@ -357,6 +358,9 @@ def cmd_search(a):
             FORCE += t + ["|BANK|"]
     if collect is not None: best = collect + 1
     print(f"search: {len(M.ids)} errands, fix first {fix} trips, start plan {t0s} dwarf-free, best case {best} (k {R0.k})", flush=True)
+    if "--kcount" in a:
+        KCOUNT[0] = True; R0, _w = realise(M, start); best = (R0.total() + R0.k) if t0s is not None else best
+        print(f"  --kcount: one get per treasure carried at the bait; start best case {best} (k {R0.k})", flush=True)
     SMT_ONLY[0] = "--smt" in a          # set AFTER the start plan is realised (the start plan itself has k = 1)
     if "--maxd" in a:                   # NI-14 (2026-12-12): plans that leave closing slack (D <= N: 29-N waits), set after the start plan
         globals()["MAXD"] = int(a[a.index("--maxd") + 1]); print(f"  --maxd {MAXD}", flush=True)

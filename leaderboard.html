@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>21. Leaderboard and head-to-head · Colossal Cave in the fewest turns</title>
+<title>23. Leaderboard and head-to-head · Colossal Cave in the fewest turns</title>
 <meta name="description" content="Generated at build time from fastestrunresults.md and toolslive/site/publishedroutes.json. Three tables, never mixed: live games, results others published,"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/leaderboard.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html" class=cur>21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html" class=cur>23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -102,28 +104,22 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 </thead>
 <tbody>
 <tr>
-<td>114</td>
-<td><strong>225</strong> (ties run 81)</td>
-<td>2026-12-13</td>
-<td>FKT25fromFKT18t17DragonBeforeVase</td>
+<td>164</td>
+<td><strong>220</strong></td>
+<td>2026-12-14</td>
+<td>FKT29noRodDenTrip1</td>
 </tr>
 <tr>
-<td>111</td>
-<td><strong>225</strong> (ties run 81)</td>
-<td>2026-12-13</td>
-<td>FKT25fromFKT18t17DragonBeforeVase</td>
-</tr>
-<tr>
-<td>84</td>
-<td><strong>225</strong> (ties run 81)</td>
-<td>2026-12-10</td>
-<td>FKT25fromFKT18t17DragonBeforeVase</td>
+<td>127</td>
+<td><strong>222</strong></td>
+<td>2026-12-14</td>
+<td>FKT29</td>
 </tr>
 <tr>
 <td>81</td>
 <td><strong>225</strong></td>
 <td>2026-12-09</td>
-<td>FKT25fromFKT18t17DragonBeforeVase</td>
+<td>FKT25</td>
 </tr>
 <tr>
 <td>53</td>
@@ -181,8 +177,8 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 </tr>
 </tbody>
 </table></div>
-<p>Target: the current route's best possible live finish is <strong>224</strong> (its dwarf-free length plus the pirate robbery's extra pickup). It has not been played yet.</p>
-<p><img alt="The record over the live games" src="figs/records_over_runs_225.png" /></p>
+<p>Target: the shortest plan we have, FKT30, has a best possible live finish of <strong>216</strong> (its dwarf-free 212 turns plus 4 re-pickups after the pirate's robbery). It has not yet finished a live game.</p>
+<p><img alt="The record over the live games" src="figs/records_over_runs_220.png" /></p>
 <h2 id="b-results-others-have-published">(b) Results others have published</h2>
 <div class="tw"><table>
 <thead>
@@ -326,7 +322,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <th></th>
 <th>Harvard page game (UNIX)</th>
 <th>python-adventure walkthrough</th>
-<th>Our record (run 81)</th>
+<th>Our record (run 164)</th>
 </tr>
 </thead>
 <tbody>
@@ -334,18 +330,18 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <td>Turns</td>
 <td>342</td>
 <td>266</td>
-<td>225</td>
+<td>220</td>
 </tr>
 <tr>
 <td>Difference</td>
-<td>117 more</td>
-<td>41 more</td>
+<td>122 more</td>
+<td>46 more</td>
 <td></td>
 </tr>
 </tbody>
 </table></div>
 <p>Figure: the record game, its route and events.</p>
-<p><img alt="Run 81, 225 turns: route and events" src="figs/run81_225.png" /></p>
+<p><img alt="Run 164, 220 turns: route and events" src="figs/run164_220.png" /></p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -357,13 +353,13 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 </thead>
 <tbody>
 <tr>
-<td><strong>The record, game by game</strong>: from 336 turns to 225, and the target of 224</td>
-<td>← <a href="runs.html">24. The record runs</a></td>
-<td><a href="routes.html">22. Routes FKT01 to FKT25</a> →</td>
+<td><strong>The record, game by game</strong>: from 336 turns to 220, and the target of 216</td>
+<td>← <a href="runs.html">26. The record runs</a></td>
+<td><a href="routes.html">24. Every route, FKT01 onwards</a> →</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="hands-off-play.html">20. Playing hands-off through a browser</a></span><span><a href="routes.html">22. Routes FKT01 to FKT25</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 23:10 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="hands-off-play.html">22. Playing hands-off through a browser</a></span><span><a href="routes.html">24. Every route, FKT01 onwards</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

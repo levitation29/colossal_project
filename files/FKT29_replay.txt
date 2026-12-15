@@ -1,0 +1,214 @@
+# FKT29noRodDenTrip1: FKT tweak (fkt_tweak_workflow.md), parent FKT25fromFKT18t17DragonBeforeVase, cycle 29
+# idea: 222_turn_research_plan.md I1+I2: no rod (diamonds on foot past the coins), den folded into trip 1 with gold, jewelry, coins and diamonds carried, pyramid at the end of trip 2; 215 dwarf-free (FKT25 223); robbery costs up to 4 gets (live floor 219)
+# saved 2026-12-13 19:48 MST by colossal_fkt.py save; dwarf-free 215 turns
+# N215 no-rod den-in-trip-1 candidate
+axe-nothrow
+e
+get lamp
+xyzzy
+on lamp
+e
+get cage
+pit
+e
+get bird
+w
+d
+s
+get gold
+n
+d
+free bird
+drop cage
+s
+get jewel
+n
+w
+get coins
+u
+w
+e
+e
+get diamo
+n
+s
+e
+s
+s
+s
+n
+e
+bait-loop
+nw
+loot
+se
+n
+d
+debris
+xyzzy
+drop gold
+drop diamo
+drop jewel
+drop coins
+drop chest
+get bottle
+get food
+get keys
+plugh
+s
+d
+bedquilt
+slab
+s
+d
+pour water
+u
+w
+u
+reservoir
+get water
+s
+s
+d
+s
+d
+pour water
+u
+e
+d
+get oil
+u
+w
+d
+climb
+w
+get eggs
+n
+oil door
+n
+get trident
+w
+d
+drop bottle
+sw
+u
+toss eggs
+cross
+barren
+e
+feed bear
+open chain
+get chain
+get bear
+fork
+ne
+e
+get spice
+fork
+w
+w
+cross
+free bear
+sw
+sw
+d
+drop keys
+bedquilt
+e
+n
+open clam
+d
+d
+get pearl
+shell
+s
+u
+e
+u
+n
+plover
+ne
+get pyramid
+s
+plover
+plugh
+drop trident
+drop pyramid
+drop pearl
+drop spice
+drop chain
+plugh
+s
+d
+bedquilt
+w
+oriental
+n
+w
+drop lamp
+e
+get emerald
+w
+get lamp
+nw
+s
+se
+ne
+slab
+u
+s
+kill dragon
+get rug
+n
+d
+s
+d
+fee
+climb
+w
+foo
+get eggs
+n
+n
+w
+d
+se
+get vase
+se
+e
+get pillow
+w
+ne
+e
+u
+e
+u
+get silver
+n
+plugh
+drop pillow
+drop silver
+drop eggs
+drop emerald
+drop rug
+drop vase
+plugh
+s
+wait-closing
+n
+plugh
+s
+d
+w
+d
+e
+get magazine
+e
+drop magazine
+wait
+sw
+get rod
+ne
+drop rod
+sw
+blast

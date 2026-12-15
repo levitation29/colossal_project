@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -101,7 +103,7 @@ noisier, and the best routes reach their minimum in only a few dozen of 800 game
 takes about 15 seconds.</p>
 <h2 id="3-what-it-measures">3. What it measures</h2>
 <p>For each route: games reaching 350, deaths and where, the finishing distribution, the share that beat the record
-("record rate"), and the over-plan at each leg end, from which the restart limits are computed (chapter 17). For
+("record rate"), and the over-plan at each leg end, from which the restart limits are computed (chapter 19). For
 each command: dwarf sightings, knives, hits and blocks (a "heat map" of risk).</p>
 <h3 id="where-records-are-lost-the-delay-map">Where records are lost: the delay map</h3>
 <p>For each planned command, the simulator measures how many record-beating games are lost because of a delay at that
@@ -162,7 +164,7 @@ the simulator's on the same commands (<code>th_calibrate.py</code>, research ite
 </tbody>
 </table></div>
 <p>Knives and blocks fall well inside the ranges: consistent, though with 36 games an error in a
-rate smaller than about 35-45% would usually pass unflagged. The third row looks like a failure, but it is a flaw in that test, not in the simulator. We found
+rate smaller than about 35-50% would usually pass unflagged. The third row looks like a failure, but it is a flaw in that test, not in the simulator. We found
 the flaw when that row flagged, and added the restart-safe test then; it was not planned in advance. <strong>How the test works:</strong> for each live game it draws one simulated game of the same route and length,
 sums the counts, repeats this 5,000 times, and reports where the live total falls (two-sided p). Matching on length
 is the problem for sightings: a live game is restarted <em>because</em> a dwarf caused trouble, so a short live game is
@@ -238,12 +240,12 @@ which is why calibration is repeated after every run.</p>
 <tbody>
 <tr>
 <td><strong>Folklore to measurement</strong>: rules of thumb replaced by source code, engine runs and live checks</td>
-<td>← <a href="rng.html">13. Can the dice be predicted?</a></td>
+<td>← <a href="rng.html">14. Can the dice be predicted?</a></td>
 <td>(end)</td>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="related-problems.html">8. Relation to other optimisation problems</a></span><span><a href="route-design.html">10. Designing the route</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

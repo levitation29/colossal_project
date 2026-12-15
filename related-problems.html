@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -104,6 +106,18 @@ classical ones, says what transferred, and what did not.</p>
 </thead>
 <tbody>
 <tr>
+<td>Domain-independent dynamic programming (Kuroiwa and Beck, ICAPS 2023)</td>
+<td>write the cave as a state-based dynamic program and solve it with generic heuristic search; its complete anytime beam search found the 212 plan</td>
+<td>no complete run yet, so no proof; their solvers beat integer and constraint programming in 7 of 11 problem classes, not all</td>
+<td>yes, <a href="how-we-found-212.html">chapter 18</a></td>
+</tr>
+<tr>
+<td>Learning macros from solutions (Botea et al. 2005; Chrpa et al. 2014)</td>
+<td>our errand list is jobs learned from walkthroughs</td>
+<td>both keep the original moves beside the macros to stay complete; we searched over errands instead, which hid 215 and 212</td>
+<td>yes, as a lesson</td>
+</tr>
+<tr>
 <td>Travelling salesman, Held-Karp dynamic programming</td>
 <td>exact order of up to about 10 stops inside one trip, in under a second</td>
 <td>the carry limit, precedence (keys before the grate, the bird before the snake), gated passages and the closing window make the whole game not a TSP</td>
@@ -119,7 +133,7 @@ classical ones, says what transferred, and what did not.</p>
 <td>Shortest path: A*, branch and bound, dominance</td>
 <td>exact search over errand sequences with admissible bounds</td>
 <td>the search space with every trip free</td>
-<td>yes, chapter 16</td>
+<td>yes, chapter 17</td>
 </tr>
 <tr>
 <td>Superoptimisation (peephole search)</td>
@@ -131,7 +145,7 @@ classical ones, says what transferred, and what did not.</p>
 <td>Optimal stopping, Markov decision processes, renewal-reward, Luby restarts</td>
 <td>when to abandon a game and restart</td>
 <td>needs the per-state value of continuing</td>
-<td>as a stopping rule (no-loss restart limits, not shown optimal), chapter 17</td>
+<td>as a stopping rule (no-loss restart limits, not shown optimal), chapter 19</td>
 </tr>
 <tr>
 <td>Canadian traveller problem, pursuit-evasion on graphs</td>
@@ -143,7 +157,7 @@ classical ones, says what transferred, and what did not.</p>
 <td>Simulation optimisation, best-arm identification, racing</td>
 <td>ranking many equal-length routes by a noisy success rate</td>
 <td>needs many seeds per route</td>
-<td>yes (fixed 2,400 seeds), chapter 17</td>
+<td>yes (fixed 2,400 seeds), chapter 19</td>
 </tr>
 <tr>
 <td>Probabilistic model checking (PRISM, Storm)</td>
@@ -155,7 +169,7 @@ classical ones, says what transferred, and what did not.</p>
 <td>Tool-assisted speedrunning</td>
 <td>the culture of frame-perfect optimisation and RNG manipulation</td>
 <td>we could not see or set the live game's seed</td>
-<td>contrast, chapter 13</td>
+<td>contrast, chapter 14</td>
 </tr>
 <tr>
 <td>Go-Explore, text-game agents (Jericho, TextWorld)</td>
@@ -167,7 +181,7 @@ classical ones, says what transferred, and what did not.</p>
 <td>An RL-trained controller for a language-model agent (Zhu and Kaneko, ACG 2025; authors' copy <a href="https://www.graco.c.u-tokyo.ac.jp/~kaneko/ar/acg2025-text-games.pdf">https://www.graco.c.u-tokyo.ac.jp/~kaneko/ar/acg2025-text-games.pdf</a>)</td>
 <td>a small PPO-trained network that, each step, picks one of a few hand-written instructions for GPT-3.5 (in WebShop also whether to call GPT-4)</td>
 <td>tested on TextWorld and WebShop, not Adventure; measures score and success, not turns</td>
-<td>as an analogy only: our restart rule also picks one of a few actions from the state, and a learned state rule gained nothing clear over the fitted limits, chapter 17</td>
+<td>as an analogy only: our restart rule also picks one of a few actions from the state, and a learned state rule gained nothing clear over the fitted limits, chapter 19</td>
 </tr>
 </tbody>
 </table></div>
@@ -236,7 +250,7 @@ game's own code, and let the live player only execute the plan and decide when t
    toll; dark rooms need the lamp.</li>
 <li><strong>A time window.</strong> The closing clock makes the order of <em>first sightings</em> matter, not only of visits.</li>
 <li><strong>Stochastic delays.</strong> Dwarves turn some edges into random costs, so the best route is the one with the best
-   chance of a record, not the shortest on paper (chapter 14).</li>
+   chance of a record, not the shortest on paper (chapter 15).</li>
 </ol>
 <h2 id="references">References</h2>
 <p>Project files <code>CDT_aware_planner_update.md</code> §17, <code>theory_research_plan.md</code> (research areas table); the prior-work
@@ -254,11 +268,11 @@ search with every source, <code>research/ai_agents_on_adventure_20261209.md</cod
 <tr>
 <td><strong>The cave as an optimisation problem</strong>: where classical theory fits, where it breaks, and what is proved</td>
 <td>← <a href="the-problem.html">7. The problem stated</a></td>
-<td><a href="building-routes.html">15. Building routes</a> →</td>
+<td><a href="building-routes.html">16. Building routes</a> →</td>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="the-problem.html">7. The problem stated</a></span><span><a href="simulator.html">9. The simulator and its calibration</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

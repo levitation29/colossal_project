@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>18. How we found 212: catalogs, honest costs and anytime beam search · Colossal Cave in the fewest turns</title>
+<meta name="description" content="New chapter, 2026-12-15. The method behind chapter 13, and the reading that made it possible."><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/how-we-found-212.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+img.hero{border:0;background:none;max-width:100%;border-radius:10px;margin:18px auto 8px}
+main img{cursor:zoom-in}
+#zv{position:fixed;inset:0;z-index:1000;background:rgba(20,24,22,.94);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:0;top:0;max-width:none;margin:0;border:0;transform-origin:0 0;cursor:grab;user-select:none;-webkit-user-drag:none}
+#zv img.drag{cursor:grabbing}
+#zv .zb{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:1001}
+#zv .zb button,#zv .zb a{font:600 15px 'IBM Plex Mono',monospace;background:#f4f7f2;color:#1d2b22;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+#zv .zh{position:fixed;left:12px;bottom:10px;color:#cfd6d1;font:13px 'IBM Plex Sans',sans-serif}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html" class=cur>18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="rule-card.html">Rule card: playing FKT25 by hand</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="18-how-we-found-212-catalogs-honest-costs-and-anytime-beam-search">18. How we found 212: catalogs, honest costs and anytime beam search</h1>
+<p><em>New chapter, 2026-12-15. The method behind <a href="the-folded-bait.html">chapter 13</a>, and the reading that made it
+possible.</em></p>
+<h2 id="thirteen-cities">Thirteen cities</h2>
+<p>In 1962 Held and Karp set out dynamic programming for sequencing problems, and in a footnote of their own paper they
+credited the idea to Bellman's symposium talk of April 1958. Their exact algorithm solved thirteen-city tours on an
+IBM 7090.</p>
+<p>Thirteen.</p>
+<p>In the same years a rival paper could remark that ten-city instances were solvable by hand in under an hour, and as
+late as 1968 the advice was still to use dynamic programming for thirteen cities or fewer. That is the size of
+problem these methods were built to argue with.</p>
+<p>Sixty-four years later the same line of reasoning routes a cave with fifteen treasures, a lamp that runs down, a
+pirate who must rob you before his chest exists, and a clock that closes the cave while you are still in it. We
+started this project with Held and Karp and found it was not enough on its own (<a href="exact-search.html">chapter 17</a>).
+What finished the job was a failure mode named in 1977 and a search first published in 1998.</p>
+<h2 id="1-the-catalog-was-a-walkthrough-habit-not-a-rule-of-the-game">1. The catalog was a walkthrough habit, not a rule of the game</h2>
+<p>Every search we ran before the work on 222 reordered one fixed list of 38 errands taken from published walkthroughs:
+get the lamp, fetch the rod, wave it, cross to the diamonds, and so on. Three entries in that list were choices nobody
+had questioned: the rod (the crystal bridge is not the only way to the diamonds), the drops of tools no longer needed
+(fixed commands at fixed rooms), and lighting the lamp at one particular room.</p>
+<p>Learning errands from solutions is an old and respectable idea: Botea, Müller and Schaeffer (2005) learn
+macro-operators from the solutions of training problems. But they add their macros <strong>beside</strong> the ordinary actions,
+precisely so that a complete search stays complete. Our searches used the errands <strong>instead of</strong> the moves. That
+substitution, not the learning, is what hid the shorter plans, and the planning literature names it: Chrpa,
+Vallati and McCluskey (2014) note that removing the original operators in favour of macros "is, however, incomplete
+in general", and their own method keeps the original operators for exactly that reason. A search that reorders a list cannot discover that
+the list is wrong. Our exact search had proved that nothing under
+223 existed with the first two trips fixed (<a href="exact-search.html">chapter 17</a>). The proof was true. Its scope, the
+38-errand list, was the mistake.</p>
+<h2 id="2-the-cost-model-had-a-direction">2. The cost model had a direction</h2>
+<p>The old cost rule charged the pirate's robbery a flat one turn, so every search chose the one-treasure bait, and the
+den trip it forced later was never laid at the robbery's door. Charging one pickup per treasure carried (idea I3)
+let the search see the folded bait. <a href="the-folded-bait.html">Chapter 13</a> tells that part; here the point is
+methodological. <strong>A cost model that charges a subgoal only its cheapest local form will steer every search away from
+the plans where that subgoal costs more and saves more.</strong> Rieger and London described this in 1977 as subgoal
+infringement, in a paper that builds on Waldinger's 1975 note on achieving several goals at once. We found their paper after we
+had already paid for the lesson.</p>
+<p>Those two changes, done by hand, took the dwarf-free plan from 223 to 215.</p>
+<h2 id="3-the-search-that-could-reach-212">3. The search that could reach 212</h2>
+<p>From 215 our local search could not go further. The 212 plan differs from the 215 in about six moves that only pay
+off together, and a large-neighbourhood search that moved one to three errands at a time found nothing in 22 minutes.</p>
+<p>We went looking for a method that fits "one vehicle, capacity 7, a depot, precedence, travel times that depend on
+what you have done, and a deadline started by an event". The reading that paid off:</p>
+<ol>
+<li><strong>Kuroiwa and Beck, domain-independent dynamic programming</strong> (ICAPS 2023; the journal version is arXiv
+   2401.13883). Write the problem as a state-based dynamic program, then solve it with generic heuristic search. Of
+   their seven solvers, <strong>complete anytime beam search</strong> had the highest coverage in all eleven problem classes they
+   tested, and their solvers beat commercial integer and constraint programming solvers in seven of the eleven,
+   travelling salesman with time windows among them. Not in all: integer programming did better on capacitated
+   vehicle routing, and constraint programming on multi-commodity pickup and delivery.</li>
+<li><strong>Zhang, "Complete Anytime Beam Search"</strong> (AAAI 1998). Beam search is fast because it throws away most of the
+   tree, and unreliable for the same reason. Zhang's fix is iterative weakening: run it again and again with a
+   weaker pruning rule each time, until the pruning can no longer hide the best answer.</li>
+</ol>
+<p>The form we built is the one Kuroiwa and Beck use, which they attribute to Libralesso et al.: beam search layer by
+layer, keeping the best <em>b</em> partial plans, with the width <em>b</em> doubled after every pass. A pass that never had to cut a
+layer for width, and ended with nothing left open, has searched everything. We had first described the doubling as
+Zhang's own; reading both papers showed it is not.</p>
+<p>We built it as <code>th_search2.py cabs</code>, with the same state, lower bound and dominance rule as our depth-first search,
+on a model with the rod and the fixed tool drops removed.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Model</th>
+<th>Fixed</th>
+<th>Time</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>depth-first</td>
+<td>old (rod removed)</td>
+<td>trip 1</td>
+<td>out of memory at about 25 min</td>
+<td>nothing under 215</td>
+</tr>
+<tr>
+<td>beam, widths 64-16,384</td>
+<td>new</td>
+<td>trip 1</td>
+<td>40 min</td>
+<td><strong>214</strong> at width 4,096, <strong>212</strong> at width 8,192 (after 1,031 s)</td>
+</tr>
+<tr>
+<td>beam from 212, widths 16,384-32,768</td>
+<td>new</td>
+<td>trip 1</td>
+<td>34 min</td>
+<td>nothing under 212; out of memory at 65,536</td>
+</tr>
+<tr>
+<td>beam from 212, width 8,192</td>
+<td>new</td>
+<td>none</td>
+<td>23 min</td>
+<td>nothing under 212</td>
+</tr>
+<tr>
+<td>large-neighbourhood search from 215</td>
+<td>new</td>
+<td>none</td>
+<td>22 min</td>
+<td>nothing under 215</td>
+</tr>
+</tbody>
+</table></div>
+<p>No run was complete, so <strong>nothing is proved</strong>: 212 is the best we have found, not a floor. The whole-game lower bound
+is still 167.</p>
+<p><strong>Why a beam found what depth-first could not.</strong> Depth-first goes nearest errand first and spends its time deep
+inside one ordering of the second trip. The beam keeps thousands of partial plans side by side, so a plan that looks
+worse early (the dragon detour, the eggs carried down for the oil) survives until its saving shows. That is our
+reading of the logs, not a proof.</p>
+<h2 id="4-the-clock-that-makes-it-legal">4. The clock that makes it legal</h2>
+<p>Every plan here lives or dies by the closing clock (<a href="route-design.html">chapter 10</a>): the total is the turns at the
+last drop, plus 54, minus the deep turns <em>D</em> after the last treasure is first seen, with <em>D</em> at most 29. A plan is
+short when its command count is small <strong>and</strong> exactly one treasure stays unseen until the last trip, with 28 or 29
+turns of real work after that sighting. Moving the rug into the second trip shortens the command count and still
+loses, for this reason.</p>
+<h2 id="5-the-method-and-its-limits">5. The method, and its limits</h2>
+<p>The ideas that moved this record are old. Held and Karp's framing is from 1962 and they credit Bellman with it in
+1958; subgoal infringement is from 1977; complete beam search from 1998. Only the configuration we built is recent.</p>
+<p>That is not luck. The people who did that work had small machines and no way to brute-force, so they had to name
+structures exactly, and the names still carry weight. A name comes with a literature to search, and with known failure modes.</p>
+<p>It works here for a specific reason, and that is the honest limit. Colossal Cave is a closed system with an exact
+verifier: the engine replays a plan and reports the score and the turn count, so whether a retrieved idea helps is
+settled in minutes by a run, not by argument. Do not expect the same loop to work where there is no verifier.</p>
+<p><strong>The process change.</strong> Before building another search, spend an hour asking whether the phenomenon already has a
+name. Here that hour would have been worth 11 turns and several months.</p>
+<p><strong>What we do not claim.</strong> The AI did not find the ideas, and reading old papers is not new. What we describe is a
+working loop: a person directing the reading, tools that can test a retrieved idea quickly, and a verifier that
+settles it (<a href="ai-under-direction.html">chapter 21</a>).</p>
+<h2 id="references">References</h2>
+<ul>
+<li>Chrpa, L., Vallati, M. and McCluskey, T. L., "MUM: A Technique for Maximising the Utility of Macro-Operators by
+  Constrained Generation and Use", ICAPS 2014, pages 65-73.</li>
+<li>Held, M. and Karp, R. M., "A Dynamic Programming Approach to Sequencing Problems", Proceedings of the ACM National
+  Meeting, 1961 (read in full; its footnote credits Bellman's April 1958 symposium paper with "a nearly identical
+  algorithm"). The thirteen-city and IBM 7090 figures belong to the 1962 SIAM version and are taken here from the
+  University of Waterloo TSP history bibliography, <a href="https://www.math.uwaterloo.ca/tsp/history/biblio/1960.html">https://www.math.uwaterloo.ca/tsp/history/biblio/1960.html</a>, which
+  also gives the ten-cities-by-hand remark (1963) and the 1968 advice.</li>
+<li>Botea, A., Müller, M. and Schaeffer, J., "Learning Partial-Order Macros from Solutions", ICAPS 2005, pages
+  231-240.</li>
+<li>Rieger, C. and London, P., "Subgoal Protection and Unravelling During Plan Synthesis", IJCAI 1977, pages 487-493.</li>
+<li>Zhang, W., "Complete Anytime Beam Search", AAAI 1998, pages 425-430.</li>
+<li>Kuroiwa, R. and Beck, J. C., "Solving Domain-Independent Dynamic Programming Problems with Anytime Heuristic
+  Search", ICAPS 2023, pages 245-253, <a href="https://ojs.aaai.org/index.php/ICAPS/article/view/27201">https://ojs.aaai.org/index.php/ICAPS/article/view/27201</a>; and "Domain-Independent
+  Dynamic Programming", arXiv 2401.13883.</li>
+</ul>
+<p>Project sources: <code>222_turn_research_plan.md</code> §2-§6; <code>reference/planning_reading/NOTES.md</code> §1-§4; search logs in
+<code>tools_live/theory/data/s222/</code>.</p>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>The fifty-year question</strong>: from a 1979 terminal room to what is proved and what is still open</td>
+<td>← <a href="exact-search.html">17. The exact search and the proof</a></td>
+<td><a href="open-problems.html">29. Open problems, and how to beat us</a> →</td>
+</tr>
+<tr>
+<td><strong>The cave as an optimisation problem</strong>: where classical theory fits, where it breaks, and what is proved</td>
+<td>← <a href="exact-search.html">17. The exact search and the proof</a></td>
+<td><a href="every-road.html">27. Every road we took</a> →</td>
+</tr>
+<tr>
+<td><strong>A person and an AI</strong>: who did what, how mistakes were caught, how play stayed hands-off</td>
+<td>← <a href="learning-from-runs.html">20. Learning from earlier runs</a></td>
+<td><a href="ai-under-direction.html">21. An AI research assistant under human direction</a> →</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="exact-search.html">17. The exact search and the proof</a></span><span><a href="restarts.html">19. Choosing routes, and when to restart</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
+<script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
+function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+function fit(){var W=innerWidth,H=innerHeight,w=im.naturalWidth||1,h=im.naturalHeight||1;s=Math.min((W-40)/w,(H-70)/h,1);x=(W-w*s)/2;y=(H-h*s)/2+20;ap()}
+function zoom(f,cx,cy){var n=Math.max(.1,Math.min(s*f,12));f=n/s;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s=n;ap()}
+function open(src,alt){im.onload=fit;im.src=src;im.alt=alt||'';op.href=src;v.classList.add('on');document.body.style.overflow='hidden';if(im.complete)fit()}
+function close(){v.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('main img').forEach(function(g){g.addEventListener('click',function(e){e.preventDefault();open(g.currentSrc||g.src,g.alt)})});
+v.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+v.addEventListener('dblclick',function(e){if(e.target===im)zoom(2,e.clientX,e.clientY)});
+v.addEventListener('pointerdown',function(e){if(e.target.closest('.zb'))return;pts[e.pointerId]=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId);im.classList.add('drag');last=[e.clientX,e.clientY,e.target===im]});
+v.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);if(k.length===2){var o=pts[k[0]],p=pts[k[1]],d0=Math.hypot(o[0]-p[0],o[1]-p[1]);pts[e.pointerId]=[e.clientX,e.clientY];o=pts[k[0]];p=pts[k[1]];var d1=Math.hypot(o[0]-p[0],o[1]-p[1]);if(d0)zoom(d1/d0,(o[0]+p[0])/2,(o[1]+p[1])/2);pd=1}else{x+=e.clientX-pts[e.pointerId][0];y+=e.clientY-pts[e.pointerId][1];pts[e.pointerId]=[e.clientX,e.clientY];ap()}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];im.classList.remove('drag');if(last&&!last[2]&&!pd&&Object.keys(pts).length===0&&Math.hypot(e.clientX-last[0],e.clientY-last[1])<5)close();if(!Object.keys(pts).length){pd=0;last=null}}
+v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.querySelector('.zb').addEventListener('click',function(e){var z=e.target.getAttribute('data-z');if(!z)return;var cx=innerWidth/2,cy=innerHeight/2;if(z==='in')zoom(1.4,cx,cy);else if(z==='out')zoom(1/1.4,cx,cy);else if(z==='fit')fit();else close()});
+addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')zoom(1.4,innerWidth/2,innerHeight/2);else if(e.key==='-')zoom(1/1.4,innerWidth/2,innerHeight/2);else if(e.key==='0')fit()});
+addEventListener('resize',function(){if(v.classList.contains('on'))fit()})})();</script></body></html>

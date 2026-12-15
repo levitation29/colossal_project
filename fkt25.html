@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>23. The current route, FKT25 · Colossal Cave in the fewest turns</title>
-<meta name="description" content="223 turns with no dwarf interference; best possible live finish 224; beats 226 (the record before run 81) in 309 of 2,400 simulated games; restart limits 1"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<title>25. The 225 route, FKT25 (history) · Colossal Cave in the fewest turns</title>
+<meta name="description" content="Status, 2026-12-15: history. FKT25 cannot beat 220, since its 223 dwarf-free turns already exceed it. The current routes, FKT29 (both later records) and FK"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/fkt25.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html" class=cur>23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html" class=cur>25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -88,12 +90,16 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
-<main><h1 id="23-the-current-route-fkt25">23. The current route, FKT25</h1>
+<main><h1 id="25-the-225-route-fkt25-history">25. The 225 route, FKT25 (history)</h1>
+<p><em>Status, 2026-12-15: history. FKT25 cannot beat 220, since its 223 dwarf-free turns already exceed it. The current
+routes, FKT29 (both later records) and FKT30 (the shortest plan), are in <a href="the-folded-bait.html">chapter 13</a>. This
+chapter is kept as it was written against 225 and 226.</em></p>
 <p><strong>223 turns with no dwarf interference; best possible live finish 224;
 beats 226 (the record before run 81) in 309 of 2,400 simulated games; restart limits
-1/1/2/3.</strong> It holds the record: <strong>225 turns in run 81 (2026-12-09)</strong>, played hands-off (<a href="runs.html">chapter 24</a>). The simulated
+1/1/2/3.</strong> It held the record at <strong>225 turns from run 81 (2026-12-09)</strong> until run 127's 222 on 2026-12-14,
+played hands-off (<a href="runs.html">chapter 26</a>). The simulated
 figures here were measured against 226, the record before run 81; against 225 it wins about 1 game in 51 (47 of 2,400,
-48 of 2,400 on fresh seeds; restart limits 0/0/1/2). Runs 84, 111 and 114 tied the record at 225 (<a href="runs.html">chapter 24</a>).</p>
+48 of 2,400 on fresh seeds; restart limits 0/0/1/2). Runs 84, 111 and 114 tied the record at 225 (<a href="runs.html">chapter 26</a>).</p>
 <p>On fresh seeds (2,400-4,799) it beats 226 in 245 games, not 309: it was chosen because it did best on the first
 seeds, so expect the lower figure live (<a href="simulator.html">chapter 9</a>). Of the first 2,400 games, 919 reach 350
 (finishing at a median of 226, quartiles 225 and 227) and 1,426 die. The other 55 survive without 350: in 31 the
@@ -145,7 +151,7 @@ games of this route. The whole route on one page: <a href="figs/fkt25_route_map.
 </ul>
 <h2 id="where-it-loses-turns-live">Where it loses turns live</h2>
 <p>The den exit after the robbery, the Soft Room exit, the troll-blocked crossing, the two waterings and the pacing for
-the pirate (chapters 11, 12). The distribution of finishes is in chapter 14.</p>
+the pirate (chapters 11, 12). The distribution of finishes is in chapter 15.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -158,22 +164,17 @@ the pirate (chapters 11, 12). The distribution of finishes is in chapter 14.</p>
 <tbody>
 <tr>
 <td><strong>Slack and the closing clock</strong>: why the shortest plan on paper is not the fastest in play</td>
-<td>← <a href="restarts.html">17. Choosing routes, and when to restart</a></td>
+<td>← <a href="restarts.html">19. Choosing routes, and when to restart</a></td>
 <td>(end)</td>
 </tr>
 <tr>
-<td><strong>The magic words</strong>: xyzzy, plugh and plover: culture, history and their worth in turns</td>
-<td>← <a href="route-design.html">10. Designing the route</a></td>
-<td>(end)</td>
-</tr>
-<tr>
-<td><strong>The record, game by game</strong>: from 336 turns to 225, and the target of 224</td>
-<td>← <a href="routes.html">22. Routes FKT01 to FKT25</a></td>
-<td>(end)</td>
+<td><strong>The record, game by game</strong>: from 336 turns to 220, and the target of 216</td>
+<td>← <a href="routes.html">24. Every route, FKT01 onwards</a></td>
+<td><a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a> →</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="routes.html">22. Routes FKT01 to FKT25</a></span><span><a href="runs.html">24. The record runs</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="routes.html">24. Every route, FKT01 onwards</a></span><span><a href="runs.html">26. The record runs</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

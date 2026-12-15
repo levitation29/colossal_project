@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -92,9 +94,13 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <h2 id="files-on-this-site">Files on this site</h2>
 <ul>
 <li><a href="files/colossal_fewest_turns.pdf">The paper (PDF)</a>: <em>Colossal Cave in the fewest turns</em>, by Kevin Normoyle and Trevor Deosaran, the newest version (its version and date are on the first page).</li>
-<li><a href="files/FKT25_replay.txt">Route FKT25, replay file</a>: the current route and the route of the 225-turn record, as the simulator plays it.</li>
+<li><a href="files/FKT29_replay.txt">Route FKT29, replay file</a>: the route of the 222 and 220 records, as the simulator plays it (215 turns with no dwarves).</li>
+<li><a href="files/FKT30_replay.txt">Route FKT30, replay file</a>: the shortest plan we have found (212 turns with no dwarves), the route played from now on.</li>
+<li><a href="files/run164_commands.txt">Run 164, the 220-turn record: every command</a>.</li>
+<li><a href="files/FKT25_replay.txt">Route FKT25, replay file</a>: the route of the 225-turn record, as the simulator plays it.</li>
 <li><a href="rule-card.html">Rule card</a>: how to play the FKT25 replay file by hand: its special lines, the closing waits, and the resend and restart rules.</li>
-<li><a href="files/errands.json">The 38 errands</a>: the planner's and exact search's building blocks for the current route (commands, location, prerequisites), as in the paper's appendix B.</li>
+<li><a href="files/errands.json">The 38 errands</a>: the planner's and exact search's building blocks for FKT25 (commands, location, prerequisites; the current routes drop the rod and the fixed tool drops), as in the paper's appendix B.</li>
+<li><a href="files/errands_v2.json">The 32 errands</a>: the set behind route FKT29 (the 222 and 220 records) and the 212-turn plan: the 38 without the rod's errands, the fixed tool drops and the fixed lamp lighting. The beam search that found 212 (<code>th_search2.py</code>) is in the repository's <code>code/</code> folder.</li>
 <li><a href="files/FKT18_replay.txt">Route FKT18, replay file</a>: the route of the 226-turn record (the previous one).</li>
 <li><a href="files/variance_FKT25.json">FKT25 variance data</a>: per-leg spread and finishing distribution over 2,400 games.</li>
 <li><a href="files/fkt_225_run81_how_its_done.pdf">Run 81 write-up (PDF)</a> · <a href="files/fkt_226_run53_how_its_done.pdf">Run 53 write-up (PDF)</a> · <a href="files/fkt_227_run48_how_its_done.pdf">Run 48 write-up (PDF)</a></li>
@@ -116,11 +122,11 @@ commit 12f7ce9.</p>
 <li><a href="https://github.com/levitation29/colossal_project/tree/main/code">The tools</a>: the simulator, the restart and calibration tools and the exact search, with
   their data and the copy of python-adventure we used (MIT; python-adventure Apache 2.0). Its README gives the
   commands that reproduce the papers' main numbers.</li>
-<li><a href="https://github.com/levitation29/colossal_project/tree/main/transcripts">The game transcripts</a>: the 40 live games we kept in full (runs 27, 45, 49-69 and 71-87; how every later game ended is listed in the full paper's appendix C), commands and the game's replies only
+<li><a href="https://github.com/levitation29/colossal_project/tree/main/transcripts">The game transcripts</a>: the 76 live games we kept in full (runs 27, 45, 49-69, 71-87, 127, 129-137 and 139-164, including the record games 81, 127 and 164; how every other game from run 71 on ended is listed in the full paper's appendix C), commands and the game's replies only
   (CC BY 4.0 for our part).</li>
 </ul>
 <p>Not published: the scripts that play live on the chat bot (see <a href="hands-off-play.html">Hands-off play</a>).</p><div class="pn"><span>← <a href="glossary.html">Glossary</a></span><span><a href="rule-card.html">Rule card: playing FKT25 by hand</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

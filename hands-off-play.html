@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>20. Playing hands-off through a browser · Colossal Cave in the fewest turns</title>
+<title>22. Playing hands-off through a browser · Colossal Cave in the fewest turns</title>
 <meta name="description" content="The live games ran on the TnT Stories bot in Facebook Messenger. The AI played them through browser automation (Claude in Chrome): it typed each command in"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/hands-off-play.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html" class=cur>20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html" class=cur>22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -88,7 +90,7 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
-<main><h1 id="20-playing-hands-off-through-a-browser">20. Playing hands-off through a browser</h1>
+<main><h1 id="22-playing-hands-off-through-a-browser">22. Playing hands-off through a browser</h1>
 <h2 id="1-how-a-live-game-was-played">1. How a live game was played</h2>
 <p>The live games ran on the TnT Stories bot in Facebook Messenger. The AI played them through browser automation
 (Claude in Chrome): it typed each command into the conversation, exactly as a person would, waited for the bot's
@@ -135,12 +137,12 @@ be misused. Everything else about the method is described here and in the downlo
 <tbody>
 <tr>
 <td><strong>A person and an AI</strong>: who did what, how mistakes were caught, how play stayed hands-off</td>
-<td>← <a href="ai-under-direction.html">19. An AI research assistant under human direction</a></td>
-<td><a href="lessons.html">28. Lessons fifty years on</a> →</td>
+<td>← <a href="ai-under-direction.html">21. An AI research assistant under human direction</a></td>
+<td><a href="lessons.html">30. Lessons fifty years on</a> →</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="ai-under-direction.html">19. An AI research assistant under human direction</a></span><span><a href="leaderboard.html">21. Leaderboard and head-to-head</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="ai-under-direction.html">21. An AI research assistant under human direction</a></span><span><a href="leaderboard.html">23. Leaderboard and head-to-head</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

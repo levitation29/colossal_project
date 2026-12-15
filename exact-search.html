@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>16. The exact search and the proof · Colossal Cave in the fewest turns</title>
-<meta name="description" content="Is 223 the fewest turns possible with no dwarf interference? We built an exact search to answer that. It proves 223 optimal when the first two trips are fi"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<title>17. The exact search and the proof · Colossal Cave in the fewest turns</title>
+<meta name="description" content="Is 223 the fewest turns possible with no dwarf interference? We built an exact search to answer that, for route FKT25 and its list of 38 errands. It proves"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/exact-search.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html" class=cur>16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html" class=cur>17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -88,15 +90,22 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
-<main><h1 id="16-the-exact-search-and-the-proof">16. The exact search and the proof</h1>
+<main><h1 id="17-the-exact-search-and-the-proof">17. The exact search and the proof</h1>
 <h2 id="abstract">Abstract</h2>
-<p>Is 223 the fewest turns possible with no dwarf interference? We built an exact search to answer that. It proves 223
-optimal when the first two trips are fixed as in our route. With every trip free, it has found nothing shorter but
-cannot yet prove there is nothing; its lower bound is far too weak. This chapter explains the model, what is proved,
-the bugs we found in our own proof machinery, and where the bound work stands.</p>
+<p>Is 223 the fewest turns possible with no dwarf interference? We built an exact search to answer that, for route
+FKT25 and its list of 38 errands. It proves 223 optimal when the first two trips are fixed as in that route. With
+every trip free, it found nothing shorter but could not prove there is nothing; its lower bound is far too weak. This
+chapter explains the model, what is proved, the bugs we found in our own proof machinery, and where the bound work
+stands.</p>
+<p><strong>Status, 2026-12-15: the proof stands and its scope was the mistake.</strong> Plans of 215 and then
+212 turns exist outside the 38-errand list: they drop the rod, reach the diamonds on foot and
+let the pirate take four treasures at once (<a href="the-folded-bait.html">chapter 13</a>). The 223 certificate is still true
+for the list it was computed on, and section 6 below said exactly this could happen. The search that found 212 is a
+complete anytime beam search on a new model, and none of its runs was complete, so 212 is not proved optimal
+(<a href="how-we-found-212.html">chapter 18</a>).</p>
 <h2 id="1-the-model">1. The model</h2>
 <ul>
-<li><strong>Errands</strong> (38 for FKT25), each an engine-verified command list with its rooms and prerequisites.</li>
+<li><strong>Errands</strong> (38 for FKT25; the 2026-12-15 model removes the rod and the fixed tool drops), each an engine-verified command list with its rooms and prerequisites.</li>
 <li><strong>Walking</strong> between errands on the game's travel graph, computed by breadth-first search with the game's real
   conditions for the current state (what you carry, which doors are open).</li>
 <li><strong>The closing clock</strong>, exactly: total = turns to the last drop + 54 − <em>D</em>, <em>D</em> ≤ 29 (chapter 7).</li>
@@ -212,6 +221,10 @@ logged plan before it is trusted.</p>
 <p>It would prove that no plan expressible as an ordering of these errands beats 223. To claim the game itself is
 solved, we must also argue the errand set is complete: that every 350-point game can be written as such a plan. That
 argument, and an independent check of the search, are the remaining work behind the word "solved".</p>
+<p><strong>This is what happened.</strong> The errand set was not complete: three of its entries (the rod, the fixed tool drops and
+lighting the lamp at one room) were walkthrough habits rather than rules of the game, and removing them opened plans
+of 215 and 212. The same caution now applies to the new model: a complete run of the beam search would prove 212
+optimal only for the errands that model contains.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -225,16 +238,16 @@ argument, and an independent check of the search, are the remaining work behind 
 <tr>
 <td><strong>The fifty-year question</strong>: from a 1979 terminal room to what is proved and what is still open</td>
 <td>← <a href="the-problem.html">7. The problem stated</a></td>
-<td><a href="open-problems.html">27. Open problems, and how to beat us</a> →</td>
+<td><a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a> →</td>
 </tr>
 <tr>
 <td><strong>The cave as an optimisation problem</strong>: where classical theory fits, where it breaks, and what is proved</td>
-<td>← <a href="building-routes.html">15. Building routes</a></td>
-<td><a href="every-road.html">25. Every road we took</a> →</td>
+<td>← <a href="building-routes.html">16. Building routes</a></td>
+<td><a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a> →</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="building-routes.html">15. Building routes</a></span><span><a href="restarts.html">17. Choosing routes, and when to restart</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="building-routes.html">16. Building routes</a></span><span><a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

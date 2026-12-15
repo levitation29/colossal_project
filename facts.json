@@ -1,14 +1,14 @@
 {
  "record.turns": {
-  "value": 225,
+  "value": 220,
   "source": "fastest_run_results.md, Current record"
  },
  "record.run": {
-  "value": 81,
+  "value": 164,
   "source": "fastest_run_results.md, Current record"
  },
  "record.date": {
-  "value": "2026-12-09",
+  "value": "2026-12-14",
   "source": "fastest_run_results.md, record detail"
  },
  "fkt25.dwarf_free": {
@@ -87,12 +87,108 @@
   "value": 889,
   "source": "early_restart_..._lim0023_heldout4800.json, seeds 4,800-7,199"
  },
+ "fkt29.dwarf_free": {
+  "value": 215,
+  "source": "FKT29noRodDenTrip1_chain.md, Projected total"
+ },
+ "fkt29.waits": {
+  "value": 1,
+  "source": "FKT29noRodDenTrip1_chain.md, Projected total"
+ },
+ "fkt29.bait": {
+  "value": 4,
+  "source": "tools_live/install_FKT29noRodDenTrip1.js: treasures carried into the bait (fkt_facts.robbery_k)"
+ },
+ "fkt29.live_floor": {
+  "value": 219,
+  "source": "dwarf-free + one re-pickup per treasure carried into the bait"
+ },
+ "fkt29.beat220": {
+  "value": 21,
+  "source": "tools_live/fkt/FKT29noRodDenTrip1_budget_220.json, beat"
+ },
+ "fkt29.seeds220": {
+  "value": 2400,
+  "source": "tools_live/fkt/FKT29noRodDenTrip1_budget_220.json, seeds"
+ },
+ "fkt29.limits220": {
+  "value": "4/4/5",
+  "source": "tools_live/fkt/FKT29noRodDenTrip1_budget_220.json, legs"
+ },
+ "fkt29.legs": {
+  "value": 3,
+  "source": "tools_live/fkt/FKT29noRodDenTrip1_budget_220.json, legs"
+ },
+ "fkt30.dwarf_free": {
+  "value": 212,
+  "source": "FKT30noRodDoorOnEggsReturn_chain.md, Projected total"
+ },
+ "fkt30.waits": {
+  "value": 1,
+  "source": "FKT30noRodDoorOnEggsReturn_chain.md, Projected total"
+ },
+ "fkt30.bait": {
+  "value": 4,
+  "source": "tools_live/install_FKT30noRodDoorOnEggsReturn.js: treasures carried into the bait (fkt_facts.robbery_k)"
+ },
+ "fkt30.live_floor": {
+  "value": 216,
+  "source": "dwarf-free + one re-pickup per treasure carried into the bait"
+ },
+ "fkt30.beat220": {
+  "value": 259,
+  "source": "tools_live/fkt/FKT30noRodDoorOnEggsReturn_budget_220.json, beat"
+ },
+ "fkt30.seeds220": {
+  "value": 2400,
+  "source": "tools_live/fkt/FKT30noRodDoorOnEggsReturn_budget_220.json, seeds"
+ },
+ "fkt30.limits220": {
+  "value": "7/7/8/8",
+  "source": "tools_live/fkt/FKT30noRodDoorOnEggsReturn_budget_220.json, legs"
+ },
+ "fkt30.legs": {
+  "value": 4,
+  "source": "tools_live/fkt/FKT30noRodDoorOnEggsReturn_budget_220.json, legs"
+ },
+ "fkt31.dwarf_free": {
+  "value": 214,
+  "source": "FKT31dragonAfterCross_chain.md, Projected total"
+ },
+ "fkt31.waits": {
+  "value": 1,
+  "source": "FKT31dragonAfterCross_chain.md, Projected total"
+ },
+ "fkt31.bait": {
+  "value": 4,
+  "source": "tools_live/install_FKT31dragonAfterCross.js: treasures carried into the bait (fkt_facts.robbery_k)"
+ },
+ "fkt31.live_floor": {
+  "value": 218,
+  "source": "dwarf-free + one re-pickup per treasure carried into the bait"
+ },
+ "fkt31.beat220": {
+  "value": 117,
+  "source": "tools_live/fkt/FKT31dragonAfterCross_budget_220.json, beat"
+ },
+ "fkt31.seeds220": {
+  "value": 2400,
+  "source": "tools_live/fkt/FKT31dragonAfterCross_budget_220.json, seeds"
+ },
+ "fkt31.limits220": {
+  "value": "5/5/6/6",
+  "source": "tools_live/fkt/FKT31dragonAfterCross_budget_220.json, legs"
+ },
+ "fkt31.legs": {
+  "value": 4,
+  "source": "tools_live/fkt/FKT31dragonAfterCross_budget_220.json, legs"
+ },
  "chains.count": {
-  "value": 28,
+  "value": 31,
   "source": "FKT*_chain.md files"
  },
  "tools.python": {
-  "value": 148,
+  "value": 160,
   "source": "count of project .py files (excluding the vendored port)"
  }
 }

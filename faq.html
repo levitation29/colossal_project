@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html" class=cur>FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -96,11 +98,12 @@ Crowther made it up; his sister remembered it as a family word. <a href="magic-w
 <p><strong>Why 350 points?</strong> Woods's scoring: points for finding and banking fifteen treasures, for getting deep into the
 cave, for surviving the closing, and for the endgame.</p>
 <p><strong>What counts as a turn?</strong> Every command the game parses, as its final message counts them. <a href="how-we-count.html">How we count</a></p>
-<p><strong>Is 225 really the fewest?</strong> It is the fewest we know of for the full game. The best published full games we found
+<p><strong>Is 220 really the fewest?</strong> It is the fewest we know of for the full game. The best published full games we found
 are 266 (python-adventure's test walkthrough) and 342 (an annotated game on a Harvard page); replayed in our engine,
 published walkthrough routes need about 280 turns even with no dwarves. <a href="leaderboard.html">Leaderboard</a></p>
-<p><strong>What is the fewest possible?</strong> Our best route needs 223 with no dwarf interference and 224 live. 223 is proved
-optimal with its first two trips fixed; the full proof is open. <a href="exact-search.html">Exact search</a></p>
+<p><strong>What is the fewest possible?</strong> Our shortest plan, FKT30, needs 212 with no dwarf interference and
+216 live. It was found by a beam search and is not proved optimal; an older proof that 223 was optimal
+held only for an incomplete list of errands. <a href="how-we-found-212.html">How we found 212</a>, <a href="exact-search.html">Exact search</a></p>
 <p><strong>Why can't you just replay a lucky game?</strong> The live game's random seed is hidden and not predictable.
 <a href="rng.html">RNG</a></p>
 <p><strong>Why not kill the dwarves?</strong> Throwing the axe is a turn in place that lets every other dwarf throw a knife, and it
@@ -116,15 +119,15 @@ see; the waits are slack that absorbs delays. <a href="route-design.html">Route 
 person; it had no access to the game's server or seed. <a href="hands-off-play.html">Hands-off play</a></p>
 <p><strong>Which version was played?</strong> The TnT Stories bot, which we take to be python-adventure v1.7.
 <a href="the-game-we-play.html">The game we play</a></p>
-<p><strong>How much did luck decide?</strong> A lot within a game: only about one simulated game in eight beats the record on the
-current route. <a href="variance.html">Variance</a></p>
+<p><strong>How much did luck decide?</strong> A lot within a game: only about one simulated game in nine beats 220 on FKT30,
+the shortest plan, and about one in 114 on FKT29, the record route. <a href="variance.html">Variance</a></p>
 <p><strong>How many games did it take?</strong> More than a hundred live games (runs 1 to 114), most restarted early on purpose. <a href="runs.html">Runs</a></p>
 <p><strong>What did the human do and what did the AI do?</strong> <a href="ai-under-direction.html">AI under direction</a></p>
 <p><strong>Can I reproduce your numbers?</strong> <a href="downloads.html">Downloads</a></p>
 <p><strong>How do I submit a better result?</strong> <a href="how-we-count.html">How we count</a></p>
 <p><strong>What did not work?</strong> <a href="every-road.html">Every road we took</a></p>
-<p><strong>Why should anyone care about a 1977 game?</strong> <a href="lessons.html">Lessons fifty years on</a></p><div class="pn"><span>← <a href="lessons.html">28. Lessons fifty years on</a></span><span><a href="glossary.html">Glossary</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<p><strong>Why should anyone care about a 1977 game?</strong> <a href="lessons.html">Lessons fifty years on</a></p><div class="pn"><span>← <a href="lessons.html">30. Lessons fifty years on</a></span><span><a href="glossary.html">Glossary</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

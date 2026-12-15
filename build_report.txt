@@ -1,6 +1,7 @@
 fig dwarf_engagement_model.png: 532 KB
 fig pirate_interaction_model.png: 355 KB
 fig fkt25_route_map.png: 224 KB
+fig fkt29_run164_route_map.png: 514 KB
 fig route_trips13.png: 571 KB
 fig route_trip2.png: 503 KB
 fig route_trip4end.png: 517 KB
@@ -10,9 +11,10 @@ fig history_timeline.png: 216 KB
 fig proof_gap.png: 153 KB
 fig restart_limits.png: 145 KB
 fig ai_loop.png: 100 KB
-fig records_over_runs_225.png: 74 KB
-fig home_terminal_1977_screen_225.png: 212 KB
-fig record_game_ribbon_225_v2.png: 309 KB
+fig records_over_runs_220.png: 84 KB
+fig home_terminal_1977_screen_220.png: 211 KB
+fig record_game_ribbon_220.png: 295 KB
+fig run164_220.png: 514 KB
 fig run81_225.png: 239 KB
 fig run84_225.png: 258 KB
 fig run53_226.png: 226 KB
@@ -24,5 +26,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 39, facts 24, total 18.3 MB, base https://levitation29.github.io/colossal_project/
+pages 41, facts 48, total 19.4 MB, base https://levitation29.github.io/colossal_project/
 ERRORS:

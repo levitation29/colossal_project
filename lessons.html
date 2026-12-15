@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>28. Lessons fifty years on · Colossal Cave in the fewest turns</title>
+<title>30. Lessons fifty years on · Colossal Cave in the fewest turns</title>
 <meta name="description" content="A game from 1977 turned out to hold lessons that are not about games. Each lesson below names the evidence for it."><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/lessons.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html" class=cur>28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html" class=cur>30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -88,12 +90,12 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
-<main><h1 id="28-lessons-fifty-years-on">28. Lessons fifty years on</h1>
+<main><h1 id="30-lessons-fifty-years-on">30. Lessons fifty years on</h1>
 <p>A game from 1977 turned out to hold lessons that are not about games. Each lesson below names the evidence for it.</p>
 <h2 id="1-the-objective-decides-the-policy">1. The objective decides the policy</h2>
 <p>Scored by "games that reach 350", fighting the dwarves won (101 of 200 against 63 for never throwing). Scored by
 "hours until a record", never throwing won by half (1.8 hours against 3.8). Same game, same code, opposite answers,
-because dying is cheap when you restart on purpose (<a href="dwarves.html">chapter 11</a>). On the current route the gap is
+because dying is cheap when you restart on purpose (<a href="dwarves.html">chapter 11</a>). On FKT25, the 225 route, the gap was
 wider: fighting beats 226 in 30 of 2,400 games against 309. Whenever an answer surprises you, first ask which
 question it answers: here the objective is turns played per record, and the policy follows from it.</p>
 <h2 id="2-slack-beats-nominal-length-under-uncertainty">2. Slack beats nominal length under uncertainty</h2>
@@ -103,7 +105,7 @@ two spare turns and the game still finished on time. Schedules with no slack whe
 however short they look.</p>
 <p>A route chosen on its own seeds flatters itself. FKT25 won the last-trip search with 309 records in 2,400 games; on
 2,400 fresh seeds it has 245, and the ratio to its parent fell from about six to about five. Every rate we quote for
-a chosen route is now also measured on seeds it was not chosen on (<a href="variance.html">chapter 14</a>).</p>
+a chosen route is now also measured on seeds it was not chosen on (<a href="variance.html">chapter 15</a>).</p>
 <h2 id="3-read-the-source-not-the-folklore">3. Read the source, not the folklore</h2>
 <p>"Kill the dwarves", "the cave closes when you have everything", "waiting is wasted": each was wrong or half wrong,
 and about a hundred lines of code settled all three (<a href="folklore-to-source.html">chapter 6</a>). Three deaths in a row
@@ -112,27 +114,34 @@ were the price of following folklore.</p>
 <p>The best routes contain decisions taken during play: resend a blocked move, pace for the pirate, say <code>foo</code> on time,
 choose a branch, restart at a leg end. Ranking plans by their length on paper missed this; ranking them by their
 chance of a record found FKT25, which beats the record about five times as often as its parent at one turn shorter,
-measured on fresh seeds (on the seeds it was picked on the ratio looked like six) (<a href="variance.html">chapter 14</a>).</p>
+measured on fresh seeds (on the seeds it was picked on the ratio looked like six) (<a href="variance.html">chapter 15</a>).</p>
 <h2 id="5-a-few-places-decide-most-outcomes">5. A few places decide most outcomes</h2>
 <p>Four commands out of 216 held half of all lost records, and ten held 87% (<a href="simulator.html">chapter 9</a>). Effort spent
 anywhere else was mostly wasted.</p>
 <h2 id="6-a-claim-needs-a-certificate">6. A claim needs a certificate</h2>
 <p>"Fewest known" is evidence; "solved" needs a proof others can check. Late in 2026 a claimed proof of the Riemann
 Hypothesis drew serious attention because it came with machine-checkable work. This site will say "solved" only
-when its proof can be re-run by anyone (<a href="exact-search.html">chapter 16</a>).</p>
+when its proof can be re-run by anyone (<a href="exact-search.html">chapter 17</a>).</p>
 <h2 id="7-our-own-tools-can-lie-to-us">7. Our own tools can lie to us</h2>
 <p>For a day, the exact search "proved" things because of four bugs, one of which made it prune real plans. The cure
 was cheap: a test that makes the search rediscover a known answer, and another that makes it find a known better one
-(<a href="exact-search.html">chapter 16</a>).</p>
+(<a href="exact-search.html">chapter 17</a>).</p>
 <h2 id="8-in-this-project-an-ai-did-most-of-the-work-under-direction">8. In this project an AI did most of the work, under direction</h2>
-<p>About 148 Python tools, 28 numbered routes and more than a hundred live games in about a week. The AI built
+<p>About 160 Python tools, 31 numbered routes and more than a hundred live games in about a week. The AI built
 and checked; the person chose questions, refused weak evidence and stopped dead ends. Several of the AI's mistakes
-were caught only because the person asked a plain question (<a href="ai-under-direction.html">chapter 19</a>). We did not
+were caught only because the person asked a plain question (<a href="ai-under-direction.html">chapter 21</a>). We did not
 measure the division of labour, so this is our account of one project, not a finding about AI in general.</p>
 <h2 id="9-old-problems-wait-for-new-tools">9. Old problems wait for new tools</h2>
 <p>In 1979 the question could not be answered: the source was rare, every experiment cost a night at a terminal, and
 luck could not be told from skill. An open port, cheap simulation and an AI changed all three
 (<a href="prologue.html">Prologue</a>).</p>
+<h2 id="10-ask-whether-the-failure-already-has-a-name">10. Ask whether the failure already has a name</h2>
+<p>The pirate's cheap robbery hid an expensive trip for months. Rieger and London described that failure in 1977, as
+subgoal infringement; the hazard of searching over learned macros instead of the original moves was named by the
+planning literature too (Botea et al. 2005; Chrpa et al. 2014); and the search that found 212 was published in 1998.
+Before building another search, spend an hour asking whether the phenomenon already has a name. Here that hour would
+have been worth 11 turns (<a href="how-we-found-212.html">chapter 18</a>). It worked because the cave has an exact verifier: a
+retrieved idea is tested by a replay in minutes, not argued about. Where there is no verifier, do not expect the same.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
 <thead>
@@ -145,22 +154,22 @@ luck could not be told from skill. An open port, cheap simulation and an AI chan
 <tbody>
 <tr>
 <td><strong>The fifty-year question</strong>: from a 1979 terminal room to what is proved and what is still open</td>
-<td>← <a href="open-problems.html">27. Open problems, and how to beat us</a></td>
+<td>← <a href="open-problems.html">29. Open problems, and how to beat us</a></td>
 <td>(end)</td>
 </tr>
 <tr>
 <td><strong>The objective decides the policy</strong>: the same data answer different questions differently</td>
-<td>← <a href="every-road.html">25. Every road we took</a></td>
+<td>← <a href="every-road.html">27. Every road we took</a></td>
 <td>(end)</td>
 </tr>
 <tr>
 <td><strong>A person and an AI</strong>: who did what, how mistakes were caught, how play stayed hands-off</td>
-<td>← <a href="hands-off-play.html">20. Playing hands-off through a browser</a></td>
+<td>← <a href="hands-off-play.html">22. Playing hands-off through a browser</a></td>
 <td>(end)</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="open-problems.html">27. Open problems, and how to beat us</a></span><span><a href="faq.html">FAQ</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="open-problems.html">29. Open problems, and how to beat us</a></span><span><a href="faq.html">FAQ</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

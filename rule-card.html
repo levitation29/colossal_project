@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Rule card: playing FKT25 by hand · Colossal Cave in the fewest turns</title>
-<meta name="description" content="The replay file is the command list. Most lines are one command, typed as written. This card gives everything else: the five lines that are not single comm"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<meta name="description" content="Status, 2026-12-15: written for FKT25, the 225 route. The current routes, FKT29 and FKT30, follow the same kinds of rules with their own restart limits (FK"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/rule-card.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html">27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -89,6 +91,9 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
 <main><h1 id="rule-card-playing-route-fkt25-by-hand">Rule card: playing route FKT25 by hand</h1>
+<p><em>Status, 2026-12-15: written for FKT25, the 225 route. The current routes, FKT29 and FKT30, follow the same kinds of
+rules with their own restart limits (FKT29 4/4/5, FKT30 7/7/8/8 against 220) and a
+four-treasure bait in the first trip (<a href="the-folded-bait.html">chapter 13</a>).</em></p>
 <p>The <a href="files/FKT25_replay.txt">replay file</a> is the command list. Most lines are one command, typed as written. This card
 gives everything else: the five lines that are not single commands, and the rules for resending and restarting. With
 the replay file and this card, a person can play the route the way our autoplayer and simulator do. The game is
@@ -163,12 +168,12 @@ nor any of the 48 in 2,400 fresh games (seeds 2,400-4,799); a record then takes 
 50 attempts. Against 226, the 1/1/2/3 limits and rule 3 threw away no record on either set of seeds, and a record
 takes about 1,100 turns of play; the 0/0/2/3 limits give up 19 of 309 records (25 of 245 on the fresh seeds) but,
 played with rule 3 as here, need about 9% fewer turns per record on fresh seeds (1,027 against
-1,124; <a href="restarts.html">chapter 17</a>).</p>
+1,124; <a href="restarts.html">chapter 19</a>).</p>
 <h2 id="what-the-card-does-not-give-you">What the card does not give you</h2>
 <p>It does not give the tables' numbers without the simulator: to reproduce those you would replay the file with these
 rules over seeds 0-2,399 (see <a href="downloads.html">Downloads</a>, "Reproducing a number"). The simulator that does
 this is in the repository's <code>code/</code> folder.</p><div class="pn"><span>← <a href="downloads.html">Downloads and reproducing our numbers</a></span><span><a href="references.html">References</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

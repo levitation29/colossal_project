@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>27. Open problems, and how to beat us · Colossal Cave in the fewest turns</title>
+<title>29. Open problems, and how to beat us · Colossal Cave in the fewest turns</title>
 <meta name="description" content="Each problem says what is known, why it is hard, and what a solution would be worth in turns."><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/open-problems.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
@@ -63,24 +63,26 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="route-design.html">10. Designing the route</a>
 <a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
 <a href="pirate.html">12. The pirate: from thief to tool</a>
-<a href="rng.html">13. Can the dice be predicted?</a>
-<a href="variance.html">14. Variance: a plan is a distribution</a>
-<a href="building-routes.html">15. Building routes</a>
-<a href="exact-search.html">16. The exact search and the proof</a>
-<a href="restarts.html">17. Choosing routes, and when to restart</a>
-<a href="learning-from-runs.html">18. Learning from earlier runs</a>
-<a href="ai-under-direction.html">19. An AI research assistant under human direction</a>
-<a href="hands-off-play.html">20. Playing hands-off through a browser</a>
+<a href="the-folded-bait.html">13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
 <h4>V. Results</h4>
-<a href="leaderboard.html">21. Leaderboard and head-to-head</a>
-<a href="routes.html">22. Routes FKT01 to FKT25</a>
-<a href="fkt25.html">23. The current route, FKT25</a>
-<a href="runs.html">24. The record runs</a>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
 <h4>VI. Context and legacy</h4>
-<a href="every-road.html">25. Every road we took</a>
-<a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a>
-<a href="open-problems.html" class=cur>27. Open problems, and how to beat us</a>
-<a href="lessons.html">28. Lessons fifty years on</a>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html" class=cur>29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
 <h4>Back matter</h4>
 <a href="faq.html">FAQ</a>
 <a href="glossary.html">Glossary</a>
@@ -88,32 +90,41 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="rule-card.html">Rule card: playing FKT25 by hand</a>
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
-<main><h1 id="27-open-problems-and-how-to-beat-us">27. Open problems, and how to beat us</h1>
+<main><h1 id="29-open-problems-and-how-to-beat-us">29. Open problems, and how to beat us</h1>
 <p><em>Each problem says what is known, why it is hard, and what a solution would be worth in turns.</em></p>
-<h2 id="1-is-223-the-dwarf-free-optimum-with-every-trip-free">1. Is 223 the dwarf-free optimum with every trip free?</h2>
-<p><strong>Known.</strong> With the first two trips fixed, the exact search is complete: 223 is optimal. With only the first trip
-fixed, or none, 30-minute searches found nothing below 223, but their lower bounds stopped at 149 and 135
-(chapter 16).</p>
-<p><strong>Why it is hard.</strong> The bound is weak in the walking: FKT25 walks 122 turns between errands, and the best bound
-computed so far (an exact path through every errand on a relaxed map) proves only 74. The missing turns come from the
-carry limit (forcing trips home), precedence (tools before treasures) and doors that open only after an action; we
-have no valid bound yet that says how they divide (an earlier trip model was withdrawn on 12 December).</p>
-<p><strong>Worth.</strong> Zero turns if 223 is optimal, but it is the difference between "fewest known" and "solved". If a 222
-exists, one turn and the headline.</p>
-<p><strong>Approaches.</strong> A capacitated multi-trip routing model with precedence (CP-SAT or an integer program) as a root
-bound; then state-aware distances; then the bound inside the search.</p>
+<h2 id="1-is-212-the-dwarf-free-optimum">1. Is 212 the dwarf-free optimum?</h2>
+<p><strong>Known.</strong> A complete anytime beam search found 212 (route FKT30); none of its runs was
+complete, and runs seeded from 212, with and without the first trip fixed, found nothing shorter
+(<a href="how-we-found-212.html">chapter 18</a>). The older exact search proved 223 optimal with two trips fixed, but only for
+an errand list that turned out to be incomplete (<a href="exact-search.html">chapter 17</a>). The best whole-game lower bound,
+167, was computed for that old list.</p>
+<p><strong>Why it is hard.</strong> The bound is weak in the walking: the best bound computed so far (an exact path through every
+errand on a relaxed map) proves only 74 turns of walking against well over a hundred in real plans. The missing turns
+come from the carry limit, precedence and doors that open only after an action, and we have no valid bound yet that
+says how they divide.</p>
+<p><strong>Worth.</strong> One turn per turn found below 212, and the difference between "fewest known" and "solved".</p>
+<p><strong>Approaches.</strong> A complete run of the beam search (memory ran out at width 65,536); a capacitated multi-trip routing
+model with precedence as a root bound; decision-diagram bounds.</p>
 <h2 id="2-is-the-errand-model-complete">2. Is the errand model complete?</h2>
-<p>A proof over errand orders covers only plans that can be written as errand orders. An independent search over raw
-game states, such as Go-Explore with the engine as the environment, could look for a shorter game the errand model
-cannot express. Worth: confidence in the proof, possibly turns.</p>
-<h2 id="3-can-the-robberys-extra-turn-be-avoided">3. Can the robbery's extra turn be avoided?</h2>
-<p>The chest appears only after a robbery (which costs a second pickup of the bait) or by "shiver me timbers" (the
-pirate places it without theft when the chest is the last unseen treasure, you carry none and your lamp is lit).
-A route built around the second would make the live floor equal to the dwarf-free length. <strong>Worth: 1 turn
-(224 → 223 live).</strong> The difficulty: the den visit would have to be the last new sighting, which reorders the whole
-closing window.</p>
+<p><strong>Partly answered: the old one was not.</strong> Dropping the rod and the fixed tool drops opened plans of 215 and 212 that
+the 38-errand list could not express (<a href="how-we-found-212.html">chapter 18</a>). The same question now applies to the new
+model. An independent search over raw game states, such as Go-Explore with the engine as the environment, could look
+for a shorter game no errand model expresses.</p>
+<h2 id="3-can-the-robberys-re-pickups-be-avoided">3. Can the robbery's re-pickups be avoided?</h2>
+<p>The chest appears only after a robbery (which costs a second pickup of every treasure carried) or by "shiver me
+timbers" (the pirate places it without theft when the chest is the last unseen treasure, you carry none and your lamp
+is lit). With the current routes a robbery costs four turns, so a route built around the second would make the live
+floor equal to the dwarf-free length: <strong>worth up to 4 turns</strong> (216 → 212 for FKT30). The difficulty: the den visit
+would have to be the last new sighting, which undoes the folded bait of <a href="the-folded-bait.html">chapter 13</a> and
+reorders the whole closing window. No plan that gains from it has been found.</p>
+<h2 id="3a-are-the-live-bots-dwarves-livelier-than-the-engines">3a. Are the live bot's dwarves livelier than the engine's?</h2>
+<p>After the restart-rule fix, only 3 of 23 live games finished the first trip, against 38% in our page test on the
+real engine; 3 or fewer would happen about 1% of the time by chance. Its two visible causes, more unrobbed games at
+the den and more dwarf trouble before it, are each within luck on their own. The published transcripts of runs 129-164 can
+settle whether the live dwarves appear earlier than python-adventure's do (<a href="the-folded-bait.html">chapter 13</a> §6).</p>
 <h2 id="4-fewer-hours-per-record">4. Fewer hours per record</h2>
-<p>Today a record on FKT25 takes about 7.8 attempts and 2.1 hours (chapter 17). Possible gains, none changing a turn
+<p>Against 220, a record on FKT30 takes about 9.3 attempts and 2.1 hours at the cost model's pace (chapter 19); the live
+bot runs at about half that pace, so about four real hours. Possible gains, none changing a turn
 count: a value-based restart rule (continue only while the expected value of the game exceeds a fresh start),
 racing among equal routes, and live use of where the dwarves probably are (the Canadian-traveller view of blocks).</p>
 <h2 id="5-exact-odds">5. Exact odds</h2>
@@ -129,7 +140,7 @@ it, another when you pick it up; see Zarf's comparison). Each has its own fewest
 <h2 id="how-to-beat-us">How to beat us</h2>
 <ol>
 <li>Play the 350-point game (python-adventure, or a port with the same rules) and keep the full transcript.</li>
-<li>Start from <a href="fkt25.html">FKT25</a>: 223 turns with no interference, 224 is its best live finish, 225 is the record (run 81).</li>
+<li>Start from <a href="the-folded-bait.html">FKT30</a>: 212 turns with no interference, 216 is its best live finish, 220 is the record (run 164, on FKT29).</li>
 <li>Read the <a href="dwarves.html">dwarf</a> and <a href="pirate.html">pirate</a> chapters for where turns are lost; restart early.</li>
 <li>Send the transcript (<a href="how-we-count.html">How we count</a>).</li>
 </ol>
@@ -145,17 +156,17 @@ it, another when you pick it up; see Zarf's comparison). Each has its own fewest
 <tbody>
 <tr>
 <td><strong>The fifty-year question</strong>: from a 1979 terminal room to what is proved and what is still open</td>
-<td>← <a href="exact-search.html">16. The exact search and the proof</a></td>
-<td><a href="lessons.html">28. Lessons fifty years on</a> →</td>
+<td>← <a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a></td>
+<td><a href="lessons.html">30. Lessons fifty years on</a> →</td>
 </tr>
 <tr>
 <td><strong>The cave as an optimisation problem</strong>: where classical theory fits, where it breaks, and what is proved</td>
-<td>← <a href="every-road.html">25. Every road we took</a></td>
+<td>← <a href="every-road.html">27. Every road we took</a></td>
 <td>(end)</td>
 </tr>
 </tbody>
-</table></div><div class="pn"><span>← <a href="other-walkthroughs.html">26. Other walkthroughs and how they compare</a></span><span><a href="lessons.html">28. Lessons fifty years on</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-13 19:02 · text and data CC BY 4.0, code MIT ·
+</table></div><div class="pn"><span>← <a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a></span><span><a href="lessons.html">30. Lessons fifty years on</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

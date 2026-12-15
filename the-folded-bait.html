@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>13. The robbery you want: folding the bait into the plan · Colossal Cave in the fewest turns</title>
+<meta name="description" content="New chapter, 2026-12-15. This is the current-route chapter: routes FKT29 (both records) and FKT30 (the shortest plan, played by default from now on). The r"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<link rel="canonical" href="https://levitation29.github.io/colossal_project/the-folded-bait.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
+/* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
+   terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
+:root{color-scheme:light dark;--ink:light-dark(#151a16,#b9f5c8);--muted:light-dark(#4f5a52,#7fbf8f);--paper:light-dark(#ffffff,#07110a);
+--bar:light-dark(#e6f2e7,#0d2214);--rule:light-dark(#c9d9cb,#1f4a2c);--accent:light-dark(#1d5c36,#6ef29a);--link:light-dark(#1d5c36,#8ff7b0);--code:light-dark(#eef4ef,#10261a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;min-width:0}body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.62 "IBM Plex Serif",Georgia,serif;overflow-x:clip}
+.wrap{display:flex;max-width:1240px;margin:0 auto}
+nav{width:300px;flex:none;padding:26px 18px;border-right:1px solid var(--rule);font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;position:sticky;top:0;align-self:flex-start;max-height:100vh;overflow:auto}
+nav .site{font:600 16px "IBM Plex Mono",ui-monospace,monospace;color:var(--accent);text-decoration:none;display:block;margin-bottom:14px}
+nav h4{margin:16px 0 4px;font-size:13px;font-weight:600;color:var(--muted)}
+nav a{color:var(--ink);text-decoration:none;display:block;padding:3px 0}nav a:hover{color:var(--accent)}nav a.cur{font-weight:600;color:var(--accent)}
+main{flex:1;padding:36px 48px 64px;max-width:880px}
+h1{font:600 clamp(28px,3.4vw,40px)/1.12 "IBM Plex Mono",ui-monospace,monospace;margin:0 0 14px;text-wrap:balance;color:var(--accent)}
+h2{font:600 22px/1.3 "IBM Plex Sans",system-ui,sans-serif;margin-top:36px;padding-bottom:4px;border-bottom:1px solid var(--rule)}
+h3{font:600 18px "IBM Plex Sans",system-ui,sans-serif}a{color:var(--link)}
+code{font:14px "IBM Plex Mono",ui-monospace,monospace;background:var(--code);padding:1px 4px;border-radius:3px;overflow-wrap:anywhere}
+pre{background:var(--code);padding:12px;overflow:auto}.tw{overflow-x:auto;margin:16px 0}
+table{border-collapse:collapse;font:14px/1.45 "IBM Plex Sans",system-ui,sans-serif;width:100%}
+th,td{border-bottom:1px solid var(--rule);padding:6px 9px;vertical-align:top;text-align:left}td{overflow-wrap:break-word}
+th{font-weight:600;border-bottom:2px solid var(--accent)}tbody tr:nth-child(4n+1),tbody tr:nth-child(4n+2){background:var(--bar)}
+img{max-width:100%;height:auto;border:1px solid var(--rule);background:#fff;display:block;margin:14px 0}
+img.hero{border:0;background:none;max-width:100%;border-radius:10px;margin:18px auto 8px}
+main img{cursor:zoom-in}
+#zv{position:fixed;inset:0;z-index:1000;background:rgba(20,24,22,.94);display:none;overflow:hidden;touch-action:none}
+#zv.on{display:block}
+#zv img{position:absolute;left:0;top:0;max-width:none;margin:0;border:0;transform-origin:0 0;cursor:grab;user-select:none;-webkit-user-drag:none}
+#zv img.drag{cursor:grabbing}
+#zv .zb{position:fixed;top:10px;right:10px;display:flex;gap:6px;z-index:1001}
+#zv .zb button,#zv .zb a{font:600 15px 'IBM Plex Mono',monospace;background:#f4f7f2;color:#1d2b22;border:0;border-radius:6px;padding:8px 12px;cursor:pointer;text-decoration:none}
+#zv .zh{position:fixed;left:12px;bottom:10px;color:#cfd6d1;font:13px 'IBM Plex Sans',sans-serif}
+blockquote{border-left:3px solid var(--accent);margin:14px 0;padding:2px 16px;color:var(--muted)}
+.pn{display:flex;justify-content:space-between;gap:16px;margin-top:44px;font:14px "IBM Plex Sans",system-ui,sans-serif;border-top:1px solid var(--rule);padding-top:12px}
+footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margin-top:32px}
+.mob{display:none}
+@media(max-width:860px){.wrap{display:block}nav{width:auto;position:static;max-height:none;border-right:0;border-bottom:1px solid var(--rule);padding:12px 18px}nav h4,nav a:not(.site):not(.mob){display:none}.mob{display:inline;font-size:14px}main{padding:22px 18px}}
+</style></head>
+<body><div class="wrap"><nav><a class="site" href="index.html">Colossal Cave in the fewest turns</a><a class="mob" href="index.html#contents">Contents</a>
+<h4>Front matter</h4>
+<a href="index.html">Home</a>
+<a href="prologue.html">Prologue: a fifty-year question</a>
+<a href="preface.html">Preface: who did what</a>
+<a href="how-to-read.html">How to read this site</a>
+<a href="how-we-count.html">How we count, and how to submit a result</a>
+<h4>I. The game</h4>
+<a href="history.html">1. A history of Colossal Cave Adventure</a>
+<a href="magic-words.html">2. XYZZY, PLUGH and PLOVER</a>
+<a href="the-game-we-play.html">3. The game we play: TnT Stories and our premise</a>
+<a href="mechanics.html">4. Game mechanics that matter</a>
+<h4>II. Discovery</h4>
+<a href="learning-by-play.html">5. Learning the cave by play</a>
+<a href="folklore-to-source.html">6. From folklore to source code</a>
+<h4>III. The problem</h4>
+<a href="the-problem.html">7. The problem stated</a>
+<a href="related-problems.html">8. Relation to other optimisation problems</a>
+<h4>IV. Methods</h4>
+<a href="simulator.html">9. The simulator and its calibration</a>
+<a href="route-design.html">10. Designing the route</a>
+<a href="dwarves.html">11. Dwarves, death risk, and the axe</a>
+<a href="pirate.html">12. The pirate: from thief to tool</a>
+<a href="the-folded-bait.html" class=cur>13. The robbery you want: folding the bait into the plan</a>
+<a href="rng.html">14. Can the dice be predicted?</a>
+<a href="variance.html">15. Variance: a plan is a distribution</a>
+<a href="building-routes.html">16. Building routes</a>
+<a href="exact-search.html">17. The exact search and the proof</a>
+<a href="how-we-found-212.html">18. How we found 212: catalogs, honest costs and anytime beam search</a>
+<a href="restarts.html">19. Choosing routes, and when to restart</a>
+<a href="learning-from-runs.html">20. Learning from earlier runs</a>
+<a href="ai-under-direction.html">21. An AI research assistant under human direction</a>
+<a href="hands-off-play.html">22. Playing hands-off through a browser</a>
+<h4>V. Results</h4>
+<a href="leaderboard.html">23. Leaderboard and head-to-head</a>
+<a href="routes.html">24. Every route, FKT01 onwards</a>
+<a href="fkt25.html">25. The 225 route, FKT25 (history)</a>
+<a href="runs.html">26. The record runs</a>
+<h4>VI. Context and legacy</h4>
+<a href="every-road.html">27. Every road we took</a>
+<a href="other-walkthroughs.html">28. Other walkthroughs and how they compare</a>
+<a href="open-problems.html">29. Open problems, and how to beat us</a>
+<a href="lessons.html">30. Lessons fifty years on</a>
+<h4>Back matter</h4>
+<a href="faq.html">FAQ</a>
+<a href="glossary.html">Glossary</a>
+<a href="downloads.html">Downloads and reproducing our numbers</a>
+<a href="rule-card.html">Rule card: playing FKT25 by hand</a>
+<a href="references.html">References</a>
+<a href="about.html">About, credits and licences</a></nav>
+<main><h1 id="13-the-robbery-you-want-folding-the-bait-into-the-plan">13. The robbery you want: folding the bait into the plan</h1>
+<p><em>New chapter, 2026-12-15. This is the current-route chapter: routes FKT29 (both records) and FKT30 (the shortest
+plan, played by default from now on). The route that held the 225 record is kept as history in
+<a href="fkt25.html">chapter 25</a>.</em></p>
+<h2 id="abstract">Abstract</h2>
+<p>The pirate's chest only appears after he has robbed you, so every 350-point game needs one robbery
+(<a href="pirate.html">chapter 12</a>). For months our routes paid for it the cheapest way: carry one treasure into his maze,
+lose it, pick it up again in his den, one extra turn. That is the cheapest robbery, and it was the wrong goal. Charged
+honestly, one pickup for every treasure carried, a robbery with <strong>four</strong> treasures in hand costs four turns and still
+wins, because the den visit stops being a trip of its own and folds into the first trip. The plan with no dwarf
+interference fell from 223 turns to 215 (route FKT29), and a beam search then found
+212 (route FKT30). FKT29 set the record twice on 14 December 2026: 222 turns in run 127 and
+<strong>220 turns in run 164</strong>.</p>
+<h2 id="1-the-strategy-in-one-paragraph">1. The strategy, in one paragraph</h2>
+<blockquote>
+<p>The pirate's robbery was treated for years as a cost to minimise: bait him with a single treasure so that
+recovering it costs one turn. That is the cheapest robbery and the wrong objective. Charging the robbery its honest
+price, one pickup per treasure carried, exposes the trip it was hiding: a one-treasure bait leaves the rest of the
+treasures to a dedicated den trip. Carrying four treasures into the bait costs four pickups and removes about
+twenty turns of walking, because the den visit folds into a trip already being made. The bait stops being a leg of
+its own and becomes an errand inside trip 1, which takes the route from four trips to three plus an endgame.</p>
+</blockquote>
+<h2 id="2-why-the-cheap-robbery-was-expensive">2. Why the cheap robbery was expensive</h2>
+<p>The old cost rule charged a robbery a flat one turn: bait with one treasure, pick that one up again in the den. Every
+search that counted turns therefore chose the one-treasure bait. What the rule never charged was the consequence. The
+gold, the jewelry, the coins and the chest all live in or near the pirate's corner of the cave, and a one-treasure
+bait leaves most of them for a separate trip to the den later. In FKT25, the 225 route, that den trip cost 27 turns
+and pushed the bait into the third trip.</p>
+<p>With the honest price on the books (the search option <code>--kcount</code>, idea I3 in the research plan), the search could
+finally compare two things it had never been allowed to compare: a cheap robbery plus an expensive trip, or an
+expensive robbery inside a trip you are making anyway. The second won. An exhaustive check of 250 first-trip orders
+found 215 + 4 the best sum, against 221 + 1 for a den visit carrying one treasure.</p>
+<p>The measurements had been pointing this way all along. <a href="pirate.html">Chapter 12</a> §4 shows the pirate finds you
+fastest and most surely when you bait early (robbed within 300 turns in every game with no roaming, against 69% after
+100 turns of roaming). The route still baited late, because the one-turn rule put the bait there. The data and the
+cost model disagreed, and the cost model won until we changed it.</p>
+<p>This failure has a name. Rieger and London (1977) called it <strong>subgoal infringement</strong>: solving one subgoal the easy
+way makes a later subgoal harder. Their own example is a midnight snack: wash your hands, then throw out the greasy
+cuttings, and you wash your hands twice. That is our pirate. <a href="how-we-found-212.html">Chapter 18</a> tells how we found
+their paper only after we had paid for the lesson.</p>
+<h2 id="3-the-rod-we-did-not-need">3. The rod we did not need</h2>
+<p>The second change was smaller and came first. Every route since the first walkthrough fetched the black rod and
+waved it to build the crystal bridge to the diamonds. The diamonds can also be reached on foot, four moves past the
+coins (<code>u</code>, <code>w</code>, <code>e</code>, <code>e</code>), next to the West End of the Hall of Mists, which is the door of the pirate's maze. With
+the rod gone, the first trip can take gold, jewelry, coins and diamonds, walk into the maze carrying all four, be
+robbed, loot the den, chest included, and leave by the brink of the pit.</p>
+<p>Nobody had questioned the rod because every published walkthrough uses it, and our searches reordered a list of
+errands taken from those walkthroughs. A search that reorders a list cannot find that the list itself is wrong.
+<a href="how-we-found-212.html">Chapter 18</a> is about that.</p>
+<h2 id="4-the-routes-it-produced">4. The routes it produced</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Route</th>
+<th>Trips</th>
+<th>Dwarf-free plan</th>
+<th>Best possible live finish</th>
+<th>Beats 220 in simulation</th>
+<th>Restart limits vs 220</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FKT25 (225 record, history)</td>
+<td>4 + endgame</td>
+<td>223</td>
+<td>224</td>
+<td>0</td>
+<td>none</td>
+</tr>
+<tr>
+<td><strong>FKT29</strong> (both records)</td>
+<td><strong>3 + endgame</strong></td>
+<td>215</td>
+<td>219</td>
+<td>21 of 2,400</td>
+<td>4/4/5</td>
+</tr>
+<tr>
+<td><strong>FKT30</strong> (shortest; played from now on)</td>
+<td>4 + endgame</td>
+<td><strong>212</strong></td>
+<td>216</td>
+<td><strong>259</strong> of 2,400</td>
+<td>7/7/8/8</td>
+</tr>
+<tr>
+<td>FKT31</td>
+<td>4 + endgame</td>
+<td>214</td>
+<td>218</td>
+<td>117 of 2,400</td>
+<td>5/5/6/6</td>
+</tr>
+</tbody>
+</table></div>
+<p>The best possible live finish is the dwarf-free plan plus one re-pickup per treasure the pirate takes: four for the
+new routes, one for FKT25. Simulations use seeds 0-2,399 and the restart limits that lose no record
+(<a href="restarts.html">chapter 19</a>).</p>
+<p>Be precise about which route got shorter in which way. The folded bait produced <strong>two different things</strong>: FKT29,
+which collapses a trip and runs three trips plus the endgame, and FKT30, which is three turns shorter on paper and
+still runs four. FKT29 holds the record. FKT30 beats 220 about twelve times as often in simulation, so it is the route
+we play from now on, but it has not yet finished a live game: its seven live attempts (runs 115-121) ended without a
+finish, one of them in its last trip when the cave began to close.</p>
+<h2 id="5-the-two-records">5. The two records</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Run</th>
+<th>Turns</th>
+<th>Breakdown</th>
+<th>Context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>164</strong></td>
+<td><strong>220</strong></td>
+<td>215 + 4 re-pickups + 1 dwarf block</td>
+<td>26th game of one hands-off session (about 4.5 hours)</td>
+</tr>
+<tr>
+<td>127</td>
+<td>222</td>
+<td>215 + 4 re-pickups + 3 dwarf blocks</td>
+<td>6th game on FKT29</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both finished within three turns of FKT29's floor of 219. Two finishes in 42 games on one plan
+is a small sample, and we say so: <a href="runs.html">chapter 26</a> has every game.</p>
+<p><img alt="Run 164's route through the cave" src="figs/fkt29_run164_route_map.png" /></p>
+<p><em>Run 164, 350/350 in 220 turns. Dashed lines are the route, one colour per trip. Red rooms are where something went
+wrong: the first dwarf at turn 32, the robbery at turn 35 (this one was wanted), and the only dwarf block at turn
+131. The den at the bottom shows all five treasures picked up at turns 38-42.</em></p>
+<h2 id="6-what-the-live-games-taught">6. What the live games taught</h2>
+<p><strong>About half the games end at the pirate's door, unrobbed.</strong> The pirate shares the dwarves' movement and stays
+asleep until the first dwarf has appeared (<a href="pirate.html">chapter 12</a> §1). Of the 17 games of runs 129-163 that
+reached the den's doorstep unrobbed, 15 had met no dwarf at all, one met its first dwarf on the very last move, and
+one met a dwarf at turn 24 and was still not robbed. All 12 robbed games met a dwarf first. A plan that baits early
+pays for it with games that end after about 36 turns. Those restarts are cheap, which is why the plan still wins.</p>
+<p><strong>Our own restart rule had a bug, and a loose limit hid it.</strong> The page counted the den's re-pickups twice during the
+loot. Against the 225 record the restart limits were loose enough to absorb it. Against 222 they were not, and every
+robbed game of runs 129-140 was thrown away. The fix took one line, and the record came 24 games later. The general
+lesson: <strong>a look-ahead restart rule has to be re-tested every time a new record tightens its limits.</strong></p>
+<p><strong>One open question.</strong> After the fix, only 3 of 23 live games finished the first trip, against 38% in our page test
+on the real engine (3 or fewer would happen about 1% of the time by chance). The two causes we can see, more
+unrobbed games and more dwarf trouble before the den, are each within luck on their own. Either it was luck, or the
+live bot's dwarves are livelier than the python-adventure engine's. The published transcripts can settle it, and until
+they do we report it as a question (<a href="open-problems.html">chapter 29</a>).</p>
+<h2 id="7-what-is-still-not-claimed">7. What is still not claimed</h2>
+<ul>
+<li><strong>212 is not proved optimal.</strong> Three searches agree and none was complete (<a href="exact-search.html">chapter 17</a>).</li>
+<li><strong>The beam search did not have the idea.</strong> Dropping the rod and charging the robbery honestly were done by hand.
+  The search then sharpened 215 into 212 (<a href="how-we-found-212.html">chapter 18</a>).</li>
+<li><strong>The record is not shown to be repeatable.</strong> It is two finishes on one plan in 42 games.</li>
+</ul>
+<h2 id="sources">Sources</h2>
+<p><code>222_turn_research_plan.md</code> §0, §2, §3, §6 and §10b; <code>update_website_and_papers_12_14_26_workflow.md</code> §2 and §4;
+<code>fastest_run_results.md</code>; <code>tools_live/fkt/*_budget_220.json</code>; route figure <code>home_posts/figs/</code> (run 164). Rieger, C.
+and London, P., "Subgoal Protection and Unravelling During Plan Synthesis", IJCAI 1977, pages 487-493.</p>
+<h2 id="threads-through-this-chapter">Threads through this chapter</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Thread</th>
+<th>Before</th>
+<th>After</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Slack and the closing clock</strong>: why the shortest plan on paper is not the fastest in play</td>
+<td>← <a href="route-design.html">10. Designing the route</a></td>
+<td><a href="variance.html">15. Variance: a plan is a distribution</a> →</td>
+</tr>
+<tr>
+<td><strong>Luck, and how to live with it</strong>: a random game played for a deterministic record</td>
+<td>← <a href="pirate.html">12. The pirate: from thief to tool</a></td>
+<td><a href="variance.html">15. Variance: a plan is a distribution</a> →</td>
+</tr>
+<tr>
+<td><strong>The magic words</strong>: xyzzy, plugh and plover: culture, history and their worth in turns</td>
+<td>← <a href="route-design.html">10. Designing the route</a></td>
+<td>(end)</td>
+</tr>
+<tr>
+<td><strong>The record, game by game</strong>: from 336 turns to 220, and the target of 216</td>
+<td>← <a href="fkt25.html">25. The 225 route, FKT25 (history)</a></td>
+<td>(end)</td>
+</tr>
+</tbody>
+</table></div><div class="pn"><span>← <a href="pirate.html">12. The pirate: from thief to tool</a></span><span><a href="rng.html">14. Can the dice be predicted?</a> →</span></div>
+<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:06 · text and data CC BY 4.0, code MIT ·
+the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
+<script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
+function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}
+function fit(){var W=innerWidth,H=innerHeight,w=im.naturalWidth||1,h=im.naturalHeight||1;s=Math.min((W-40)/w,(H-70)/h,1);x=(W-w*s)/2;y=(H-h*s)/2+20;ap()}
+function zoom(f,cx,cy){var n=Math.max(.1,Math.min(s*f,12));f=n/s;x=cx-(cx-x)*f;y=cy-(cy-y)*f;s=n;ap()}
+function open(src,alt){im.onload=fit;im.src=src;im.alt=alt||'';op.href=src;v.classList.add('on');document.body.style.overflow='hidden';if(im.complete)fit()}
+function close(){v.classList.remove('on');document.body.style.overflow=''}
+document.querySelectorAll('main img').forEach(function(g){g.addEventListener('click',function(e){e.preventDefault();open(g.currentSrc||g.src,g.alt)})});
+v.addEventListener('wheel',function(e){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15,e.clientX,e.clientY)},{passive:false});
+v.addEventListener('dblclick',function(e){if(e.target===im)zoom(2,e.clientX,e.clientY)});
+v.addEventListener('pointerdown',function(e){if(e.target.closest('.zb'))return;pts[e.pointerId]=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId);im.classList.add('drag');last=[e.clientX,e.clientY,e.target===im]});
+v.addEventListener('pointermove',function(e){if(!pts[e.pointerId])return;var k=Object.keys(pts);if(k.length===2){var o=pts[k[0]],p=pts[k[1]],d0=Math.hypot(o[0]-p[0],o[1]-p[1]);pts[e.pointerId]=[e.clientX,e.clientY];o=pts[k[0]];p=pts[k[1]];var d1=Math.hypot(o[0]-p[0],o[1]-p[1]);if(d0)zoom(d1/d0,(o[0]+p[0])/2,(o[1]+p[1])/2);pd=1}else{x+=e.clientX-pts[e.pointerId][0];y+=e.clientY-pts[e.pointerId][1];pts[e.pointerId]=[e.clientX,e.clientY];ap()}});
+function up(e){if(!pts[e.pointerId])return;delete pts[e.pointerId];im.classList.remove('drag');if(last&&!last[2]&&!pd&&Object.keys(pts).length===0&&Math.hypot(e.clientX-last[0],e.clientY-last[1])<5)close();if(!Object.keys(pts).length){pd=0;last=null}}
+v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
+v.querySelector('.zb').addEventListener('click',function(e){var z=e.target.getAttribute('data-z');if(!z)return;var cx=innerWidth/2,cy=innerHeight/2;if(z==='in')zoom(1.4,cx,cy);else if(z==='out')zoom(1/1.4,cx,cy);else if(z==='fit')fit();else close()});
+addEventListener('keydown',function(e){if(!v.classList.contains('on'))return;if(e.key==='Escape')close();else if(e.key==='+'||e.key==='=')zoom(1.4,innerWidth/2,innerHeight/2);else if(e.key==='-')zoom(1/1.4,innerWidth/2,innerHeight/2);else if(e.key==='0')fit()});
+addEventListener('resize',function(){if(v.classList.contains('on'))fit()})})();</script></body></html>
