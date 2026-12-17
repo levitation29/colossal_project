@@ -1,0 +1,211 @@
+# FKT30noRodDoorOnEggsReturn: FKT tweak (fkt_tweak_workflow.md), parent FKT29noRodDenTrip1, cycle 30
+# idea: 222_turn_research_plan.md I5 (beam search, trip 1 of FKT29 fixed): rug in trip 2 from the reservoir walk, oil door and trident on the fee-eggs visit, pyramid as its own short trip (the emerald seen there is the last sighting), then emerald, vase, pillow, silver; 212 dwarf-free; far fewer simulated games finish than FKT29
+# saved 2026-12-13 19:48 MST by colossal_fkt.py save; dwarf-free 212 turns
+# th_search2.py cabs fix 1: best case 213; trips [["get_lamp@3", "get_cage@10", "get_bird@13", "get_gold@18", "free_bird@19", "get_jewel@29", "get_coins@30", "get_diamo@27", "den@57"], ["get_bottle@3", "get_food@3", "get_keys@3", "pour_water@25", "get_water@113", "kill_dragon+@119", "pour_water@25#2", "get_eggs@92", "get_oil@24", "toss_eggs+@117", "feed_bear+@130", "get_spice@127", "cross+@122", "feefie_get_eggs@92", "oil_door@94", "get_trident@95", "open_clam@103", "get_pearl@105"], ["get_pyramid@101"], ["emerald@99", "get_vase@97", "get_pillow@96", "get_silver@28"]]
+axe-nothrow
+e
+get lamp
+xyzzy
+on lamp
+e
+get cage
+pit
+e
+get bird
+w
+d
+s
+get gold
+n
+d
+free bird
+s
+get jewel
+n
+w
+get coins
+u
+w
+e
+e
+get diamo
+n
+s
+e
+s
+s
+s
+n
+e
+bait-loop
+nw
+loot
+se
+n
+d
+debris
+xyzzy
+drop gold
+drop diamo
+drop jewel
+drop coins
+drop chest
+get bottle
+get food
+get keys
+plugh
+s
+d
+bedquilt
+slab
+s
+d
+pour water
+u
+w
+u
+reservoir
+get water
+s
+s
+s
+kill dragon
+get rug
+n
+d
+s
+d
+pour water
+climb
+w
+get eggs
+s
+d
+u
+e
+d
+get oil
+u
+e
+oriental
+w
+sw
+u
+toss eggs
+cross
+barren
+e
+feed bear
+open chain
+get chain
+drop keys
+get bear
+fork
+ne
+e
+drop cage
+get spice
+fork
+w
+w
+cross
+free bear
+sw
+sw
+d
+bedquilt
+slab
+s
+d
+fee
+climb
+w
+foo
+get eggs
+n
+oil door
+n
+get trident
+w
+d
+bedquilt
+e
+n
+open clam
+d
+d
+drop bottle
+get pearl
+shell
+s
+u
+e
+u
+n
+plugh
+drop eggs
+drop trident
+drop pearl
+drop rug
+drop spice
+drop chain
+plugh
+plover
+ne
+get pyramid
+s
+plover
+plugh
+drop pyramid
+plugh
+s
+d
+bedquilt
+w
+oriental
+n
+w
+drop lamp
+e
+get emerald
+w
+get lamp
+nw
+s
+get vase
+se
+e
+get pillow
+w
+ne
+e
+u
+e
+u
+get silver
+n
+plugh
+drop pillow
+drop silver
+drop emerald
+drop vase
+plugh
+s
+wait-closing
+n
+plugh
+s
+d
+w
+d
+e
+get magazine
+e
+drop magazine
+wait
+sw
+get rod
+ne
+drop rod
+sw
+blast

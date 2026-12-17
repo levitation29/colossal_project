@@ -421,13 +421,17 @@ def run(cmds, seed, show=False, quiet=False):
                 _fee_due(g, out, show)
             drow = DETOUR.get(i - 1) if POLICY == "detour" else None
             if (drow and i - 1 >= DET_FROM and not g.is_closing and cc == drow["cmd"]
-                    and getattr(g, "_last_dw", 0) >= DET_MIN):
+                    and max(getattr(g, "_last_dw", 0), getattr(g, "_arr_dw", 0)) >= DET_MIN):
+                # _arr_dw (I30d, 2026-12-16): the dwarves shown since arriving in this room. Dwarves move only when
+                # the player moves, so after `get eggs` / `get oil` / `loot` (reply "OK") the dwarf seen on arrival is
+                # still there; the old trigger read only the last reply and never fired after such a command.
                 for w in drow["path"]:
                     if g.is_done:
                         break
                     _send(g, w.split(), out, show)
                 g._detours = getattr(g, "_detours", 0) + 1
                 g._last_dw = _dwarves_in(g.output.upper())
+                g._arr_loc, g._arr_dw = g.loc.n, g._last_dw
                 continue
             g.output = ""
             g.do_command(cc.split()[:2])
@@ -461,6 +465,8 @@ def run(cmds, seed, show=False, quiet=False):
                 react.append("get axe")
             nxt = cmds[i].strip().lower() if i < len(cmds) else ""
             g._last_dw = _dwarves_in(o)
+            if g.loc.n != getattr(g, "_arr_loc", None): g._arr_loc, g._arr_dw = g.loc.n, g._last_dw
+            else: g._arr_dw = max(getattr(g, "_arr_dw", 0), g._last_dw)
             # (plan index, dwarves in the reply, game turns) per command: th_dwarf_doctrine / conditional P(beat) studies
             g._dwtrace = getattr(g, "_dwtrace", []) + [(i - 1, g._last_dw, g.turns)]
             row = ESC.get(i - 1) if POLICY == "escape" and i - 1 >= ESC_FROM else None

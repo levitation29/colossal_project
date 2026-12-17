@@ -3,7 +3,7 @@
 
     python3 -I tools_live/theory/th_search2.py realise  --start FILE [--write REPLAY]
     python3 -I tools_live/theory/th_search2.py dfs      --start FILE [th_graph_search.py search flags: --fix K --minutes M ...]
-    python3 -I tools_live/theory/th_search2.py cabs     --start FILE [--fix K] [--minutes M] [--width0 W] [--kcount] [--collect N] [--out FILE]
+    python3 -I tools_live/theory/th_search2.py cabs     --start FILE [--fix K] [--minutes M] [--width0 W] [--wmax W] [--kcount] [--order lb|nok] [--collect N] [--out FILE]
     python3 -I tools_live/theory/th_search2.py lns      --start FILE [--minutes M] [--seed S] [--kcount] [--out FILE]
     python3 -I tools_live/theory/th_search2.py convert  --start FILE --out FILE     (a v1 plan -> the v2 errand ids)
 
@@ -168,6 +168,10 @@ def cmd_cabs(a):
     width = int(a[a.index("--width0") + 1]) if "--width0" in a else 64
     wmax = int(a[a.index("--wmax") + 1]) if "--wmax" in a else 10 ** 9
     G.KCOUNT[0] = "--kcount" in a
+    # --order nok (I30, 2026-12-16): rank a layer by the bound WITHOUT the robbery turns already paid. With --kcount
+    # the bound charges a robbed node its k at once, an unrobbed one nothing, so FKT30 (robbed at the end of trip 1)
+    # ranked 11,945 of 16,423 at the den layer (i30_probe.py). The bound cut is unchanged; only the ranking moves.
+    NOK = "--order" in a and a[a.index("--order") + 1] == "nok"
     M = G.Model(start); nall = len(M.ids); FULL = (1 << nall) - 1
     R0, why = G.realise(M, start)
     best = 10 ** 9; best_trips = None; best_cmds = None
@@ -246,7 +250,7 @@ def cmd_cabs(a):
                                       f"after {time.time() - t0:.0f} s", flush=True)
                             else: stats["leaf_mismatch"] += 1
                         continue
-                    kids.append((lb, g.turns, pi, act))
+                    kids.append((lb - (R.k or 0) if NOK else lb, g.turns, pi, act))
             if len(kids) > width:
                 kids = heapq.nsmallest(width, kids); cut = True
             nxt = []
