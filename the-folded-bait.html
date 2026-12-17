@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>13. The robbery you want: folding the bait into the plan · Colossal Cave in the fewest turns</title>
-<meta name="description" content="New chapter, 2026-12-15. This is the current-route chapter: routes FKT29 (both records) and FKT30 (the shortest plan, played by default from now on). The r"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
+<meta name="description" content="New chapter, 2026-12-15; records updated 2026-12-17. This is the current-route chapter: routes FKT29 (the 222 and 220 records) and FKT30 (the shortest plan"><meta name="author" content="Kevin Normoyle, Trevor Deosaran">
 <link rel="canonical" href="https://levitation29.github.io/colossal_project/the-folded-bait.html"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@600&family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap"><style>
 /* VOICE: a research record, calm and exact. IDEA: 1979 green-bar line-printer paper (light) and a green-phosphor
    terminal (dark). PICTURE: the figures. COLOUR/TYPE: ink on paper, one deep green, IBM Plex. LAYOUT: book nav + text. */
@@ -91,8 +91,8 @@ footer{font:12.5px "IBM Plex Sans",system-ui,sans-serif;color:var(--muted);margi
 <a href="references.html">References</a>
 <a href="about.html">About, credits and licences</a></nav>
 <main><h1 id="13-the-robbery-you-want-folding-the-bait-into-the-plan">13. The robbery you want: folding the bait into the plan</h1>
-<p><em>New chapter, 2026-12-15. This is the current-route chapter: routes FKT29 (both records) and FKT30 (the shortest
-plan, played by default from now on). The route that held the 225 record is kept as history in
+<p><em>New chapter, 2026-12-15; records updated 2026-12-17. This is the current-route chapter: routes FKT29 (the 222 and
+220 records) and FKT30 (the shortest plan, and the 219 and 216 records). The route that held the 225 record is kept as history in
 <a href="fkt25.html">chapter 25</a>.</em></p>
 <h2 id="abstract">Abstract</h2>
 <p>The pirate's chest only appears after he has robbed you, so every 350-point game needs one robbery
@@ -101,8 +101,9 @@ lose it, pick it up again in his den, one extra turn. That is the cheapest robbe
 honestly, one pickup for every treasure carried, a robbery with <strong>four</strong> treasures in hand costs four turns and still
 wins, because the den visit stops being a trip of its own and folds into the first trip. The plan with no dwarf
 interference fell from 223 turns to 215 (route FKT29), and a beam search then found
-212 (route FKT30). FKT29 set the record twice on 14 December 2026: 222 turns in run 127 and
-<strong>220 turns in run 164</strong>.</p>
+212 (route FKT30). FKT29 set the record twice on 14 December 2026 (222 turns in run 127, 220 in run
+164); FKT30 then set it on 15 and 16 December: 219 in run 168 and <strong>216 turns in run
+169</strong>, its floor, matched by run 195 the next night.</p>
 <h2 id="1-the-strategy-in-one-paragraph">1. The strategy, in one paragraph</h2>
 <blockquote>
 <p>The pirate's robbery was treated for years as a cost to minimise: bait him with a single treasure so that
@@ -147,7 +148,7 @@ errands taken from those walkthroughs. A search that reorders a list cannot find
 <th>Trips</th>
 <th>Dwarf-free plan</th>
 <th>Best possible live finish</th>
-<th>Beats 220 in simulation</th>
+<th>Beat 220 in simulation (the record when this was measured)</th>
 <th>Restart limits vs 220</th>
 </tr>
 </thead>
@@ -161,7 +162,7 @@ errands taken from those walkthroughs. A search that reorders a list cannot find
 <td>none</td>
 </tr>
 <tr>
-<td><strong>FKT29</strong> (both records)</td>
+<td><strong>FKT29</strong> (the 222 and 220 records)</td>
 <td><strong>3 + endgame</strong></td>
 <td>215</td>
 <td>219</td>
@@ -169,7 +170,7 @@ errands taken from those walkthroughs. A search that reorders a list cannot find
 <td>4/4/5</td>
 </tr>
 <tr>
-<td><strong>FKT30</strong> (shortest; played from now on)</td>
+<td><strong>FKT30</strong> (shortest; the 219 and 216 records)</td>
 <td>4 + endgame</td>
 <td><strong>212</strong></td>
 <td>216</td>
@@ -191,35 +192,60 @@ new routes, one for FKT25. Simulations use seeds 0-2,399 and the restart limits 
 (<a href="restarts.html">chapter 19</a>).</p>
 <p>Be precise about which route got shorter in which way. The folded bait produced <strong>two different things</strong>: FKT29,
 which collapses a trip and runs three trips plus the endgame, and FKT30, which is three turns shorter on paper and
-still runs four. FKT29 holds the record. FKT30 beats 220 about twelve times as often in simulation, so it is the route
-we play from now on, but it has not yet finished a live game: its seven live attempts (runs 115-121) ended without a
-finish, one of them in its last trip when the cave began to close.</p>
-<h2 id="5-the-two-records">5. The two records</h2>
+still runs four. FKT30 beat 220 about twelve times as often in simulation as FKT29, but its seven live attempts
+before the records (runs 115-121) ended without a finish. When it came back it set the record twice in two days:
+219 (run 168) and 216 (run 169), which is its floor, so this route can never beat 216. Against 216 it can only tie:
+about one simulated game in 141 finishes in exactly 216, and run 195 did.</p>
+<h2 id="5-the-four-records-and-a-tie">5. The four records, and a tie</h2>
 <div class="tw"><table>
 <thead>
 <tr>
 <th>Run</th>
 <th>Turns</th>
+<th>Route</th>
 <th>Breakdown</th>
 <th>Context</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td><strong>164</strong></td>
-<td><strong>220</strong></td>
+<td><strong>169</strong></td>
+<td><strong>216</strong></td>
+<td>FKT30</td>
+<td>212 + 4 re-pickups</td>
+<td>first game of the evening; no dwarf block</td>
+</tr>
+<tr>
+<td>195</td>
+<td>216 (tie)</td>
+<td>FKT30</td>
+<td>212 + 4 re-pickups + 1 block absorbed by the closing wait</td>
+<td>26th game of a session that played only for 216</td>
+</tr>
+<tr>
+<td>168</td>
+<td>219</td>
+<td>FKT30</td>
+<td>212 + 4 re-pickups + 3 dwarf blocks</td>
+<td>4th FKT30 game against 220</td>
+</tr>
+<tr>
+<td>164</td>
+<td>220</td>
+<td>FKT29</td>
 <td>215 + 4 re-pickups + 1 dwarf block</td>
 <td>26th game of one hands-off session (about 4.5 hours)</td>
 </tr>
 <tr>
 <td>127</td>
 <td>222</td>
+<td>FKT29</td>
 <td>215 + 4 re-pickups + 3 dwarf blocks</td>
 <td>6th game on FKT29</td>
 </tr>
 </tbody>
 </table></div>
-<p>Both finished within three turns of FKT29's floor of 219. Two finishes in 42 games on one plan
+<p>FKT29's two finished within three turns of its floor of 219; FKT30's 216s are at its floor. Two finishes in 42 games on one plan
 is a small sample, and we say so: <a href="runs.html">chapter 26</a> has every game.</p>
 <p><img alt="Run 164's route through the cave" src="figs/fkt29_run164_route_map.png" /></p>
 <p><em>Run 164, 350/350 in 220 turns. Dashed lines are the route, one colour per trip. Red rooms are where something went
@@ -245,11 +271,12 @@ they do we report it as a question (<a href="open-problems.html">chapter 29</a>)
 <li><strong>212 is not proved optimal.</strong> Three searches agree and none was complete (<a href="exact-search.html">chapter 17</a>).</li>
 <li><strong>The beam search did not have the idea.</strong> Dropping the rod and charging the robbery honestly were done by hand.
   The search then sharpened 215 into 212 (<a href="how-we-found-212.html">chapter 18</a>).</li>
-<li><strong>The record is not shown to be repeatable.</strong> It is two finishes on one plan in 42 games.</li>
+<li><strong>216 is not a lower bound.</strong> It is FKT30's floor, reached twice (runs 169 and 195); a shorter plan, or a robbery
+  that costs fewer than four re-pickups, could go lower (<a href="open-problems.html">chapter 29</a>).</li>
 </ul>
 <h2 id="sources">Sources</h2>
 <p><code>222_turn_research_plan.md</code> §0, §2, §3, §6 and §10b; <code>update_website_and_papers_12_14_26_workflow.md</code> §2 and §4;
-<code>fastest_run_results.md</code>; <code>tools_live/fkt/*_budget_220.json</code>; route figure <code>home_posts/figs/</code> (run 164). Rieger, C.
+<code>fastest_run_results.md</code>; <code>tools_live/fkt/*_budget_220.json</code>, <code>FKT30…_budget_217.json</code>; <code>222_turn_research_plan.md</code> §10i-§10o (runs 168-195); route figure <code>home_posts/figs/</code> (run 164). Rieger, C.
 and London, P., "Subgoal Protection and Unravelling During Plan Synthesis", IJCAI 1977, pages 487-493.</p>
 <h2 id="threads-through-this-chapter">Threads through this chapter</h2>
 <div class="tw"><table>
@@ -277,13 +304,13 @@ and London, P., "Subgoal Protection and Unravelling During Plan Synthesis", IJCA
 <td>(end)</td>
 </tr>
 <tr>
-<td><strong>The record, game by game</strong>: from 336 turns to 220, and the target of 216</td>
+<td><strong>The record, game by game</strong>: from 336 turns to 216, the floor of the shortest plan</td>
 <td>← <a href="fkt25.html">25. The 225 route, FKT25 (history)</a></td>
 <td>(end)</td>
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="pirate.html">12. The pirate: from thief to tool</a></span><span><a href="rng.html">14. Can the dice be predicted?</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:30 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-17 21:12 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

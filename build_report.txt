@@ -11,10 +11,11 @@ fig history_timeline.png: 216 KB
 fig proof_gap.png: 153 KB
 fig restart_limits.png: 145 KB
 fig ai_loop.png: 100 KB
-fig records_over_runs_220.png: 84 KB
-fig home_terminal_1977_screen_220.png: 211 KB
-fig record_game_ribbon_220.png: 295 KB
+fig records_over_runs_216.png: 92 KB
+fig home_terminal_1977_screen_216.png: 211 KB
+fig record_game_ribbon_216.png: 307 KB
 fig run164_220.png: 514 KB
+fig run169_216.png: 211 KB
 fig run81_225.png: 239 KB
 fig run84_225.png: 258 KB
 fig run53_226.png: 226 KB
@@ -26,5 +27,5 @@ fig maze_alike.png: 119 KB
 fig maze_different.png: 144 KB
 fig maze_map.png: 289 KB
 fig scoring_model.png: 533 KB
-pages 41, facts 48, total 19.4 MB, base https://levitation29.github.io/colossal_project/
+pages 41, facts 48, total 19.6 MB, base https://levitation29.github.io/colossal_project/
 ERRORS:

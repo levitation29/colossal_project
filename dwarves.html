@@ -328,6 +328,21 @@ followers, and restart early when the risk is high.</p>
 <p><strong>Not yet measured.</strong> How many dwarves are alive and attached turn by turn on a route, how often three or more
 share a room, deaths by command type and number of dwarves present, and how often rule ER's follower test is wrong.
 These are the next simulator counts; they would turn the three questions into costs the route planner can use.</p>
+<h2 id="7-where-the-dwarves-block-the-shortest-plan-and-why-walking-around-does-not-help-december-2026">7. Where the dwarves block the shortest plan, and why walking around does not help (December 2026)</h2>
+<p>A dwarf that followed you into a room always blocks the step straight back. On FKT30 we traced every command of
+2,400 simulated games, with the plan step it belonged to: <strong>79% of the dwarf blocks fall on the plan's certain
+reversals</strong>, steps where the route walks straight back the way it came. Three steps take about half of all blocks:
+<code>s</code> out of the giant room after the eggs (blocked in 48% of games), <code>u</code> out of the east pit after the oil (44%) and
+<code>se</code> out of the pirate's den (35%). Run 168's three live blocks were exactly those three.</p>
+<p>Walking around instead does not pay. Only the giant room has a way around (<code>n n giant s</code>), three turns where a
+block costs one resend; played whenever a dwarf is in the room, it saved lives (142 fewer deaths in 2,400 games) but
+lost 23 record finishes and won none. The east pit and the den are dead ends for what the route does there, and no
+other route to the next stop is as short. So these blocks belong to the errands: only a plan that does them in another
+order could avoid them.</p>
+<p>A block late in the game can even be free. After the last treasure has been seen, the cave's closing clock runs and
+FKT30's plan spends one turn waiting for it; a block in that stretch takes the wait's place. Run 195 tied the record
+that way. Two lost turns there lose the game (<a href="restarts.html">chapter 19</a>).</p>
+<p><em>Source: <code>222_turn_research_plan.md</code> §10k-§10m and §10o (<code>i30_trace.py</code>, <code>i30_detour.py</code>).</em></p>
 <h2 id="limitations">Limitations</h2>
 <ul>
 <li>The death rates are for the simulator's policy without restarts; live restart decisions change who survives to
@@ -371,7 +386,7 @@ These are the next simulator counts; they would turn the three questions into co
 </tr>
 </tbody>
 </table></div><div class="pn"><span>← <a href="route-design.html">10. Designing the route</a></span><span><a href="pirate.html">12. The pirate: from thief to tool</a> →</span></div>
-<footer>Colossal Cave in the fewest turns · built 2026-12-15 21:30 · text and data CC BY 4.0, code MIT ·
+<footer>Colossal Cave in the fewest turns · built 2026-12-17 21:12 · text and data CC BY 4.0, code MIT ·
 the game: Will Crowther and Don Woods; the port: Brandon Rhodes (Apache 2.0)</footer></main></div><div id="zv" role="dialog" aria-label="Figure viewer"><img alt="Enlarged figure"><div class="zb"><button data-z="in" aria-label="Zoom in">+</button><button data-z="out" aria-label="Zoom out">&minus;</button><button data-z="fit">fit</button><a target="_blank" rel="noopener">open</a><button data-z="close" aria-label="Close">&times;</button></div><div class="zh">scroll or pinch to zoom · drag to pan · double-click to zoom · Esc to close</div></div>
 <script>(function(){var v=document.getElementById('zv'),im=v.querySelector('img'),op=v.querySelector('a'),s=1,x=0,y=0,pts={},pd=0,last=null;
 function ap(){im.style.transform='translate('+x+'px,'+y+'px) scale('+s+')'}

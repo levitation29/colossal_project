@@ -1,14 +1,14 @@
 {
  "record.turns": {
-  "value": 220,
+  "value": 216,
   "source": "fastest_run_results.md, Current record"
  },
  "record.run": {
-  "value": 164,
+  "value": 169,
   "source": "fastest_run_results.md, Current record"
  },
  "record.date": {
-  "value": "2026-12-14",
+  "value": "2026-12-16",
   "source": "fastest_run_results.md, record detail"
  },
  "fkt25.dwarf_free": {
@@ -188,7 +188,7 @@
   "source": "FKT*_chain.md files"
  },
  "tools.python": {
-  "value": 160,
+  "value": 165,
   "source": "count of project .py files (excluding the vendored port)"
  }
 }
