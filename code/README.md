@@ -25,3 +25,13 @@ The first run of a simulation tool plays the route on 2,400 seeds and caches the
 `FKT25fromFKT18t17DragonBeforeVase_replay.txt`; how to play it by hand is on the site's rule card
 (https://levitation29.github.io/colossal_project/rule-card.html). The live-play tools (the chat interface) are not
 published.
+
+
+One window of a plan as a PDDL planning task, built from the game's own room data (`shorter_run_plan` S10):
+
+    python3 -I tools_live/theory/s10_pddl_trip.py FKT30noRodDoorOnEggsReturn 147 187 out --objs lamp,emerald,vase,pillow,silver,pyramid --clock
+    python3 -I tools_live/theory/s10_pddl_trip.py --check FKT30noRodDoorOnEggsReturn 147 tools_live/theory/data/s10/trip34clock/sas_plan --objs lamp,emerald,vase,pillow,silver,pyramid
+
+Solving the task needs a planner; we used Scorpion (https://github.com/jendrikseipp/scorpion, commit 1fe247a, `--alias
+scorpion`). Its plans for FKT30's trip 4 and trips 3+4 are in `tools_live/theory/data/s10/`: with `--clock` (the
+closing clock's cost) the optimum for trips 3+4 is 12, the same as FKT30's own commands.
